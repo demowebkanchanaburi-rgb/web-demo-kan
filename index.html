@@ -1,743 +1,2136 @@
 <!DOCTYPE html>
-<html lang="th">
+<html lang="th" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ตัวอย่างเว็บไซต์ธุรกิจ + ระบบหลังบ้าน | กาญจนบุรี Web Studio</title>
+  <title>KW WEB STUDIO — ตัวอย่างเว็บไซต์ธุรกิจ ระบบหลังบ้าน และแพ็กเกจจัดทำเว็บไซต์</title>
+  <meta name="description" content="KW WEB STUDIO รับทำเว็บไซต์ธุรกิจพร้อมระบบหลังบ้าน จ่ายครั้งเดียวจบ ไม่มีรายเดือนแอบแฝง ลูกค้าถือสิทธิ์โดเมน 100% ทดลองใช้งานระบบจริงได้ทันที" />
+
+  <!-- Google Fonts: Inter + Noto Sans Thai -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Thai:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind Custom Design Tokens -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '"Noto Sans Thai"', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            corpnavy: {
+              DEFAULT: '#0F2540',
+              mid: '#1B2A4A',
+              light: '#2A3F68',
+            },
+            corpteal: {
+              DEFAULT: '#0E7C7B',
+              light: '#14919B',
+              soft: '#E6F4F4',
+              border: '#B8E0DF',
+            },
+            champagne: {
+              DEFAULT: '#C8A24A',
+              dark: '#A88432',
+              soft: '#FDF8EC',
+            },
+            softslate: '#F8FAFC',
+          },
+          boxShadow: {
+            soft: '0 8px 30px -12px rgba(15, 37, 64, 0.10)',
+            card: '0 4px 18px -6px rgba(15, 37, 64, 0.08)',
+            elevated: '0 20px 45px -15px rgba(14, 124, 123, 0.22)',
+          },
+        },
+      },
+    };
+  </script>
+
   <style>
-    body { font-family: 'Prompt', sans-serif; }
-    @keyframes popIn {
-      from { opacity: 0; transform: scale(0.94) translateY(10px); }
-      to { opacity: 1; transform: scale(1) translateY(0); }
+    body {
+      font-family: 'Inter', 'Noto Sans Thai', system-ui, -apple-system, sans-serif;
+      background-color: #F8FAFC;
+      color: #0F2540;
+      overflow-x: hidden;
     }
-    .animate-pop { animation: popIn 0.25s ease-out forwards; }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-view {
+      animation: fadeSlideUp 0.28s ease-out forwards;
+    }
+
+    .faq-content {
+      transition: max-height 0.28s ease, opacity 0.25s ease;
+    }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-800">
+<body class="antialiased selection:bg-corpteal-soft selection:text-corpnavy">
 
-  <!-- แถบควบคุมหลักด้านบน (เลือก 4 กลุ่มธุรกิจ & สลับหน้าบ้าน/หลังบ้าน) -->
-  <div class="sticky top-0 z-40 bg-slate-900 text-white shadow-lg border-b border-slate-700">
-    <div class="max-w-7xl mx-auto px-4 py-2.5 flex flex-col lg:flex-row items-center justify-between gap-2.5">
-      <div class="flex items-center gap-2 shrink-0">
-        <span class="bg-emerald-500 text-slate-950 text-xs font-bold px-2.5 py-0.5 rounded-full">LIVE DEMO</span>
-        <span class="text-xs sm:text-sm font-medium text-slate-200">เว็บธุรกิจ + หลังบ้าน <strong class="text-amber-400">5,000.-</strong></span>
+  <!-- ======================================================================= -->
+  <!-- PERSISTENT TOP AGENCY NAVIGATION BAR (ALWAYS VISIBLE)                   -->
+  <!-- ======================================================================= -->
+  <header class="sticky top-0 z-50 bg-corpnavy text-white shadow-md border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 gap-3">
+
+        <!-- Left: Agency Brand Mark -->
+        <a href="#demo" onclick="navigateTo('demo'); return false;" class="flex items-center gap-2.5 shrink-0 group">
+          <span class="w-8 h-8 rounded-lg bg-gradient-to-br from-corpteal to-corpteal-light flex items-center justify-center font-extrabold text-sm tracking-tight text-white shadow-sm">
+            KW
+          </span>
+          <div class="flex items-center gap-2">
+            <span class="font-extrabold text-sm sm:text-base tracking-wide text-white">KW WEB STUDIO</span>
+            <span class="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-corpteal/30 border border-corpteal-light/40 text-[10px] font-semibold text-teal-200 tracking-wide">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+              Live Demo
+            </span>
+          </div>
+        </a>
+
+        <!-- Center: Desktop 3-View Switcher -->
+        <nav class="hidden lg:flex items-center bg-white/10 p-1 rounded-xl border border-white/10 gap-1" aria-label="สลับมุมมองระบบ">
+          <button type="button" data-nav="demo" onclick="navigateTo('demo')" class="agency-nav-btn px-3.5 py-2 rounded-lg text-xs font-semibold transition-all">
+            ตัวอย่างหน้าบ้าน (Demo 5,900.-)
+          </button>
+          <button type="button" data-nav="admin" onclick="navigateTo('admin')" class="agency-nav-btn px-3.5 py-2 rounded-lg text-xs font-semibold transition-all">
+            ทดลองระบบหลังบ้าน (Admin)
+          </button>
+          <button type="button" data-nav="packages" onclick="navigateTo('packages')" class="agency-nav-btn px-3.5 py-2 rounded-lg text-xs font-semibold transition-all">
+            แพ็กเกจ &amp; เงื่อนไข
+          </button>
+        </nav>
+
+        <!-- Right: Quick Agency Contact CTA -->
+        <div class="flex items-center gap-2 shrink-0">
+          <button
+            type="button"
+            onclick="openQuickContactModal()"
+            class="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-xl bg-corpteal hover:bg-corpteal-light text-white text-xs sm:text-sm font-semibold shadow-sm transition-all"
+          >
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+            </svg>
+            <span>สนใจทำเว็บ / ติดต่อ</span>
+          </button>
+        </div>
       </div>
 
-      <!-- เมนูเลือก 4 กลุ่มหลักของกาญจนบุรี -->
-      <nav aria-label="หมวดหมู่ธุรกิจตัวอย่าง" class="flex flex-wrap items-center justify-center gap-1 bg-slate-800 p-1 rounded-xl">
-        <button onclick="switchBusiness('resort')" id="btn-resort" class="biz-btn px-2.5 py-1.5 rounded-lg text-xs font-medium transition">1. รีสอร์ต / แพพัก</button>
-        <button onclick="switchBusiness('shop')" id="btn-shop" class="biz-btn px-2.5 py-1.5 rounded-lg text-xs font-medium transition">2. ร้านของฝาก / คาเฟ่</button>
-        <button onclick="switchBusiness('service')" id="btn-service" class="biz-btn px-2.5 py-1.5 rounded-lg text-xs font-medium transition">3. ผู้รับเหมา / บริการ</button>
-        <button onclick="switchBusiness('agri')" id="btn-agri" class="biz-btn px-2.5 py-1.5 rounded-lg text-xs font-medium transition">4. รับซื้ออ้อย / มัน</button>
-      </nav>
+      <!-- Mobile / Tablet 1-Tap 3-View Switcher Bar -->
+      <div class="lg:hidden pb-2.5 pt-0.5">
+        <div class="grid grid-cols-3 gap-1.5 bg-white/10 p-1 rounded-xl border border-white/10">
+          <button type="button" data-nav-mob="demo" onclick="navigateTo('demo')" class="agency-nav-mob-btn py-2 px-1.5 rounded-lg text-[11px] sm:text-xs font-semibold text-center leading-tight transition-all">
+            หน้าบ้าน (Demo)
+          </button>
+          <button type="button" data-nav-mob="admin" onclick="navigateTo('admin')" class="agency-nav-mob-btn py-2 px-1.5 rounded-lg text-[11px] sm:text-xs font-semibold text-center leading-tight transition-all">
+            ระบบหลังบ้าน
+          </button>
+          <button type="button" data-nav-mob="packages" onclick="navigateTo('packages')" class="agency-nav-mob-btn py-2 px-1.5 rounded-lg text-[11px] sm:text-xs font-semibold text-center leading-tight transition-all">
+            แพ็กเกจ &amp; ราคา
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
 
-      <!-- ปุ่มสลับหน้าบ้าน / หลังบ้าน -->
-      <div class="flex items-center gap-2 shrink-0">
-        <button onclick="setMode('front')" id="mode-front" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition">🌐 หน้าเว็บลูกค้า</button>
-        <button onclick="setMode('admin')" id="mode-admin" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition flex items-center gap-1">
-          ⚙️ ระบบหลังบ้าน (Admin)
+
+  <!-- ======================================================================= -->
+  <!-- VIEW 1: ตัวอย่างหน้าบ้าน (#demo) — BUSINESS STARTER (5,900.-)           -->
+  <!-- ======================================================================= -->
+  <main id="view-demo" class="animate-view pb-20 md:pb-0">
+
+    <!-- Subtle Top Demo Info Ribbon -->
+    <div class="bg-corpteal-soft border-b border-corpteal-border">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs sm:text-sm text-corpnavy">
+        <div class="flex items-start sm:items-center gap-2">
+          <span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-corpteal text-white text-[10px] font-bold shrink-0 mt-0.5 sm:mt-0">i</span>
+          <p class="leading-snug">
+            นี่คือหน้าเว็บตัวอย่างจำลองจากแพ็กเกจ <strong>Business Starter (5,900.-)</strong> — คุณสามารถลองแก้ไขรูปภาพ ข้อความ และราคาได้จริงในแท็บ
+            <button type="button" onclick="navigateTo('admin')" class="underline font-bold text-corpteal hover:text-corpnavy transition-colors">'ทดลองระบบหลังบ้าน'</button>
+          </p>
+        </div>
+        <div class="flex items-center gap-3 shrink-0 pl-7 sm:pl-0">
+          <button type="button" onclick="navigateTo('admin')" class="px-3 py-1 rounded-lg bg-corpteal hover:bg-corpteal-light text-white text-xs font-semibold transition-colors">
+            ลองแก้ข้อมูลหลังบ้าน &rarr;
+          </button>
+          <button type="button" onclick="navigateTo('packages')" class="text-xs font-bold text-corpnavy hover:text-corpteal underline transition-colors">
+            ดูแพ็กเกจทั้งหมด
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Simulated Client Business Header -->
+    <div class="bg-white border-b border-slate-200/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
+        <a href="#demo-hero" class="flex items-center gap-2.5 min-w-0">
+          <span class="w-9 h-9 rounded-xl bg-corpnavy text-white flex items-center justify-center font-bold text-sm shrink-0" id="demo-logo-initial">A</span>
+          <div class="min-w-0">
+            <span id="demo-header-bizname" class="block font-extrabold text-sm sm:text-lg text-corpnavy tracking-tight truncate">AURA LIVING STUDIO</span>
+            <span id="demo-header-sub" class="block text-[10px] sm:text-xs text-slate-500 truncate">ตัวอย่างหน้าร้านธุรกิจ</span>
+          </div>
+        </a>
+
+        <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600">
+          <a href="#demo-hero" class="hover:text-corpteal transition-colors">หน้าแรก</a>
+          <a href="#demo-services" class="hover:text-corpteal transition-colors">สินค้า/บริการ</a>
+          <a href="#demo-gallery" class="hover:text-corpteal transition-colors">แกลเลอรี</a>
+          <a href="#demo-contact" class="hover:text-corpteal transition-colors">ติดต่อเรา</a>
+        </nav>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <a id="demo-hdr-phone-link" href="tel:0971451628" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-200 hover:border-corpnavy text-corpnavy text-xs font-semibold transition-colors">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            <span id="demo-hdr-phone-text">097-145-1628</span>
+          </a>
+          <a id="demo-hdr-line-link" href="https://line.me/ti/p/~joeslave" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#06C755] hover:bg-[#05B34C] text-white text-xs font-bold shadow-sm transition-colors">
+            <span>LINE</span>
+            <span class="hidden sm:inline" id="demo-hdr-line-text">@auraliving</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hero Section (Modern 2-Column Split) -->
+    <section id="demo-hero" class="bg-white border-b border-slate-200/70">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <!-- Left Content -->
+          <div class="lg:col-span-6 space-y-5">
+            <span id="demo-hero-tagline" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-corpteal-soft border border-corpteal-border text-corpteal text-xs font-bold tracking-wide">
+              MODERN INTERIOR &amp; BESPOKE FURNITURE
+            </span>
+            <h1 id="demo-hero-headline" class="text-3xl sm:text-4xl lg:text-[2.75rem] font-extrabold text-corpnavy leading-[1.2] tracking-tight">
+              ยกระดับพื้นที่อยู่อาศัยและธุรกิจของคุณ ด้วยงานดีไซน์ที่ลงตัว
+            </h1>
+            <p id="demo-hero-desc" class="text-sm sm:text-base text-slate-600 leading-relaxed">
+              บริการออกแบบตกแต่งภายใน เฟอร์นิเจอร์บิ้วอิน และให้คำปรึกษาเรื่องพื้นที่ครบวงจร โดยทีมสถาปนิกและช่างฝีมือประสบการณ์กว่า 10 ปี คุมงบได้จริง ส่งงานตรงเวลา
+            </p>
+            <div class="flex flex-wrap items-center gap-3 pt-2">
+              <a id="demo-hero-line-btn" href="https://line.me/ti/p/~joeslave" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#06C755] hover:bg-[#05B34C] text-white font-bold text-sm sm:text-base shadow-md transition-all">
+                <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.627-.63h2.386c.349 0 .63.285.63.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.627-.63.349 0 .631.285.631.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/></svg>
+                <span>ทัก LINE สอบถาม</span>
+              </a>
+              <a id="demo-hero-phone-btn" href="tel:0971451628" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-corpnavy hover:bg-corpnavy-mid text-white font-bold text-sm sm:text-base shadow-md transition-all">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                <span>โทรออกทันที</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Visual Showcase -->
+          <div class="lg:col-span-6">
+            <div id="demo-hero-img-wrap" class="relative rounded-2xl overflow-hidden shadow-soft border border-slate-200 aspect-[16/11] bg-gradient-to-br from-corpnavy via-corpnavy-mid to-corpteal">
+              <img
+                id="demo-hero-img"
+                src=""
+                alt="ภาพหลักของธุรกิจ"
+                class="w-full h-full object-cover transition-transform duration-500 hover:scale-[1.02]"
+              />
+              <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-corpnavy/75 via-corpnavy/20 to-transparent p-4 sm:p-5 flex items-end justify-between">
+                <div class="text-white">
+                  <p class="text-[11px] uppercase tracking-widest text-teal-200 font-semibold">Featured Showcase</p>
+                  <p id="demo-hero-img-caption" class="text-sm font-bold">AURA LIVING STUDIO</p>
+                </div>
+                <button type="button" onclick="navigateTo('admin')" class="px-3 py-1.5 rounded-lg bg-white/95 hover:bg-white text-corpnavy text-[11px] font-bold shadow-sm transition-colors">
+                  ลองเปลี่ยนรูปนี้
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trust Highlights Bar (3 Clean Cards) -->
+    <section class="py-10 bg-softslate border-b border-slate-200/70">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div class="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-card flex items-start gap-4">
+            <span class="w-11 h-11 rounded-xl bg-corpteal-soft text-corpteal flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+            </span>
+            <div>
+              <h3 class="font-bold text-corpnavy text-sm sm:text-base">มาตรฐานมืออาชีพ</h3>
+              <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">คัดสรรวัสดุและขั้นตอนการทำงานที่ได้มาตรฐาน ตรวจสอบคุณภาพก่อนส่งมอบทุกงาน</p>
+            </div>
+          </div>
+          <div class="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-card flex items-start gap-4">
+            <span class="w-11 h-11 rounded-xl bg-corpteal-soft text-corpteal flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            </span>
+            <div>
+              <h3 class="font-bold text-corpnavy text-sm sm:text-base">ให้คำปรึกษาฟรีไม่มีค่าใช้จ่าย</h3>
+              <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">แจ้งงบประมาณและความต้องการเบื้องต้นได้ทันที ทีมงานพร้อมแนะนำทางเลือกที่คุ้มค่าที่สุด</p>
+            </div>
+          </div>
+          <div class="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-card flex items-start gap-4">
+            <span class="w-11 h-11 rounded-xl bg-corpteal-soft text-corpteal flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </span>
+            <div>
+              <h3 class="font-bold text-corpnavy text-sm sm:text-base">ดูแลและบริการหลังการขาย</h3>
+              <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">มั่นใจได้ในระยะยาว ติดต่อง่าย พร้อมดูแลและรับประกันผลงานอย่างต่อเนื่อง</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services / Products Showcase Grid -->
+    <section id="demo-services" class="py-14 sm:py-18 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-9">
+          <div>
+            <span class="text-xs font-bold tracking-[0.18em] uppercase text-corpteal">FEATURED SERVICES &amp; PRODUCTS</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-corpnavy mt-1">สินค้าและบริการแนะนำ</h2>
+            <p class="text-sm text-slate-500 mt-1">รายการทั้งหมดด้านล่างเชื่อมต่อกับระบบหลังบ้าน สามารถลองเพิ่ม ลบ หรือแก้ราคาได้ทันที</p>
+          </div>
+          <button type="button" onclick="navigateTo('admin'); switchAdminTab('services');" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl border border-corpteal/30 bg-corpteal-soft text-corpteal hover:bg-corpteal hover:text-white text-xs font-bold transition-colors shrink-0">
+            <span>+ ลองเพิ่ม/แก้รายการในหลังบ้าน</span>
+          </button>
+        </div>
+
+        <div id="demo-services-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Rendered dynamically from localStorage -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Photo Gallery Grid -->
+    <section id="demo-gallery" class="py-14 sm:py-18 bg-softslate border-y border-slate-200/70">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-9">
+          <div>
+            <span class="text-xs font-bold tracking-[0.18em] uppercase text-corpteal">GALLERY &amp; PORTFOLIO</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-corpnavy mt-1">ภาพบรรยากาศและผลงาน</h2>
+            <p class="text-sm text-slate-500 mt-1">คลิกที่รูปภาพเพื่อขยายดูขนาดใหญ่ (รองรับการอัปโหลดเพิ่มรูปเองจากระบบหลังบ้าน)</p>
+          </div>
+          <button type="button" onclick="navigateTo('admin'); switchAdminTab('gallery');" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl border border-slate-300 bg-white hover:border-corpteal text-corpnavy text-xs font-bold transition-colors shrink-0">
+            <span>จัดการแกลเลอรีในหลังบ้าน &rarr;</span>
+          </button>
+        </div>
+
+        <div id="demo-gallery-grid" class="grid grid-cols-2 md:grid-cols-3 gap-4 sm:gap-5">
+          <!-- Rendered dynamically from localStorage -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="demo-contact" class="py-14 sm:py-18 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+          <!-- Left Info -->
+          <div class="lg:col-span-6 bg-softslate rounded-2xl border border-slate-200 p-6 sm:p-8 flex flex-col justify-between space-y-6">
+            <div>
+              <span class="text-xs font-bold tracking-[0.18em] uppercase text-corpteal">CONTACT US</span>
+              <h2 class="text-2xl sm:text-3xl font-extrabold text-corpnavy mt-1">ติดต่อเรา</h2>
+              <p class="text-sm text-slate-600 mt-1.5">ยินดีให้คำปรึกษาและประเมินราคาเบื้องต้น สามารถติดต่อได้ทุกช่องทางด้านล่าง</p>
+
+              <div class="mt-6 space-y-4 text-sm">
+                <div class="flex items-start gap-3">
+                  <span class="w-9 h-9 rounded-xl bg-white border border-slate-200 text-corpteal flex items-center justify-center shrink-0">
+                    <svg class="w-4.5 h-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                  </span>
+                  <div>
+                    <p class="text-xs font-bold text-slate-400">ที่อยู่สถานประกอบการ</p>
+                    <p id="demo-contact-address" class="text-corpnavy font-medium mt-0.5 leading-relaxed"></p>
+                  </div>
+                </div>
+                <div class="flex items-start gap-3">
+                  <span class="w-9 h-9 rounded-xl bg-white border border-slate-200 text-corpteal flex items-center justify-center shrink-0">
+                    <svg class="w-4.5 h-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                  </span>
+                  <div>
+                    <p class="text-xs font-bold text-slate-400">เวลาเปิดทำการ</p>
+                    <p id="demo-contact-hours" class="text-corpnavy font-medium mt-0.5"></p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+              <a id="demo-contact-phone-btn" href="tel:0971451628" class="flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-corpnavy hover:bg-corpnavy-mid text-white font-bold text-sm transition-colors">
+                <span>โทร:</span>
+                <span id="demo-contact-phone-text">097-145-1628</span>
+              </a>
+              <a id="demo-contact-line-btn" href="https://line.me/ti/p/~joeslave" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-[#06C755] hover:bg-[#05B34C] text-white font-bold text-sm transition-colors">
+                <span>LINE:</span>
+                <span id="demo-contact-line-text">@auraliving</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Visual Map Card -->
+          <div class="lg:col-span-6 rounded-2xl overflow-hidden border border-slate-200 bg-gradient-to-br from-slate-100 via-corpteal-soft/60 to-slate-200 relative min-h-[280px] flex flex-col items-center justify-center p-6 text-center shadow-card">
+            <!-- Subtle Map Grid Pattern -->
+            <div class="absolute inset-0 opacity-25 pointer-events-none" style="background-image: radial-gradient(#0E7C7B 1px, transparent 1px); background-size: 22px 22px;"></div>
+            <div class="relative z-10 max-w-sm bg-white/95 backdrop-blur-sm rounded-2xl border border-slate-200 p-6 shadow-soft space-y-3">
+              <div class="w-12 h-12 rounded-full bg-corpteal text-white flex items-center justify-center mx-auto shadow-md">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              </div>
+              <div>
+                <h3 id="demo-map-bizname" class="font-extrabold text-corpnavy text-base">AURA LIVING STUDIO</h3>
+                <p id="demo-map-address" class="text-xs text-slate-500 mt-1 line-clamp-2"></p>
+              </div>
+              <a id="demo-map-link" href="https://maps.google.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 w-full py-2.5 px-4 rounded-xl bg-corpteal hover:bg-corpteal-light text-white text-xs font-bold transition-colors">
+                <span>เปิดนำทางด้วย Google Maps</span>
+                <span>&nearr;</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom Agency Conversion Banner -->
+    <section class="bg-gradient-to-r from-corpnavy via-corpnavy-mid to-corpteal text-white py-14 sm:py-16">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-white/15 border border-white/20 text-xs font-semibold text-teal-100">
+          KW WEB STUDIO • รับทำเว็บไซต์ธุรกิจพร้อมระบบหลังบ้าน
+        </span>
+        <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold leading-tight">
+          อยากได้เว็บไซต์สวยแบบนี้ พร้อมระบบหลังบ้านเป็นของธุรกิจคุณเอง?
+        </h2>
+        <p class="text-sm sm:text-base text-slate-200 max-w-2xl mx-auto">
+          จ่ายครั้งเดียวจบ ไม่มีค่าบริการรายเดือนแอบแฝง ลูกค้าถือสิทธิ์ชื่อโดเมน 100% พร้อมสอนวิธีแก้ไขข้อมูลผ่านมือถือและคอมพิวเตอร์
+        </p>
+        <div class="flex flex-wrap items-center justify-center gap-3.5 pt-2">
+          <button type="button" onclick="navigateTo('admin')" class="px-6 py-3.5 rounded-xl bg-white text-corpnavy hover:bg-slate-100 font-bold text-sm sm:text-base shadow-md transition-all">
+            ทดลองเล่นระบบหลังบ้าน
+          </button>
+          <button type="button" onclick="navigateTo('packages')" class="px-6 py-3.5 rounded-xl bg-champagne hover:bg-champagne-dark text-white font-bold text-sm sm:text-base shadow-md transition-all">
+            ดูแพ็กเกจและราคา (เริ่ม 5,900.-)
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sticky Mobile Bottom Action Bar (Demo Only) -->
+    <div id="demo-mobile-sticky-bar" class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200 p-2.5 shadow-[0_-6px_24px_rgba(15,37,64,0.12)]">
+      <div class="grid grid-cols-2 gap-2.5 max-w-md mx-auto">
+        <a id="demo-mob-phone" href="tel:0971451628" class="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-corpnavy text-white font-bold text-xs">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <span>โทรออกทันที</span>
+        </a>
+        <a id="demo-mob-line" href="https://line.me/ti/p/~joeslave" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-[#06C755] text-white font-bold text-xs">
+          <span>ทัก LINE ทันที</span>
+        </a>
+      </div>
+    </div>
+  </main>
+
+
+  <!-- ======================================================================= -->
+  <!-- VIEW 2: ทดลองระบบหลังบ้าน (#admin) — INTERACTIVE STARTER ADMIN PANEL    -->
+  <!-- ======================================================================= -->
+  <section id="view-admin" class="hidden animate-view py-8 sm:py-10 min-h-[calc(100vh-4rem)]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+
+      <!-- Admin Header & Preset Switcher Card -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-card space-y-5">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-md bg-corpteal-soft text-corpteal text-[11px] font-bold uppercase">Interactive Demo</span>
+              <span class="text-xs text-slate-400">บันทึกอัตโนมัติลงเบราว์เซอร์ (localStorage)</span>
+            </div>
+            <h1 class="text-xl sm:text-2xl font-extrabold text-corpnavy mt-1">ระบบหลังบ้านจำลอง (Starter Admin Panel)</h1>
+            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">ลองเปลี่ยนกลุ่มธุรกิจ แก้ไขข้อความ อัปโหลดรูปภาพ หรือปรับราคา แล้วกด "ดูหน้าเว็บจริง" เพื่อเห็นผลลัพธ์ทันที</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+            <button type="button" onclick="navigateTo('demo')" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-corpteal hover:bg-corpteal-light text-white text-xs sm:text-sm font-bold shadow-sm transition-colors">
+              <span>ดูหน้าเว็บจริง</span>
+              <span>&rarr;</span>
+            </button>
+            <button type="button" onclick="openConfirmModal('รีเซ็ตข้อมูลเริ่มต้น?', 'ข้อมูลและรูปภาพที่คุณทดลองแก้ไขทั้งหมดจะกลับคืนสู่ค่าเริ่มต้นของเดโม', resetToDefault)" class="px-4 py-2.5 rounded-xl border border-slate-300 hover:border-rose-400 hover:text-rose-600 text-slate-600 text-xs sm:text-sm font-semibold transition-colors">
+              รีเซ็ตข้อมูลเริ่มต้น
+            </button>
+          </div>
+        </div>
+
+        <!-- 3 Industry Preset Switcher Buttons -->
+        <div class="pt-4 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center gap-3">
+          <span class="text-xs font-bold text-corpnavy shrink-0">สลับตัวอย่างธุรกิจใน 1 คลิก:</span>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" data-preset="studio" onclick="applyIndustryPreset('studio')" class="preset-btn px-3.5 py-2 rounded-xl border text-xs font-bold transition-all">
+              ธุรกิจทั่วไป / โชว์รูม
+            </button>
+            <button type="button" data-preset="clinic" onclick="applyIndustryPreset('clinic')" class="preset-btn px-3.5 py-2 rounded-xl border text-xs font-bold transition-all">
+              คลินิก / สุขภาพ
+            </button>
+            <button type="button" data-preset="resort" onclick="applyIndustryPreset('resort')" class="preset-btn px-3.5 py-2 rounded-xl border text-xs font-bold transition-all">
+              รีสอร์ท / คาเฟ่
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Admin Layout: Left/Top 3 Sub-Tabs + Workspace -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+        <!-- Sub-Tab Navigation -->
+        <aside class="lg:col-span-3 bg-white rounded-2xl border border-slate-200 p-3 shadow-card lg:sticky lg:top-24">
+          <p class="hidden lg:block px-3 py-2 text-[11px] font-bold uppercase tracking-wider text-slate-400">เมนูจัดการเว็บไซต์</p>
+          <div class="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-1.5">
+            <button type="button" data-admintab="general" onclick="switchAdminTab('general')" class="admin-subtab-btn flex items-center gap-2.5 px-3.5 py-3 rounded-xl text-xs sm:text-sm font-bold text-left transition-all">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+              <span>แก้ไขหน้าแรก &amp; ข้อมูลติดต่อ</span>
+            </button>
+            <button type="button" data-admintab="services" onclick="switchAdminTab('services')" class="admin-subtab-btn flex items-center justify-between gap-2 px-3.5 py-3 rounded-xl text-xs sm:text-sm font-bold text-left transition-all">
+              <span class="flex items-center gap-2.5">
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+                <span>จัดการสินค้า / บริการ &amp; ราคา</span>
+              </span>
+              <span id="admin-count-services" class="px-2 py-0.5 rounded-full bg-slate-100 text-corpnavy text-[10px] font-bold">0</span>
+            </button>
+            <button type="button" data-admintab="gallery" onclick="switchAdminTab('gallery')" class="admin-subtab-btn flex items-center justify-between gap-2 px-3.5 py-3 rounded-xl text-xs sm:text-sm font-bold text-left transition-all">
+              <span class="flex items-center gap-2.5">
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+                <span>จัดการแกลเลอรีรูปภาพ</span>
+              </span>
+              <span id="admin-count-gallery" class="px-2 py-0.5 rounded-full bg-slate-100 text-corpnavy text-[10px] font-bold">0</span>
+            </button>
+          </div>
+        </aside>
+
+        <!-- Sub-Tab Workspace -->
+        <div class="lg:col-span-9 space-y-6">
+
+          <!-- ADMIN TAB 1: GENERAL & CONTACT -->
+          <div id="admin-panel-general" class="admin-panel bg-white rounded-2xl border border-slate-200 p-5 sm:p-7 shadow-card">
+            <div class="border-b border-slate-100 pb-4 mb-5">
+              <h2 class="text-lg font-extrabold text-corpnavy">แก้ไขหน้าแรก &amp; ข้อมูลติดต่อ</h2>
+              <p class="text-xs text-slate-500 mt-0.5">ปรับชื่อธุรกิจ ข้อความต้อนรับ รูปหน้าปก และช่องทางติดต่อได้เองตลอด 24 ชม.</p>
+            </div>
+
+            <form id="admin-general-form" onsubmit="handleSaveGeneral(event)" class="space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-bold text-corpnavy mb-1.5">ชื่อธุรกิจ / ชื่อแบรนด์ *</label>
+                  <input id="ed-bizname" type="text" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-corpteal/30 focus:border-corpteal" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-corpnavy mb-1.5">คำโปรยด้านบน (Tagline)</label>
+                  <input id="ed-tagline" type="text" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-corpteal/30 focus:border-corpteal" />
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-corpnavy mb-1.5">พาดหัวหลักหน้าแรก (Hero Headline) *</label>
+                <input id="ed-headline" type="text" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-corpteal/30 focus:border-corpteal" />
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-corpnavy mb-1.5">รายละเอียดแนะนำธุรกิจ (Hero Description)</label>
+                <textarea id="ed-desc" rows="3" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-corpteal/30 focus:border-corpteal resize-none"></textarea>
+              </div>
+
+              <!-- Hero Image: Both Direct File Upload & URL Input -->
+              <div class="p-4 rounded-xl bg-softslate border border-slate-200 space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <label class="text-xs font-bold text-corpnavy">รูปภาพหลักหน้าแรก (Hero Image)</label>
+                  <button type="button" onclick="document.getElementById('ed-hero-file').click()" class="px-3 py-1.5 rounded-lg bg-corpteal hover:bg-corpteal-light text-white text-xs font-semibold transition-colors">
+                    + อัปโหลดรูปจากเครื่อง
+                  </button>
+                  <input id="ed-hero-file" type="file" accept="image/*" class="hidden" onchange="handleHeroFileUpload(event)" />
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center">
+                  <div class="sm:col-span-4">
+                    <img id="ed-hero-preview" src="" alt="ตัวอย่างรูปหลัก" class="w-full h-24 object-cover rounded-xl border border-slate-200 bg-slate-100" />
+                  </div>
+                  <div class="sm:col-span-8 space-y-1.5">
+                    <input id="ed-hero-url" type="text" placeholder="หรือวางลิงก์รูปภาพ (https://...)" oninput="syncHeroPreview(this.value)" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-300 text-xs sm:text-sm focus:outline-none focus:border-corpteal" />
+                    <p class="text-[11px] text-slate-400">ระบบจะย่อขนาดรูปอัตโนมัติ (สูงสุด 800px) เพื่อให้เว็บโหลดเร็วและไม่เปลืองพื้นที่</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
+                <div>
+                  <label class="block text-xs font-bold text-corpnavy mb-1.5">เบอร์โทรศัพท์</label>
+                  <input id="ed-phone" type="text" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-corpteal" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-corpnavy mb-1.5">LINE ID (สำหรับแสดงผล)</label>
+                  <input id="ed-line" type="text" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-corpteal" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-corpnavy mb-1.5">เวลาเปิดทำการ</label>
+                  <input id="ed-hours" type="text" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-corpteal" />
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-corpnavy mb-1.5">ที่อยู่สถานประกอบการ</label>
+                <input id="ed-address" type="text" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-corpteal" />
+              </div>
+
+              <div class="pt-3 flex flex-wrap items-center justify-end gap-3 border-t border-slate-100">
+                <button type="button" onclick="navigateTo('demo')" class="px-4 py-2.5 rounded-xl border border-slate-300 text-corpnavy text-xs sm:text-sm font-semibold hover:bg-slate-50 transition-colors">
+                  ดูผลลัพธ์หน้าบ้าน
+                </button>
+                <button type="submit" class="px-6 py-2.5 rounded-xl bg-corpteal hover:bg-corpteal-light text-white text-sm font-bold shadow-sm transition-colors">
+                  บันทึกการเปลี่ยนแปลง
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- ADMIN TAB 2: SERVICES / PRODUCTS & PRICES -->
+          <div id="admin-panel-services" class="admin-panel hidden space-y-6">
+            <!-- Add New Service Form -->
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-card">
+              <h2 class="text-base sm:text-lg font-extrabold text-corpnavy mb-4">เพิ่มรายการสินค้า / บริการใหม่</h2>
+              <form id="admin-add-service-form" onsubmit="handleAddService(event)" class="space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+                  <div class="sm:col-span-1">
+                    <label class="block text-xs font-bold text-corpnavy mb-1">ชื่อสินค้า / บริการ *</label>
+                    <input id="add-srv-title" type="text" required placeholder="เช่น แพ็กเกจออกแบบห้องรับแขก" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-corpteal" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold text-corpnavy mb-1">หมวดหมู่ *</label>
+                    <input id="add-srv-cat" type="text" required placeholder="เช่น บริการแนะนำ" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-corpteal" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold text-corpnavy mb-1">ราคา (บาท) *</label>
+                    <input id="add-srv-price" type="text" required placeholder="เช่น 15,900 หรือ เริ่มต้น 2,500" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-corpteal" />
+                  </div>
+                </div>
+
+                <div>
+                  <label class="block text-xs font-bold text-corpnavy mb-1">คำอธิบายสั้นๆ *</label>
+                  <input id="add-srv-desc" type="text" required placeholder="อธิบายจุดเด่นหรือสิ่งที่ลูกค้าจะได้รับ" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-corpteal" />
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center p-3.5 rounded-xl bg-softslate border border-slate-200">
+                  <div class="sm:col-span-5 flex items-center gap-2">
+                    <button type="button" onclick="document.getElementById('add-srv-file').click()" class="px-3.5 py-2 rounded-lg bg-corpnavy hover:bg-corpnavy-mid text-white text-xs font-semibold shrink-0">
+                      อัปโหลดรูปภาพ
+                    </button>
+                    <input id="add-srv-file" type="file" accept="image/*" class="hidden" onchange="handleNewServiceFile(event)" />
+                    <span id="add-srv-file-label" class="text-xs text-slate-500 truncate">ยังไม่ได้เลือกไฟล์</span>
+                  </div>
+                  <div class="sm:col-span-7">
+                    <input id="add-srv-url" type="url" placeholder="หรือวาง URL รูปภาพ (https://...)" class="w-full px-3 py-2 rounded-lg bg-white border border-slate-300 text-xs focus:outline-none focus:border-corpteal" />
+                  </div>
+                </div>
+
+                <div class="flex justify-end">
+                  <button type="submit" class="px-5 py-2.5 rounded-xl bg-corpteal hover:bg-corpteal-light text-white text-sm font-bold shadow-sm transition-colors">
+                    + เพิ่มรายการขึ้นหน้าเว็บ
+                  </button>
+                </div>
+              </form>
+            </div>
+
+            <!-- Existing Services Table/List -->
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-card overflow-hidden">
+              <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
+                <h3 class="text-base font-extrabold text-corpnavy">รายการสินค้า / บริการปัจจุบัน</h3>
+                <span class="text-xs text-slate-400">คลิก "แก้ไข" เพื่อปรับราคาหรือรูปภาพ</span>
+              </div>
+              <div id="admin-services-list" class="divide-y divide-slate-100">
+                <!-- Rendered dynamically -->
+              </div>
+            </div>
+          </div>
+
+          <!-- ADMIN TAB 3: GALLERY MANAGER -->
+          <div id="admin-panel-gallery" class="admin-panel hidden space-y-6">
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-card">
+              <h2 class="text-base sm:text-lg font-extrabold text-corpnavy mb-4">เพิ่มรูปภาพเข้าแกลเลอรี</h2>
+              <form id="admin-add-gallery-form" onsubmit="handleAddGallery(event)" class="space-y-4">
+                <div
+                  id="gallery-dropzone"
+                  onclick="document.getElementById('gal-file-input').click()"
+                  class="border-2 border-dashed border-slate-300 hover:border-corpteal rounded-2xl p-6 text-center cursor-pointer bg-softslate transition-colors"
+                >
+                  <input id="gal-file-input" type="file" accept="image/*" class="hidden" onchange="handleGalleryFileSelect(event)" />
+                  <img id="gal-preview-img" src="" alt="Preview" class="hidden max-h-36 mx-auto rounded-xl mb-3 object-cover border border-slate-200" />
+                  <p id="gal-drop-label" class="text-sm font-bold text-corpnavy">ลากและวางรูปภาพที่นี่ หรือคลิกเลือกไฟล์จากเครื่อง</p>
+                  <p class="text-xs text-slate-400 mt-1">รองรับ JPG, PNG, WebP (บีบอัดอัตโนมัติไม่ให้เกิน 800px)</p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                  <input id="gal-url-input" type="url" placeholder="หรือวางลิงก์รูปภาพ (https://...)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-corpteal" />
+                  <input id="gal-caption-input" type="text" required placeholder="คำอธิบายใต้ภาพ (Caption) *" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-corpteal" />
+                </div>
+
+                <div class="flex justify-end">
+                  <button type="submit" class="px-5 py-2.5 rounded-xl bg-corpteal hover:bg-corpteal-light text-white text-sm font-bold shadow-sm transition-colors">
+                    + เพิ่มรูปเข้าแกลเลอรี
+                  </button>
+                </div>
+              </form>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-card">
+              <h3 class="text-base font-extrabold text-corpnavy mb-4">รูปภาพทั้งหมดในแกลเลอรี</h3>
+              <div id="admin-gallery-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-4">
+                <!-- Rendered dynamically -->
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ======================================================================= -->
+  <!-- VIEW 3: แพ็กเกจขาย & เงื่อนไขการจ้างงาน (#packages)                    -->
+  <!-- ======================================================================= -->
+  <section id="view-packages" class="hidden animate-view">
+
+    <!-- Bold Corporate Header -->
+    <div class="bg-gradient-to-br from-corpnavy via-corpnavy-mid to-corpteal text-white py-14 sm:py-18">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4">
+        <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-white/20 text-xs font-bold tracking-wide text-teal-100">
+          KW WEB STUDIO • แพ็กเกจราคาโปรโมชั่นพิเศษ
+        </span>
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-tight">
+          แพ็กเกจจัดทำเว็บไซต์ธุรกิจ พร้อมระบบหลังบ้าน
+        </h1>
+        <p class="text-base sm:text-lg text-teal-100 font-medium">
+          จ่ายครั้งเดียวจบ ไม่มีรายเดือนแอบแฝง &bull; ลูกค้าถือสิทธิ์โดเมน 100%
+        </p>
+      </div>
+    </div>
+
+    <!-- 3 Pricing Cards Side by Side -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-8 pb-16">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-7 items-stretch">
+
+        <!-- CARD 1: BUSINESS STARTER -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-soft p-6 sm:p-7 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Package 01</span>
+              <span class="px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-bold">ประหยัด 4,000.-</span>
+            </div>
+            <h2 class="text-xl font-extrabold text-corpnavy">BUSINESS STARTER</h2>
+            <p class="text-xs text-slate-500 mt-1">เริ่มต้นเปิดหน้าร้านออนไลน์ที่ดูน่าเชื่อถือ พร้อมแก้ข้อมูลเองได้ 24 ชม.</p>
+
+            <div class="mt-5 pb-5 border-b border-slate-100">
+              <div class="flex items-baseline gap-2.5">
+                <span class="text-4xl font-extrabold text-corpnavy">5,900.-</span>
+                <span class="text-sm text-slate-400 line-through">ปกติ 9,900.-</span>
+              </div>
+              <div class="mt-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-softslate border border-slate-200 text-xs font-bold text-corpnavy">
+                <span class="w-2 h-2 rounded-full bg-corpteal"></span>
+                มัดจำเริ่มงาน 50% (2,950.-)
+              </div>
+            </div>
+
+            <ul class="mt-5 space-y-3 text-sm text-slate-700">
+              <li class="flex items-start gap-2.5"><span class="text-corpteal font-bold">✓</span><span>เว็บไซต์หน้าเดียวครบจบ (Landing Page)</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-corpteal font-bold">✓</span><span>ระบบหลังบ้านเพิ่ม/ลบ/แก้ไขข้อมูลและราคาเอง 24 ชม.</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-corpteal font-bold">✓</span><span>รองรับมือถือ 100% พร้อมปุ่มทัก LINE / โทร / แผนที่</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-corpteal font-bold">✓</span><span>ส่งงานไวภายใน 3-5 วัน</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-corpteal font-bold">✓</span><span>ถือสิทธิ์ชื่อโดเมน 100%</span></li>
+            </ul>
+          </div>
+
+          <button type="button" onclick="openPackageOrderModal('BUSINESS STARTER', '5,900', '2,950')" class="mt-7 w-full py-3.5 px-5 rounded-xl bg-corpnavy hover:bg-corpnavy-mid text-white font-bold text-sm shadow-sm transition-all">
+            เลือกแพ็กเกจ Starter
+          </button>
+        </div>
+
+        <!-- CARD 2: BUSINESS PRO (ELEVATED CENTER FEATURED) -->
+        <div class="bg-white rounded-2xl border-2 border-corpteal shadow-elevated p-6 sm:p-7 flex flex-col justify-between relative lg:-translate-y-2">
+          <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-champagne text-white text-xs font-extrabold tracking-wide shadow-md whitespace-nowrap">
+            ★ ยอดนิยม (คุ้มค่าที่สุด)
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3 pt-1">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-corpteal">Package 02</span>
+              <span class="px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-bold">ประหยัด 6,400.-</span>
+            </div>
+            <h2 class="text-xl font-extrabold text-corpnavy">BUSINESS PRO</h2>
+            <p class="text-xs text-slate-500 mt-1">ครบเครื่องเรื่องปิดการขาย วางโครงสร้าง SEO พร้อมแบนเนอร์โฆษณาแถมฟรี</p>
+
+            <div class="mt-5 pb-5 border-b border-slate-100">
+              <div class="flex items-baseline gap-2.5">
+                <span class="text-4xl font-extrabold text-corpteal">9,500.-</span>
+                <span class="text-sm text-slate-400 line-through">ปกติ 15,900.-</span>
+              </div>
+              <div class="mt-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-corpteal-soft border border-corpteal-border text-xs font-bold text-corpteal">
+                <span class="w-2 h-2 rounded-full bg-corpteal"></span>
+                มัดจำเริ่มงาน 50% (4,750.-)
+              </div>
+            </div>
+
+            <ul class="mt-5 space-y-3 text-sm text-slate-700">
+              <li class="flex items-start gap-2.5"><span class="text-corpteal font-bold">✓</span><span>เว็บไซต์เต็มรูปแบบสูงสุด 5 หน้าหลัก</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-corpteal font-bold">✓</span><span>ระบบหลังบ้าน + จัดการแกลเลอรีและบทความ</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-corpteal font-bold">✓</span><span>ระบบฟอร์มจองคิว / ขอใบเสนอราคา</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-corpteal font-bold">✓</span><span>วางโครงสร้าง On-Page SEO + ปักหมุด Google Maps</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-champagne-dark font-bold">★</span><span><strong>แถมฟรี!</strong> ออกแบบภาพแบนเนอร์โปรโมตธุรกิจ 3 ภาพ</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-corpteal font-bold">✓</span><span>ส่งงาน 5-7 วัน + ดูแลแก้ไขฟรี 30 วัน</span></li>
+            </ul>
+          </div>
+
+          <button type="button" onclick="openPackageOrderModal('BUSINESS PRO', '9,500', '4,750')" class="mt-7 w-full py-3.5 px-5 rounded-xl bg-corpteal hover:bg-corpteal-light text-white font-bold text-sm shadow-md transition-all">
+            เลือกแพ็กเกจ Business Pro
+          </button>
+        </div>
+
+        <!-- CARD 3: CORPORATE & ENTERPRISE -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-soft p-6 sm:p-7 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Package 03</span>
+              <span class="px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-bold">ประหยัด 9,000.-</span>
+            </div>
+            <h2 class="text-xl font-extrabold text-corpnavy">CORPORATE &amp; ENTERPRISE</h2>
+            <p class="text-xs text-slate-500 mt-1">สำหรับคลินิก โรงเรียน บริษัท หรือองค์กรที่ต้องการระบบจัดการขั้นสูงครบวงจร</p>
+
+            <div class="mt-5 pb-5 border-b border-slate-100">
+              <div class="flex items-baseline gap-2.5">
+                <span class="text-4xl font-extrabold text-corpnavy">15,900.-</span>
+                <span class="text-sm text-slate-400 line-through">ปกติ 24,900.-</span>
+              </div>
+              <div class="mt-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-softslate border border-slate-200 text-xs font-bold text-corpnavy">
+                <span class="w-2 h-2 rounded-full bg-champagne"></span>
+                มัดจำเริ่มงาน 50% (7,950.-)
+              </div>
+            </div>
+
+            <ul class="mt-5 space-y-3 text-sm text-slate-700">
+              <li class="flex items-start gap-2.5"><span class="text-corpteal font-bold">✓</span><span>เว็บไซต์องค์กรสูงสุด 10 หน้า + ดีไซน์เฉพาะแบรนด์</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-corpteal font-bold">✓</span><span>ระบบหลังบ้านขั้นสูง + Export ข้อมูลลูกค้า Excel/CSV</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-corpteal font-bold">✓</span><span>ระบบแค็ตตาล็อกค้นหา/กรองสินค้า หรือฟอร์มเฉพาะทาง</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-corpteal font-bold">✓</span><span>บริการย้ายข้อมูลจากเว็บเดิม + วางระบบ SEO เชิงลึก</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-champagne-dark font-bold">★</span><span><strong>แถมฟรี!</strong> ชุดสื่อโฆษณา 6 ภาพ + ดูแลแก้ไขฟรี 60 วัน</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-corpteal font-bold">✓</span><span>ส่งงาน 7-10 วัน + คู่มือใช้งานทีมงาน</span></li>
+            </ul>
+          </div>
+
+          <button type="button" onclick="openPackageOrderModal('CORPORATE & ENTERPRISE', '15,900', '7,950')" class="mt-7 w-full py-3.5 px-5 rounded-xl bg-corpnavy hover:bg-corpnavy-mid text-white font-bold text-sm shadow-sm transition-all">
+            เลือกแพ็กเกจ Enterprise
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Clean Feature Comparison Table (8 Rows) -->
+    <div class="bg-white border-y border-slate-200 py-14 sm:py-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-9">
+          <span class="text-xs font-bold tracking-[0.18em] uppercase text-corpteal">COMPARE PACKAGES</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-corpnavy mt-1">ตารางเปรียบเทียบรายละเอียดทั้ง 3 แพ็กเกจ</h2>
+        </div>
+
+        <div class="overflow-x-auto rounded-2xl border border-slate-200 shadow-card">
+          <table class="w-full text-left border-collapse min-w-[700px] text-sm">
+            <thead>
+              <tr class="bg-corpnavy text-white">
+                <th class="py-4 px-5 font-bold w-[24%]">หัวข้อเปรียบเทียบ</th>
+                <th class="py-4 px-5 font-bold w-[24%]">BUSINESS STARTER<span class="block text-xs font-normal text-teal-200 mt-0.5">5,900.-</span></th>
+                <th class="py-4 px-5 font-bold w-[26%] bg-corpteal">BUSINESS PRO (ยอดนิยม)<span class="block text-xs font-normal text-teal-100 mt-0.5">9,500.-</span></th>
+                <th class="py-4 px-5 font-bold w-[26%]">CORPORATE &amp; ENTERPRISE<span class="block text-xs font-normal text-teal-200 mt-0.5">15,900.-</span></th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 bg-white">
+              <tr>
+                <td class="py-3.5 px-5 font-bold text-corpnavy bg-softslate">โครงสร้างหน้าเว็บ</td>
+                <td class="py-3.5 px-5 text-slate-600">หน้าเดียวครบจบ (Landing Page)</td>
+                <td class="py-3.5 px-5 font-medium text-corpnavy bg-corpteal-soft/35">เต็มรูปแบบสูงสุด 5 หน้าหลัก</td>
+                <td class="py-3.5 px-5 text-slate-700">เต็มรูปแบบสูงสุด 10 หน้า + ดีไซน์เฉพาะแบรนด์</td>
+              </tr>
+              <tr>
+                <td class="py-3.5 px-5 font-bold text-corpnavy bg-softslate">ระบบหลังบ้าน</td>
+                <td class="py-3.5 px-5 text-slate-600">เพิ่ม/ลบ/แก้ไขข้อความ รูปภาพ และราคาเอง 24 ชม.</td>
+                <td class="py-3.5 px-5 font-medium text-corpnavy bg-corpteal-soft/35">จัดการสินค้า แกลเลอรี และบทความข่าวสาร</td>
+                <td class="py-3.5 px-5 text-slate-700">ระบบหลังบ้านขั้นสูง + Export ลูกค้า Excel/CSV</td>
+              </tr>
+              <tr>
+                <td class="py-3.5 px-5 font-bold text-corpnavy bg-softslate">ช่องทางปิดการขาย</td>
+                <td class="py-3.5 px-5 text-slate-600">ปุ่มทัก LINE / ปุ่มโทรออกทันที / แผนที่ Google Maps</td>
+                <td class="py-3.5 px-5 font-medium text-corpnavy bg-corpteal-soft/35">ครบตาม Starter + ฟอร์มจองคิว / ขอใบเสนอราคา</td>
+                <td class="py-3.5 px-5 text-slate-700">ครบตาม Pro + แค็ตตาล็อกค้นหา/กรอง หรือฟอร์มเฉพาะทาง</td>
+              </tr>
+              <tr>
+                <td class="py-3.5 px-5 font-bold text-corpnavy bg-softslate">การค้นหาบน Google / SEO</td>
+                <td class="py-3.5 px-5 text-slate-600">ตั้งค่าพื้นฐาน รองรับมือถือ 100%</td>
+                <td class="py-3.5 px-5 font-medium text-corpnavy bg-corpteal-soft/35">วางโครงสร้าง On-Page SEO ครบทุกหน้า + Google Maps</td>
+                <td class="py-3.5 px-5 text-slate-700">วางระบบ SEO เชิงลึก + ลงข้อมูลตั้งต้นพร้อมติดอันดับ</td>
+              </tr>
+              <tr>
+                <td class="py-3.5 px-5 font-bold text-corpnavy bg-softslate">แบนเนอร์และสื่อแถมฟรี</td>
+                <td class="py-3.5 px-5 text-slate-600">จัดวางภาพแบนเนอร์หน้าเว็บพร้อมใช้</td>
+                <td class="py-3.5 px-5 font-semibold text-corpteal bg-corpteal-soft/35">แถมฟรี! แบนเนอร์โปรโมตธุรกิจ 3 ภาพ</td>
+                <td class="py-3.5 px-5 font-semibold text-corpnavy">แถมฟรี! ชุดสื่อโฆษณา 6 ภาพ</td>
+              </tr>
+              <tr>
+                <td class="py-3.5 px-5 font-bold text-corpnavy bg-softslate">ย้ายข้อมูลจากเว็บเดิม</td>
+                <td class="py-3.5 px-5 text-slate-400">— (ลงข้อมูลใหม่ตามโครงสร้าง)</td>
+                <td class="py-3.5 px-5 text-slate-600 bg-corpteal-soft/35">ช่วยลงข้อมูลตั้งต้นให้พร้อมเปิดเว็บ</td>
+                <td class="py-3.5 px-5 font-semibold text-corpteal">รวมบริการย้ายข้อมูล/รีวิวจากเว็บเดิมครบชุด</td>
+              </tr>
+              <tr>
+                <td class="py-3.5 px-5 font-bold text-corpnavy bg-softslate">ระยะเวลาจัดทำ</td>
+                <td class="py-3.5 px-5 text-slate-600">3–5 วันทำการ</td>
+                <td class="py-3.5 px-5 font-medium text-corpnavy bg-corpteal-soft/35">5–7 วันทำการ</td>
+                <td class="py-3.5 px-5 text-slate-700">7–10 วันทำการ + คู่มือใช้งานทีมงาน</td>
+              </tr>
+              <tr>
+                <td class="py-3.5 px-5 font-bold text-corpnavy bg-softslate">ดูแลแก้ไขหลังส่งมอบ</td>
+                <td class="py-3.5 px-5 text-slate-600">ดูแลระบบพื้นฐานฟรี 15 วัน</td>
+                <td class="py-3.5 px-5 font-medium text-corpnavy bg-corpteal-soft/35">ดูแลและช่วยแก้ไขฟรี 30 วัน</td>
+                <td class="py-3.5 px-5 font-semibold text-corpnavy">ดูแลและช่วยแก้ไขฟรี 60 วัน</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Workflow Timeline (4 Steps) -->
+    <div class="py-14 sm:py-16 bg-softslate">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <span class="text-xs font-bold tracking-[0.18em] uppercase text-corpteal">SIMPLE WORKFLOW</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-corpnavy mt-1">ขั้นตอนการทำงาน 4 ขั้นตอน</h2>
+          <p class="text-sm text-slate-500 mt-1.5">ชัดเจน โปร่งใส ตรวจสอบงานจริงได้ก่อนชำระงวดสุดท้าย</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-card relative">
+            <span class="w-10 h-10 rounded-xl bg-corpnavy text-white font-extrabold text-sm flex items-center justify-center mb-4">01</span>
+            <h3 class="font-extrabold text-corpnavy text-base">เลือกแพ็กเกจ &amp; มัดจำ 50%</h3>
+            <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">ส่งข้อมูลธุรกิจ รูปภาพ โลโก้ และชำระมัดจำ 50% เพื่อจองคิวและเริ่มงานทันที</p>
+          </div>
+          <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-card relative">
+            <span class="w-10 h-10 rounded-xl bg-corpteal text-white font-extrabold text-sm flex items-center justify-center mb-4">02</span>
+            <h3 class="font-extrabold text-corpnavy text-base">ออกแบบ &amp; ส่งลิงก์ทดสอบ</h3>
+            <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">พัฒนาเว็บไซต์พร้อมระบบหลังบ้าน และส่ง Test Link ให้ตรวจสอบทั้งมือถือและคอมพิวเตอร์</p>
+          </div>
+          <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-card relative">
+            <span class="w-10 h-10 rounded-xl bg-corpnavy text-white font-extrabold text-sm flex items-center justify-center mb-4">03</span>
+            <h3 class="font-extrabold text-corpnavy text-base">ปรับแก้ไขให้ลงตัว</h3>
+            <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">ปรับแก้ดีไซน์ สีสัน และข้อความได้ฟรี 2 รอบ (ภายในขอบเขตแพ็กเกจ) จนกว่าจะพอใจ</p>
+          </div>
+          <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-card relative">
+            <span class="w-10 h-10 rounded-xl bg-champagne text-white font-extrabold text-sm flex items-center justify-center mb-4">04</span>
+            <h3 class="font-extrabold text-corpnavy text-base">ชำระ 50% ที่เหลือ &amp; ส่งมอบ</h3>
+            <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">เชื่อมต่อโดเมนจริง มอบสิทธิ์โดเมน 100% พร้อมสอนวิธีใช้งานระบบหลังบ้านครบทุกขั้นตอน</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Payment & Service Terms (4 Crisp Info Cards) -->
+    <div class="py-14 sm:py-16 bg-white border-t border-slate-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <span class="text-xs font-bold tracking-[0.18em] uppercase text-corpteal">TERMS &amp; GUARANTEE</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-corpnavy mt-1">เงื่อนไขการชำระเงินและการรับประกัน</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div class="bg-softslate rounded-2xl border border-slate-200 border-l-4 border-l-corpteal p-6 space-y-2">
+            <h3 class="font-extrabold text-corpnavy text-base">1. เงื่อนไขการมัดจำ (แบ่งจ่าย 2 งวด 50% / 50%)</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              มัดจำ 50% ก่อนเริ่มงาน (<strong>Starter 2,950.- / Pro 4,750.- / Enterprise 7,950.-</strong>) และชำระอีก 50% เมื่อตรวจงานผ่าน Test Link เสร็จสมบูรณ์ก่อนเปิดใช้งานบนโดเมนจริง
+            </p>
+          </div>
+          <div class="bg-softslate rounded-2xl border border-slate-200 border-l-4 border-l-corpnavy p-6 space-y-2">
+            <h3 class="font-extrabold text-corpnavy text-base">2. ไม่มีค่าบริการรายเดือนแอบแฝง</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              ค่าจัดทำเว็บไซต์จ่ายครั้งเดียวจบ ลูกค้าเป็นเจ้าของโดเมน 100% (มีเฉพาะค่าต่ออายุชื่อโดเมน <strong>.com ตามจริงในปีถัดไปประมาณ 400–500 บาท/ปี</strong> ซึ่งลูกค้าต่อตรงกับผู้ให้บริการได้เอง)
+            </p>
+          </div>
+          <div class="bg-softslate rounded-2xl border border-slate-200 border-l-4 border-l-corpnavy p-6 space-y-2">
+            <h3 class="font-extrabold text-corpnavy text-base">3. การเตรียมข้อมูลและระยะเวลา</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              นับวันทำงานหลังจากได้รับข้อมูลครบและชำระมัดจำเรียบร้อย หากยังไม่มีภาพหรือข้อความ สามารถให้ทีมช่วยวางโครงสร้างและเขียนคำโฆษณาเบื้องต้นให้ได้
+            </p>
+          </div>
+          <div class="bg-softslate rounded-2xl border border-slate-200 border-l-4 border-l-corpteal p-6 space-y-2">
+            <h3 class="font-extrabold text-corpnavy text-base">4. การดูแลหลังส่งมอบ</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              <strong>Starter</strong> ดูแลระบบพื้นฐาน 15 วัน &bull; <strong>Business Pro</strong> ดูแลแก้ไขฟรี 30 วัน &bull; <strong>Corporate &amp; Enterprise</strong> ดูแลแก้ไขฟรี 60 วัน พร้อมให้คำปรึกษาการใช้งานตลอดเวลา
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Interactive FAQ Accordion (5 Questions) -->
+    <div class="py-14 sm:py-16 bg-softslate border-t border-slate-200">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-9">
+          <span class="text-xs font-bold tracking-[0.18em] uppercase text-corpteal">FAQ</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-corpnavy mt-1">คำถามที่พบบ่อย</h2>
+        </div>
+
+        <div id="faq-accordion" class="space-y-3">
+          <!-- Rendered dynamically -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ======================================================================= -->
+  <!-- AGENCY FOOTER (ALWAYS AT BOTTOM)                                        -->
+  <!-- ======================================================================= -->
+  <footer class="bg-corpnavy text-slate-300 border-t border-white/10 py-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-center md:text-left">
+      <div class="space-y-1">
+        <p class="font-bold text-white">
+          KW WEB STUDIO — รับทำเว็บไซต์ธุรกิจ พร้อมระบบหลังบ้าน
+        </p>
+        <p class="text-slate-300">
+          ติดต่อ: คุณโจ้ (สิทธิศักดิ์) &bull;
+          <a href="tel:0971451628" class="text-teal-300 hover:underline font-semibold">โทร: 097-145-1628</a> &bull;
+          <a href="https://line.me/ti/p/~joeslave" target="_blank" rel="noopener noreferrer" class="text-teal-300 hover:underline font-semibold">LINE ID: joeslave</a>
+        </p>
+      </div>
+      <div class="flex items-center gap-3 shrink-0">
+        <button type="button" onclick="navigateTo('demo')" class="hover:text-white transition-colors">ตัวอย่างหน้าบ้าน</button>
+        <span class="text-slate-600">|</span>
+        <button type="button" onclick="navigateTo('admin')" class="hover:text-white transition-colors">ระบบหลังบ้าน</button>
+        <span class="text-slate-600">|</span>
+        <button type="button" onclick="navigateTo('packages')" class="hover:text-white transition-colors">แพ็กเกจ &amp; เงื่อนไข</button>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- ======================================================================= -->
+  <!-- MODALS: PACKAGE ORDER, QUICK CONTACT, EDIT SERVICE, LIGHTBOX, CONFIRM   -->
+  <!-- ======================================================================= -->
+
+  <!-- 1. Package Order / Consultation Modal -->
+  <div id="package-order-modal" class="hidden fixed inset-0 z-[60] bg-corpnavy/75 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target===this) closeModal('package-order-modal')">
+    <div class="bg-white rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl animate-view">
+      <div class="bg-gradient-to-r from-corpnavy to-corpteal px-6 py-4 text-white flex items-center justify-between">
+        <div>
+          <p class="text-[11px] uppercase tracking-wider text-teal-100 font-semibold">KW WEB STUDIO • สั่งทำเว็บไซต์</p>
+          <h3 id="pom-pkg-name" class="text-lg font-extrabold mt-0.5">BUSINESS PRO</h3>
+        </div>
+        <button type="button" onclick="closeModal('package-order-modal')" class="p-1.5 rounded-lg hover:bg-white/15 text-white">✕</button>
+      </div>
+
+      <div class="p-6 space-y-4">
+        <div class="grid grid-cols-2 gap-3">
+          <div class="p-3.5 rounded-xl bg-softslate border border-slate-200">
+            <p class="text-[11px] text-slate-500 font-semibold">ราคาโปรโมชั่นเต็ม</p>
+            <p id="pom-full-price" class="text-xl font-extrabold text-corpnavy mt-0.5">9,500 บาท</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-corpteal-soft border border-corpteal-border">
+            <p class="text-[11px] text-corpteal font-semibold">ยอดมัดจำเริ่มงาน (50%)</p>
+            <p id="pom-deposit-price" class="text-xl font-extrabold text-corpteal mt-0.5">4,750 บาท</p>
+          </div>
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between mb-1.5">
+            <label for="pom-inquiry-text" class="text-xs font-bold text-corpnavy">ข้อความสำหรับส่งสอบถาม (แก้ไขเพิ่มเติมได้)</label>
+            <button type="button" onclick="copyTextFromId('pom-inquiry-text')" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-corpteal hover:text-white text-corpnavy text-xs font-bold transition-colors">
+              <span>คัดลอกข้อความ</span>
+            </button>
+          </div>
+          <textarea id="pom-inquiry-text" rows="4" class="w-full p-3 rounded-xl border border-slate-300 text-xs sm:text-sm text-slate-700 focus:outline-none focus:border-corpteal resize-none"></textarea>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+          <a href="https://line.me/ti/p/~joeslave" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-[#06C755] hover:bg-[#05B34C] text-white font-bold text-sm shadow-sm transition-colors">
+            <span>ทัก LINE: joeslave</span>
+          </a>
+          <a href="tel:0971451628" class="flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-corpnavy hover:bg-corpnavy-mid text-white font-bold text-sm shadow-sm transition-colors">
+            <span>โทร: 097-145-1628</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Quick Agency Contact Modal -->
+  <div id="quick-contact-modal" class="hidden fixed inset-0 z-[60] bg-corpnavy/75 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target===this) closeModal('quick-contact-modal')">
+    <div class="bg-white rounded-2xl max-w-md w-full overflow-hidden shadow-2xl animate-view">
+      <div class="bg-corpnavy px-6 py-4 text-white flex items-center justify-between">
+        <div>
+          <p class="text-[11px] uppercase tracking-wider text-teal-300 font-bold">KW WEB STUDIO</p>
+          <h3 class="text-lg font-extrabold mt-0.5">สนใจทำเว็บไซต์ / ปรึกษาฟรี</h3>
+        </div>
+        <button type="button" onclick="closeModal('quick-contact-modal')" class="p-1.5 rounded-lg hover:bg-white/15 text-white">✕</button>
+      </div>
+      <div class="p-6 space-y-4">
+        <p class="text-sm text-slate-600 leading-relaxed">
+          ปรึกษาโครงสร้างเว็บไซต์สำหรับธุรกิจของคุณ หรือขอให้จัดทำหน้าตัวอย่างเบื้องต้นให้ดูก่อน ติดต่อ <strong>คุณโจ้ (สิทธิศักดิ์)</strong> ได้โดยตรงครับ
+        </p>
+        <div class="space-y-2.5">
+          <a href="tel:0971451628" class="flex items-center justify-between p-4 rounded-xl bg-softslate border border-slate-200 hover:border-corpnavy transition-colors">
+            <div>
+              <p class="text-xs text-slate-500">โทรศัพท์สายตรง</p>
+              <p class="text-base font-extrabold text-corpnavy">097-145-1628</p>
+            </div>
+            <span class="px-3 py-1.5 rounded-lg bg-corpnavy text-white text-xs font-bold">โทรออก</span>
+          </a>
+          <a href="https://line.me/ti/p/~joeslave" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-4 rounded-xl bg-[#06C755]/10 border border-[#06C755]/30 hover:bg-[#06C755]/15 transition-colors">
+            <div>
+              <p class="text-xs text-emerald-700">LINE ID</p>
+              <p class="text-base font-extrabold text-emerald-900">joeslave</p>
+            </div>
+            <span class="px-3 py-1.5 rounded-lg bg-[#06C755] text-white text-xs font-bold">แอด LINE &rarr;</span>
+          </a>
+        </div>
+        <button type="button" onclick="closeModal('quick-contact-modal'); navigateTo('packages');" class="w-full py-2.5 rounded-xl border border-corpteal text-corpteal hover:bg-corpteal hover:text-white text-xs font-bold transition-colors">
+          ดูรายละเอียดแพ็กเกจทั้งหมด (เริ่ม 5,900.-)
         </button>
       </div>
     </div>
   </div>
 
-  <!-- ================= ฝั่งหน้าบ้าน (FRONTEND) ================= -->
-  <div id="frontend-view">
-    <header class="bg-white shadow-sm">
-      <div class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center gap-3">
+  <!-- 3. Edit Existing Service Modal (Admin) -->
+  <div id="edit-service-modal" class="hidden fixed inset-0 z-[60] bg-corpnavy/75 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target===this) closeModal('edit-service-modal')">
+    <div class="bg-white rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl animate-view">
+      <div class="px-6 py-4 bg-corpnavy text-white flex items-center justify-between">
+        <h3 class="text-base font-extrabold">แก้ไขรายการสินค้า / บริการ</h3>
+        <button type="button" onclick="closeModal('edit-service-modal')" class="p-1 text-white/80 hover:text-white">✕</button>
+      </div>
+      <form id="edit-srv-form" onsubmit="handleSaveEditService(event)" class="p-6 space-y-3.5">
+        <input id="es-id" type="hidden" />
         <div>
-          <div class="flex items-center gap-2 flex-wrap">
-            <h1 id="site-name" class="text-lg sm:text-2xl font-bold text-slate-900"></h1>
-            <span id="site-status-badge" class="text-xs font-semibold px-2.5 py-0.5 rounded-full"></span>
+          <label class="block text-xs font-bold text-corpnavy mb-1">ชื่อรายการ *</label>
+          <input id="es-title" type="text" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-corpteal" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-corpnavy mb-1">หมวดหมู่ *</label>
+            <input id="es-cat" type="text" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-corpteal" />
           </div>
-          <p id="site-location" class="text-xs text-slate-500 mt-0.5"></p>
+          <div>
+            <label class="block text-xs font-bold text-corpnavy mb-1">ราคา (บาท) *</label>
+            <input id="es-price" type="text" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-corpteal" />
+          </div>
         </div>
-        <div class="flex items-center gap-2 shrink-0">
-          <a id="site-tel-link" href="tel:0971451628" class="hidden sm:inline-flex items-center gap-1 px-3.5 py-2 rounded-lg border border-slate-300 text-xs sm:text-sm font-medium hover:bg-slate-100">
-            📞 โทรสอบถาม
-          </a>
-          <a href="#contact" class="px-3.5 py-2 rounded-lg bg-emerald-600 text-white text-xs sm:text-sm font-medium hover:bg-emerald-700 shadow-sm">
-            💬 ติดต่อ / นัดหมาย
-          </a>
-        </div>
-      </div>
-    </header>
-
-    <!-- Hero Banner -->
-    <section class="relative bg-slate-900 text-white py-14 md:py-20 px-4 overflow-hidden">
-      <img id="hero-img" src="" alt="ภาพหน้าปกธุรกิจตัวอย่าง" class="absolute inset-0 w-full h-full object-cover opacity-35" />
-      <div class="relative max-w-4xl mx-auto text-center space-y-4">
-        <span id="hero-badge" class="inline-block bg-amber-400 text-slate-950 text-xs font-bold px-3 py-1 rounded-full"></span>
-        <h2 id="hero-title" class="text-2xl sm:text-4xl md:text-5xl font-bold leading-tight"></h2>
-        <p id="hero-subtitle" class="text-slate-200 text-sm md:text-lg max-w-2xl mx-auto"></p>
-        <div class="pt-3 flex flex-wrap justify-center gap-3">
-          <a href="#items-section" id="hero-cta-primary" class="px-5 py-3 bg-white text-slate-900 font-semibold rounded-xl shadow hover:bg-slate-100 text-xs sm:text-sm"></a>
-          <button onclick="setMode('admin')" class="px-5 py-3 bg-slate-800/90 border border-slate-600 text-white font-medium rounded-xl hover:bg-slate-800 text-xs sm:text-sm">
-            ⚙️ เปิดดูเมนูหลังบ้านฝั่งซ้าย
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- รายการสินค้า / ห้องพัก / บริการ / เรทรับซื้อ -->
-    <section id="items-section" class="max-w-6xl mx-auto px-4 py-12 md:py-14">
-      <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-2">
         <div>
-          <h3 id="section-heading" class="text-xl sm:text-2xl font-bold text-slate-900"></h3>
-          <p id="section-sub" class="text-xs sm:text-sm text-slate-500"></p>
+          <label class="block text-xs font-bold text-corpnavy mb-1">คำอธิบาย *</label>
+          <textarea id="es-desc" rows="2" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-corpteal resize-none"></textarea>
         </div>
-        <span class="text-xs text-emerald-800 bg-emerald-50 px-3 py-1.5 rounded-lg border border-emerald-200 self-start md:self-auto">
-          💡 อัปเดตข้อมูลและราคาจากระบบหลังบ้านได้ตลอด 24 ชม.
-        </span>
-      </div>
-
-      <div id="items-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
-    </section>
-
-    <!-- ข้อมูลติดต่อ -->
-    <section id="contact" class="bg-white border-t border-slate-200 py-12 px-4">
-      <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
-        <div class="space-y-3">
-          <h4 class="text-xl font-bold text-slate-900">ช่องทางติดต่อและนัดหมายในพื้นที่</h4>
-          <p id="contact-desc" class="text-sm text-slate-600"></p>
-          <div class="pt-2 space-y-2 text-sm">
-            <p>📍 <strong>พื้นที่ให้บริการ:</strong> <span id="contact-address"></span></p>
-            <p>📞 <strong>โทรศัพท์:</strong> <span id="contact-phone"></span></p>
-            <p>💬 <strong>LINE:</strong> <span id="contact-line" class="text-emerald-700 font-semibold"></span></p>
+        <div class="p-3 rounded-xl bg-softslate border border-slate-200 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-corpnavy">รูปภาพรายการ</span>
+            <button type="button" onclick="document.getElementById('es-file').click()" class="text-xs font-bold text-corpteal hover:underline">+ อัปโหลดรูปใหม่</button>
+            <input id="es-file" type="file" accept="image/*" class="hidden" onchange="handleEditServiceFile(event)" />
           </div>
+          <input id="es-url" type="text" placeholder="URL รูปภาพ" class="w-full px-3 py-2 rounded-lg bg-white border border-slate-300 text-xs focus:outline-none focus:border-corpteal" />
         </div>
-        <div class="bg-slate-100 rounded-2xl p-6 border border-slate-200 text-center space-y-2">
-          <div class="text-3xl">🗺️</div>
-          <p class="font-semibold text-slate-800">รองรับปุ่มนำทาง Google Maps & ปุ่มโทร/ทัก LINE</p>
-          <p class="text-xs text-slate-500">ลูกค้าเปิดจากมือถือแล้วกดติดต่อหรือนำทางได้ทันทีในหน้าเดียว</p>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeModal('edit-service-modal')" class="px-4 py-2 rounded-xl border border-slate-300 text-xs font-bold text-slate-600">ยกเลิก</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-corpteal hover:bg-corpteal-light text-white text-xs font-bold">บันทึกการแก้ไข</button>
         </div>
-      </div>
-    </section>
-  </div>
-
-  <!-- ================= ฝั่งหลังบ้าน (ADMIN DASHBOARD WITH LEFT SIDEBAR) ================= -->
-  <div id="admin-view" class="hidden min-h-[calc(100vh-105px)] bg-slate-100">
-    <div class="max-w-7xl mx-auto flex flex-col md:flex-row min-h-[calc(100vh-105px)]">
-
-      <!-- เมนูฝั่งซ้าย (Left Sidebar) -->
-      <aside class="w-full md:w-64 bg-slate-900 text-slate-200 flex flex-col justify-between shrink-0 border-r border-slate-800">
-        <div>
-          <div class="p-4 border-b border-slate-800">
-            <p class="text-[11px] uppercase tracking-wider text-slate-400">ระบบจัดการเว็บไซต์</p>
-            <p id="sidebar-biz-name" class="text-sm font-bold text-white truncate mt-0.5"></p>
-            <span id="sidebar-biz-tag" class="inline-block mt-1.5 text-[11px] bg-slate-800 text-amber-400 px-2 py-0.5 rounded"></span>
-          </div>
-
-          <nav aria-label="เมนูระบบหลังบ้าน" class="p-3 space-y-1">
-            <button onclick="switchAdminTab('dashboard')" id="tab-dashboard" class="admin-nav-btn w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-medium transition text-left">
-              <span>📊</span>
-              <span>ภาพรวมระบบ</span>
-            </button>
-            <button onclick="switchAdminTab('items')" id="tab-items" class="admin-nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs sm:text-sm font-medium transition text-left">
-              <span class="flex items-center gap-2.5"><span>📦</span><span>จัดการรายการ / ราคา</span></span>
-              <span id="sidebar-item-count" class="text-[11px] bg-slate-800 text-slate-300 px-2 py-0.5 rounded-full">0</span>
-            </button>
-            <button onclick="switchAdminTab('banner')" id="tab-banner" class="admin-nav-btn w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-medium transition text-left">
-              <span>🖼️</span>
-              <span>แบนเนอร์ & โปรโมชัน</span>
-            </button>
-          </nav>
-        </div>
-
-        <div class="p-3 border-t border-slate-800 space-y-1 bg-slate-950/40">
-          <button onclick="switchAdminTab('settings')" id="tab-settings" class="admin-nav-btn w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-medium transition text-left">
-            <span>⚙️</span>
-            <span>ตั้งค่าเว็บไซต์ & ติดต่อ</span>
-          </button>
-          <button onclick="setMode('front')" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs text-emerald-400 hover:bg-slate-800 transition text-left">
-            <span>↗️</span>
-            <span>ดูผลลัพธ์หน้าเว็บจริง</span>
-          </button>
-        </div>
-      </aside>
-
-      <!-- พื้นที่ทำงานหลักฝั่งขวา -->
-      <main class="flex-1 p-4 sm:p-6 md:p-8">
-
-        <!-- TAB 1: ภาพรวมระบบ -->
-        <section id="panel-dashboard" class="admin-panel space-y-6">
-          <div class="flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <h2 class="text-xl font-bold text-slate-900">📊 ภาพรวมระบบหลังบ้าน</h2>
-              <p class="text-xs text-slate-500">จัดการข้อมูลทั้งหมดได้ในที่เดียว อัปเดตขึ้นหน้าเว็บทันที</p>
-            </div>
-            <button onclick="switchAdminTab('items')" class="bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold px-4 py-2 rounded-xl shadow-sm">
-              + เพิ่มรายการ / อัปเดตราคา
-            </button>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
-              <p class="text-xs text-slate-500">รายการที่แสดงบนหน้าเว็บ</p>
-              <p class="text-2xl font-bold text-slate-900 mt-1"><span id="dash-active-count">0</span> รายการ</p>
-              <p class="text-[11px] text-emerald-600 mt-1">● ออนไลน์พร้อมให้ลูกค้าดู</p>
-            </div>
-            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
-              <p class="text-xs text-slate-500">สถานะการรับลูกค้า / เปิดให้บริการ</p>
-              <p id="dash-open-status" class="text-lg font-bold text-emerald-700 mt-1">เปิดให้บริการปกติ</p>
-              <button onclick="toggleStoreOpen()" class="text-[11px] text-blue-600 hover:underline mt-1">คลิกเพื่อสลับสถานะเปิด/ปิด</button>
-            </div>
-            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
-              <p class="text-xs text-slate-500">ช่องทางรับลูกค้าหลัก</p>
-              <p id="dash-contact-summary" class="text-sm font-bold text-slate-900 mt-1"></p>
-              <button onclick="switchAdminTab('settings')" class="text-[11px] text-blue-600 hover:underline mt-1">แก้ไขเบอร์โทร / LINE</button>
-            </div>
-          </div>
-
-          <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-3">
-            <h3 class="text-sm font-bold text-slate-900">ทางลัดจัดการด่วน</h3>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
-              <button onclick="switchAdminTab('items')" class="p-3.5 rounded-xl border border-slate-200 hover:border-blue-400 hover:bg-blue-50/40 text-left transition">
-                <p class="font-bold text-slate-900">📦 เพิ่ม / แก้ราคาสินค้า</p>
-                <p class="text-slate-500 mt-0.5">เปลี่ยนราคาห้องพัก เมนู หรือเรทรับซื้ออ้อย/มัน</p>
-              </button>
-              <button onclick="switchAdminTab('banner')" class="p-3.5 rounded-xl border border-slate-200 hover:border-blue-400 hover:bg-blue-50/40 text-left transition">
-                <p class="font-bold text-slate-900">🖼️ เปลี่ยนป้ายโปรโมชัน</p>
-                <p class="text-slate-500 mt-0.5">แก้ข้อความพาดหัวใหญ่บนสุดของหน้าเว็บ</p>
-              </button>
-              <button onclick="switchAdminTab('settings')" class="p-3.5 rounded-xl border border-slate-200 hover:border-blue-400 hover:bg-blue-50/40 text-left transition">
-                <p class="font-bold text-slate-900">⚙️ ตั้งค่าชื่อร้าน & ติดต่อ</p>
-                <p class="text-slate-500 mt-0.5">แก้ชื่อกิจการ ที่ตั้ง เบอร์โทร และไอดี LINE</p>
-              </button>
-            </div>
-          </div>
-        </section>
-
-        <!-- TAB 2: จัดการรายการ / ราคา -->
-        <section id="panel-items" class="admin-panel hidden space-y-6">
-          <div>
-            <h2 class="text-xl font-bold text-slate-900">📦 จัดการรายการ / ราคา / เรทรับซื้อ</h2>
-            <p class="text-xs text-slate-500">เพิ่มรายการใหม่ แก้ไขราคาเดิม หรือเปิด-ปิดการแสดงผลได้ทันที</p>
-          </div>
-
-          <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-4">
-            <h3 class="text-sm font-bold text-slate-800">+ เพิ่มรายการใหม่ขึ้นหน้าเว็บ</h3>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
-              <div>
-                <label class="block text-xs font-medium text-slate-600 mb-1">ชื่อรายการ</label>
-                <input id="new-item-title" type="text" placeholder="เช่น แพริมน้ำ VIP / อ้อยสดคุณภาพดี" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm" />
-              </div>
-              <div>
-                <label class="block text-xs font-medium text-slate-600 mb-1">ราคา / เรทราคา</label>
-                <input id="new-item-price" type="text" placeholder="เช่น 2,500 บาท / 1,350 บาทต่อตัน" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm" />
-              </div>
-              <div>
-                <label class="block text-xs font-medium text-slate-600 mb-1">รายละเอียด / เงื่อนไข</label>
-                <input id="new-item-desc" type="text" placeholder="เช่น รวมอาหารเช้า / ชั่งตรงหน้าลาน" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm" />
-              </div>
-            </div>
-            <button onclick="addNewItem()" class="bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-semibold px-5 py-2.5 rounded-xl">
-              บันทึกและแสดงบนหน้าเว็บ
-            </button>
-          </div>
-
-          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-            <div class="px-5 py-3.5 border-b border-slate-200 bg-slate-50 flex justify-between items-center">
-              <h3 class="text-sm font-bold text-slate-800">รายการทั้งหมดในหมวดนี้</h3>
-              <span class="text-xs text-slate-500">แก้ราคาในช่องแล้วกด "บันทึก" ได้เลย</span>
-            </div>
-            <div id="admin-items-list" class="divide-y divide-slate-200"></div>
-          </div>
-        </section>
-
-        <!-- TAB 3: แบนเนอร์ & โปรโมชัน -->
-        <section id="panel-banner" class="admin-panel hidden space-y-6">
-          <div>
-            <h2 class="text-xl font-bold text-slate-900">🖼️ แบนเนอร์ & ข้อความหน้าแรก</h2>
-            <p class="text-xs text-slate-500">ปรับข้อความพาดหัวและป้ายโปรโมชันเด่นที่ลูกค้าเห็นเป็นอย่างแรก</p>
-          </div>
-
-          <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-4">
-            <div>
-              <label class="block text-xs font-medium text-slate-600 mb-1">ป้ายไฮไลต์ / โปรโมชัน (แถบสีเหลืองด้านบน)</label>
-              <input id="edit-badge" type="text" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm" />
-            </div>
-            <div>
-              <label class="block text-xs font-medium text-slate-600 mb-1">หัวข้อหลักหน้าแรก (Headline)</label>
-              <input id="edit-title" type="text" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm" />
-            </div>
-            <div>
-              <label class="block text-xs font-medium text-slate-600 mb-1">คำอธิบายรองใต้หัวข้อ</label>
-              <textarea id="edit-subtitle" rows="2" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm"></textarea>
-            </div>
-            <button onclick="saveBannerInfo()" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold px-5 py-2.5 rounded-xl">
-              บันทึกแบนเนอร์หน้าแรก
-            </button>
-          </div>
-        </section>
-
-        <!-- TAB 4: ตั้งค่าเว็บไซต์ & ติดต่อ -->
-        <section id="panel-settings" class="admin-panel hidden space-y-6">
-          <div>
-            <h2 class="text-xl font-bold text-slate-900">⚙️ ตั้งค่าเว็บไซต์ & ข้อมูลติดต่อ</h2>
-            <p class="text-xs text-slate-500">กำหนดชื่อกิจการ สถานะเปิด-ปิด และช่องทางติดต่อหลัก</p>
-          </div>
-
-          <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-4">
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div>
-                <label class="block text-xs font-medium text-slate-600 mb-1">ชื่อกิจการ / ร้านค้า</label>
-                <input id="edit-name" type="text" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm" />
-              </div>
-              <div>
-                <label class="block text-xs font-medium text-slate-600 mb-1">สถานะการให้บริการ</label>
-                <select id="edit-is-open" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm bg-white">
-                  <option value="true">เปิดให้บริการ / รับออร์เดอร์ปกติ</option>
-                  <option value="false">ปิดปรับปรุงชั่วคราว / เต็มชั่วคราว</option>
-                </select>
-              </div>
-              <div class="md:col-span-2">
-                <label class="block text-xs font-medium text-slate-600 mb-1">ที่ตั้ง / พื้นที่ให้บริการ</label>
-                <input id="edit-address" type="text" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm" />
-              </div>
-              <div>
-                <label class="block text-xs font-medium text-slate-600 mb-1">เบอร์โทรศัพท์ติดต่อ</label>
-                <input id="edit-phone" type="text" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm" />
-              </div>
-              <div>
-                <label class="block text-xs font-medium text-slate-600 mb-1">ไอดี LINE</label>
-                <input id="edit-line" type="text" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm" />
-              </div>
-            </div>
-
-            <div class="pt-2 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100">
-              <button onclick="saveSettingsInfo()" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold px-5 py-2.5 rounded-xl">
-                บันทึกการตั้งค่าทั้งหมด
-              </button>
-              <button onclick="resetDemoData()" class="text-xs text-slate-500 hover:text-red-600 underline">
-                รีเซ็ตข้อมูลตัวอย่างกลับเป็นค่าเริ่มต้น
-              </button>
-            </div>
-          </div>
-        </section>
-
-      </main>
+      </form>
     </div>
   </div>
 
-  <!-- ปุ่มลอยมุมขวาล่าง สำหรับกดเปิดแบนเนอร์ติดต่อทำเว็บได้ตลอดเวลา -->
-  <button onclick="openPromoPopup()" class="fixed bottom-5 right-5 z-40 bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs sm:text-sm px-4 py-3 rounded-full shadow-xl border-2 border-slate-900 flex items-center gap-2 transition hover:scale-105">
-    <span>🔥 สนใจทำเว็บแบบนี้ 5,000.-</span>
-  </button>
-
-  <!-- ================= POP-UP แบนเนอร์โฆษณารับทำเว็บไซต์ ================= -->
-  <div id="promo-popup" onclick="closePromoPopupOnBackdrop(event)" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="animate-pop relative w-full max-w-lg rounded-3xl overflow-hidden shadow-2xl border border-amber-400/40 bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900 text-white">
-
-      <!-- ปุ่มปิด (X) -->
-      <button onclick="closePromoPopup()" aria-label="ปิดหน้าต่างโฆษณา" class="absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-white/10 hover:bg-white/25 text-white flex items-center justify-center text-sm font-bold transition">
-        ✕
-      </button>
-
-      <!-- ส่วนหัวแบนเนอร์ -->
-      <div class="p-6 sm:p-8 space-y-5">
-        <div class="flex items-center gap-2.5">
-          <div class="w-10 h-10 rounded-xl bg-amber-400 text-slate-950 font-extrabold flex items-center justify-center text-base shadow">
-            KW
-          </div>
-          <div>
-            <span class="text-[11px] uppercase tracking-wider text-amber-400 font-semibold">บริการจัดทำเว็บไซต์ธุรกิจ จ.กาญจนบุรี</span>
-            <p class="text-xs text-slate-300">ดูแลใกล้ชิด นัดคุยงานในพื้นที่ได้จริง</p>
-          </div>
-        </div>
-
-        <div class="space-y-2">
-          <h3 class="text-2xl sm:text-3xl font-bold leading-snug">
-            ครบจบ พร้อมใช้งาน!<br />
-            <span class="text-amber-400">เว็บไซต์ธุรกิจ + ระบบหลังบ้าน</span><br />
-            ในราคา <span class="underline decoration-amber-400">5,000 บาท*</span>
-          </h3>
-          <p class="text-xs text-slate-300">(เหมาะกับธุรกิจที่เพิ่งเริ่มต้นหรือต้องการมีเว็บไซต์เป็นของตัวเอง)</p>
-        </div>
-
-        <!-- จุดเด่น 3 ข้อ -->
-        <div class="bg-white/5 border border-white/10 rounded-2xl p-4 space-y-2 text-xs sm:text-sm text-slate-100">
-          <p>✅ <strong>แก้ไขข้อมูล/ราคาเองได้ 24 ชม.</strong> ผ่านระบบหลังบ้านที่ใช้งานง่าย</p>
-          <p>✅ <strong>รองรับมือถือ 100%</strong> พร้อมปุ่มโทรออกและทัก LINE ทันที</p>
-          <p>✅ <strong>ชื่อโดเมนเป็นกรรมสิทธิ์ของลูกค้า 100%</strong> ไม่มีบวกเพิ่มจุกจิก</p>
-        </div>
-
-        <!-- ปุ่มกดติดต่อทันที -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-          <a href="tel:0971451628" class="flex items-center justify-center gap-2 bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold py-3 px-4 rounded-xl text-sm shadow-lg transition">
-            📞 โทร 097-145-1628
-          </a>
-          <button onclick="copyLineId()" id="popup-line-btn" class="flex items-center justify-center gap-2 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold py-3 px-4 rounded-xl text-sm shadow-lg transition">
-            💬 LINE : joeslave (กดคัดลอก)
-          </button>
-        </div>
-
-        <p class="text-center text-[11px] text-slate-400">
-          *ราคา 5,000 บาท ไม่รวมค่าจดชื่อโดเมนรายปีของลูกค้า • เว็บตัวอย่าง: <span class="text-slate-200">demo.onloq.shop</span>
-        </p>
+  <!-- 4. Gallery Lightbox Modal -->
+  <div id="lightbox-modal" class="hidden fixed inset-0 z-[60] bg-corpnavy/85 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target===this) closeModal('lightbox-modal')">
+    <div class="bg-white rounded-2xl max-w-2xl w-full overflow-hidden shadow-2xl animate-view">
+      <div class="px-5 py-3 bg-corpnavy text-white flex items-center justify-between">
+        <p id="lb-caption" class="text-sm font-bold truncate pr-4"></p>
+        <button type="button" onclick="closeModal('lightbox-modal')" class="p-1 text-white/80 hover:text-white shrink-0">✕</button>
+      </div>
+      <div class="bg-slate-900 flex items-center justify-center max-h-[75vh] overflow-hidden">
+        <img id="lb-img" src="" alt="ภาพขยาย" class="max-h-[75vh] w-auto object-contain" />
       </div>
     </div>
   </div>
 
-  <!-- Footer -->
-  <footer class="bg-slate-900 text-slate-300 text-xs py-5 px-4 border-t border-slate-800">
-    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left">
-      <p>ตัวอย่างเว็บ 4 กลุ่มธุรกิจใน จ.กาญจนบุรี — แพ็กเกจทำเว็บ + ระบบหลังบ้าน <strong class="text-amber-400">5,000 บาท</strong></p>
-      <p>โทร <strong class="text-white">097-145-1628</strong> • LINE: <strong class="text-emerald-400">joeslave</strong></p>
+  <!-- 5. Service Inquiry Modal (Front-End Demo) -->
+  <div id="service-inquiry-modal" class="hidden fixed inset-0 z-[60] bg-corpnavy/75 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target===this) closeModal('service-inquiry-modal')">
+    <div class="bg-white rounded-2xl max-w-md w-full overflow-hidden shadow-2xl animate-view">
+      <div class="px-6 py-4 bg-corpteal text-white flex items-center justify-between">
+        <div>
+          <p class="text-[11px] uppercase tracking-wider text-teal-100 font-semibold">ตัวอย่างหน้าต่างสอบถามสินค้า</p>
+          <h3 id="sim-title" class="text-base font-extrabold mt-0.5"></h3>
+        </div>
+        <button type="button" onclick="closeModal('service-inquiry-modal')" class="p-1 text-white/80 hover:text-white">✕</button>
+      </div>
+      <div class="p-6 space-y-4">
+        <p id="sim-price" class="text-lg font-extrabold text-corpteal"></p>
+        <p id="sim-desc" class="text-sm text-slate-600 leading-relaxed"></p>
+        <div class="p-3 rounded-xl bg-softslate border border-slate-200 text-xs text-slate-500">
+          * เมื่อใช้งานจริงบนเว็บของคุณ ปุ่มด้านล่างจะเชื่อมตรงไปยัง LINE OA และเบอร์โทรศัพท์ของร้านคุณทันที
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <a id="sim-line-btn" href="https://line.me/ti/p/~joeslave" target="_blank" rel="noopener noreferrer" class="py-2.5 px-3 rounded-xl bg-[#06C755] text-white font-bold text-xs text-center">ทัก LINE สอบถาม</a>
+          <a id="sim-phone-btn" href="tel:0971451628" class="py-2.5 px-3 rounded-xl bg-corpnavy text-white font-bold text-xs text-center">โทรสอบถาม</a>
+        </div>
+      </div>
     </div>
-  </footer>
+  </div>
 
+  <!-- 6. Custom Confirmation Modal (No browser confirm()) -->
+  <div id="confirm-modal" class="hidden fixed inset-0 z-[70] bg-corpnavy/70 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target===this) closeModal('confirm-modal')">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl space-y-4 animate-view">
+      <div>
+        <h3 id="cfm-title" class="text-base font-extrabold text-corpnavy">ยืนยันการดำเนินการ</h3>
+        <p id="cfm-desc" class="text-xs sm:text-sm text-slate-500 mt-1.5 leading-relaxed"></p>
+      </div>
+      <div class="flex justify-end gap-2">
+        <button type="button" onclick="closeModal('confirm-modal')" class="px-4 py-2 rounded-xl border border-slate-300 text-xs font-bold text-slate-600 hover:bg-slate-50">ยกเลิก</button>
+        <button type="button" id="cfm-ok-btn" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-xs font-bold text-white">ยืนยัน</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed top-24 right-4 z-[80] space-y-2 max-w-xs w-full pointer-events-none"></div>
+
+
+  <!-- ======================================================================= -->
+  <!-- APPLICATION LOGIC, PRESETS & LOCALSTORAGE ENGINE                        -->
+  <!-- ======================================================================= -->
   <script>
-    const bizLabels = {
-      resort: "รีสอร์ต / แพพัก",
-      shop: "ร้านของฝาก / คาเฟ่",
-      service: "ผู้รับเหมา / บริการ",
-      agri: "รับซื้ออ้อย / มันสำปะหลัง"
-    };
+    const STORAGE_KEY = 'kw_web_studio_demo_v1';
 
-    const defaultData = {
+    /* -----------------------------------------------------------------------
+     * 3 INDUSTRY PRESETS (BUSINESS STARTER 5,900.- SHOWCASE DATA)
+     * --------------------------------------------------------------------- */
+    const PRESETS = {
+      studio: {
+        presetKey: 'studio',
+        businessName: 'AURA LIVING STUDIO',
+        tagline: 'MODERN INTERIOR & BESPOKE FURNITURE',
+        headline: 'ยกระดับพื้นที่อยู่อาศัยและธุรกิจของคุณ ด้วยงานดีไซน์ที่ลงตัว',
+        description: 'บริการออกแบบตกแต่งภายใน เฟอร์นิเจอร์บิ้วอิน และให้คำปรึกษาเรื่องพื้นที่ครบวงจร โดยทีมสถาปนิกและช่างฝีมือประสบการณ์กว่า 10 ปี คุมงบได้จริง ส่งงานตรงเวลา',
+        heroImage: 'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=80',
+        phone: '097-145-1628',
+        lineId: '@auraliving',
+        hours: 'เปิดบริการทุกวัน 09:00 – 18:30 น.',
+        address: '88/12 ถ.แสงชูโต ต.บ้านเหนือ อ.เมือง จ.กาญจนบุรี 71000',
+        services: [
+          {
+            id: 'srv-1',
+            title: 'แพ็กเกจออกแบบตกแต่งห้องรับแขก',
+            category: 'งานออกแบบ 3D',
+            price: '18,900',
+            description: 'รวมภาพ Perspective 3D เสมือนจริง แปลนเฟอร์นิเจอร์ และประเมินราคาก่อสร้างเบื้องต้น',
+            image: 'https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=800&q=80',
+          },
+          {
+            id: 'srv-2',
+            title: 'ชุดเฟอร์นิเจอร์บิ้วอินมินิมอล',
+            category: 'งานบิ้วอิน',
+            price: 'เริ่มต้น 35,000',
+            description: 'ผลิตด้วยไม้เกรดพรีเมียมปิดผิวกันชื้น ออกแบบพอดีพื้นที่จริง พร้อมรับประกันงานติดตั้ง 2 ปี',
+            image: 'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=800&q=80',
+          },
+          {
+            id: 'srv-3',
+            title: 'รีโนเวทร้านค้า คาเฟ่ และออฟฟิศ',
+            category: 'พื้นที่เชิงพาณิชย์',
+            price: 'ประเมินตามพื้นที่',
+            description: 'ปรับภาพลักษณ์หน้าร้านให้โดดเด่น น่าถ่ายรูป และใช้งานสะดวก ครบจบทั้งงานระบบและตกแต่ง',
+            image: 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80',
+          },
+          {
+            id: 'srv-4',
+            title: 'ชุดโคมไฟและจัดแสงสร้างบรรยากาศ',
+            category: 'Lighting Design',
+            price: '12,500',
+            description: 'ออกแบบแสง Warm Tone ช่วยให้บ้านและร้านค้าดูอบอุ่นพรีเมียมยิ่งขึ้น ประหยัดไฟด้วย LED มาตรฐาน',
+            image: 'https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=800&q=80',
+          },
+        ],
+        gallery: [
+          { id: 'gal-1', caption: 'ผลงานตกแต่งห้องนั่งเล่นสไตล์ Modern Minimal', image: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80' },
+          { id: 'gal-2', caption: 'มุมเคาน์เตอร์ต้อนรับและโชว์รูมลูกค้า', image: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80' },
+          { id: 'gal-3', caption: 'งานออกแบบโทนไม้ธรรมชาติและแสงอบอุ่น', image: 'https://images.unsplash.com/photo-1615873968403-89e068629265?auto=format&fit=crop&w=800&q=80' },
+          { id: 'gal-4', caption: 'ชุดครัวบิ้วอินฟังก์ชันครบพร้อมใช้งาน', image: 'https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=800&q=80' },
+          { id: 'gal-5', caption: 'ห้องทำงานผู้บริหารสไตล์โมเดิร์นเรียบหรู', image: 'https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=800&q=80' },
+          { id: 'gal-6', caption: 'การคัดเลือกวัสดุและโทนสีเฉพาะแบรนด์', image: 'https://images.unsplash.com/photo-1618219908412-a29a1bb7b86e?auto=format&fit=crop&w=800&q=80' },
+        ],
+      },
+
+      clinic: {
+        presetKey: 'clinic',
+        businessName: 'VERA AESTHETIC CLINIC',
+        tagline: 'MEDICAL AESTHETIC & SKIN CARE CENTER',
+        headline: 'ดูแลผิวพรรณและปรับรูปหน้าอย่างปลอดภัย โดยทีมแพทย์เฉพาะทาง',
+        description: 'คลินิกเวชกรรมความงามมาตรฐานสากล ตรวจประเมินปัญหาผิวเฉพาะบุคคลทุกเคส ใช้ตัวยาแท้ตรวจสอบได้ทุกกล่อง มั่นใจได้ในผลลัพธ์ที่เป็นธรรมชาติ',
+        heroImage: 'https://images.unsplash.com/photo-1629909613654-28e377c37b07?auto=format&fit=crop&w=900&q=80',
+        phone: '097-145-1628',
+        lineId: '@veraclinic',
+        hours: 'เปิดบริการทุกวัน 10:00 – 20:00 น.',
+        address: '125/4 ถ.อู่ทอง ต.บ้านเหนือ อ.เมือง จ.กาญจนบุรี 71000',
+        services: [
+          {
+            id: 'srv-c1',
+            title: 'โปรแกรม Ultra Lifting ยกกระชับกรอบหน้า',
+            category: 'ยกกระชับ',
+            price: '12,900',
+            description: 'ยกกระชับผิวชั้นลึก ลดเหนียงและริ้วรอยโดยไม่ต้องผ่าตัด ไม่ต้องพักฟื้น เห็นกรอบหน้าชัดขึ้น',
+            image: 'https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=800&q=80',
+          },
+          {
+            id: 'srv-c2',
+            title: 'โปรแกรม Pico Laser ผิวกระจ่างใส ลดฝ้ากระ',
+            category: 'เลเซอร์ผิวใส',
+            price: '4,500',
+            description: 'นวัตกรรมเลเซอร์ลดเม็ดสี รอยสิว และกระชับรูขุมขน อ่อนโยนต่อผิวหน้า ดูแลโดยแพทย์ทุกขั้นตอน',
+            image: 'https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?auto=format&fit=crop&w=800&q=80',
+          },
+          {
+            id: 'srv-c3',
+            title: 'ดริปวิตามินผิวใส Aura Boost',
+            category: 'วิตามินบำรุง',
+            price: '1,990',
+            description: 'สูตรวิตามินเข้มข้นช่วยฟื้นฟูผิวหมองคล้ำจากแดดและพักผ่อนน้อย ให้ผิวดูสดใสมีออร่า',
+            image: 'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=800&q=80',
+          },
+        ],
+        gallery: [
+          { id: 'gal-c1', caption: 'ห้องตรวจและให้คำปรึกษาส่วนตัวมาตรฐานคลินิก', image: 'https://images.unsplash.com/photo-1629909615184-74f495363b67?auto=format&fit=crop&w=800&q=80' },
+          { id: 'gal-c2', caption: 'โซนรับรองลูกค้าสะอาดโปร่งสบาย', image: 'https://images.unsplash.com/photo-1519494080410-f9aa76cb4283?auto=format&fit=crop&w=800&q=80' },
+          { id: 'gal-c3', caption: 'เครื่องมือแพทย์ผ่านมาตรฐาน อย. ไทยและสากล', image: 'https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=800&q=80' },
+        ],
+      },
+
       resort: {
-        name: "แควน้อย ริเวอร์ไซด์ รีสอร์ต & แพพัก",
-        location: "อ.ไทรโยค จ.กาญจนบุรี",
-        isOpen: true,
-        badge: "จองตรงผ่านเว็บ ไม่ผ่านตัวกลาง",
-        title: "พักผ่อนริมแม่น้ำแควน้อย วิวภูเขาและสายหมอกส่วนตัว",
-        subtitle: "แพพักปรับอากาศส่วนตัวทุกหลัง พร้อมกิจกรรมล่องแพและอาหารเช้า เลือกดูห้องและเช็กเรทได้ทันที",
-        ctaPrimary: "ดูห้องพักและราคา",
-        heroImg: "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1400&q=80",
-        sectionHeading: "รูปแบบห้องพักและแพพักแนะนำ",
-        sectionSub: "อัปเดตห้องพักและราคาตามฤดูกาลได้เองจากหลังบ้าน",
-        address: "ต.ลุ่มสุ่ม อ.ไทรโยค จ.กาญจนบุรี 71150",
-        phone: "097-145-1628",
-        line: "joeslave",
-        items: [
-          { title: "แพริมน้ำ River View (2 ท่าน)", price: "2,200 บาท / คืน", desc: "ระเบียงส่วนตัวติดริมน้ำ รวมอาหารเช้าและล่องแพ", active: true, img: "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=800&q=80" },
-          { title: "พูลวิลล่าวิวเขา (4 ท่าน)", price: "4,500 บาท / คืน", desc: "สระว่ายน้ำส่วนตัว พื้นที่ปิ้งย่าง เหมาะสำหรับครอบครัว", active: true, img: "https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=800&q=80" },
-          { title: "แพใหญ่กรุ๊ปเหมา (8-12 ท่าน)", price: "7,900 บาท / คืน", desc: "ลานสังสรรค์ส่วนตัว รองรับกรุ๊ปทัวร์และครอบครัวใหญ่", active: true, img: "https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=800&q=80" }
-        ]
+        presetKey: 'resort',
+        businessName: 'RIVER BREEZE RESORT & CAFE',
+        tagline: 'BOUTIQUE RIVERSIDE STAY & SPECIALTY COFFEE',
+        headline: 'พักผ่อนริมสายน้ำ ท่ามกลางธรรมชาติ พร้อมกาแฟคั่วสดและอาหารรสละมุน',
+        description: 'ที่พักสไตล์มินิมอลริมแม่น้ำแควและคาเฟ่บรรยากาศเงียบสงบ เหมาะสำหรับวันพักผ่อนของครอบครัว คู่รัก และทริปใกล้ชิดธรรมชาติ เดินทางสะดวกจากตัวเมือง',
+        heroImage: 'https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=900&q=80',
+        phone: '097-145-1628',
+        lineId: '@riverbreeze',
+        hours: 'คาเฟ่ 08:30 – 19:00 น. / ที่พักเช็กอิน 14:00 น.',
+        address: '49 หมู่ 3 ต.ท่ามะขาม อ.เมือง จ.กาญจนบุรี 71000',
+        services: [
+          {
+            id: 'srv-r1',
+            title: 'ห้องพัก Riverfront Pool Villa (2 ท่าน)',
+            category: 'ห้องพักริมน้ำ',
+            price: '3,900 / คืน',
+            description: 'พูลวิลล่าส่วนตัววิวแม่น้ำ พร้อมอ่างแช่น้ำ ระเบียงชมพระอาทิตย์ตก และอาหารเช้าสำหรับ 2 ท่าน',
+            image: 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=800&q=80',
+          },
+          {
+            id: 'srv-r2',
+            title: 'ห้องพัก Garden Deluxe (2 ท่าน)',
+            category: 'ห้องพักวิวสวน',
+            price: '2,200 / คืน',
+            description: 'ห้องพักโทนอบอุ่นรายล้อมด้วยสวนสีเขียว เตียงคิงไซส์ Wi-Fi แรง และรวมชุดอาหารเช้าครบชุด',
+            image: 'https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=800&q=80',
+          },
+          {
+            id: 'srv-r3',
+            title: 'เซต Afternoon Tea & Specialty Coffee',
+            category: 'เมนูคาเฟ่แนะนำ',
+            price: '450',
+            description: 'กาแฟเมล็ดคั่วกลางหอมนุ่ม เสิร์ฟคู่ครัวซองต์อบสดใหม่และขนมโฮมเมดริมระเบียงน้ำ',
+            image: 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=800&q=80',
+          },
+        ],
+        gallery: [
+          { id: 'gal-r1', caption: 'สระว่ายน้ำวิวธรรมชาติช่วงเช้า', image: 'https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=800&q=80' },
+          { id: 'gal-r2', caption: 'มุมคาเฟ่ริมน้ำถ่ายรูปสวยทุกองศา', image: 'https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=800&q=80' },
+          { id: 'gal-r3', caption: 'บรรยากาศห้องพักอบอุ่นสะอาดตา', image: 'https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=800&q=80' },
+        ],
       },
-      shop: {
-        name: "บ้านของฝากเมืองกาญจน์ & คาเฟ่",
-        location: "อ.เมือง จ.กาญจนบุรี",
-        isOpen: true,
-        badge: "รับจัดชุดของฝาก & สั่งล่วงหน้าได้ง่าย",
-        title: "รวมของฝากขึ้นชื่อเมืองกาญจน์ คัดเกรดสดใหม่ทุกวัน",
-        subtitle: "วุ้นมะพร้าวน้ำหอม ทองม้วนสด มะขามแช่อิ่ม และกาแฟท้องถิ่น ให้ลูกค้าดูเมนูและสั่งจองล่วงหน้าได้สะดวก",
-        ctaPrimary: "ดูรายการสินค้าและเซ็ตของฝาก",
-        heroImg: "https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1400&q=80",
-        sectionHeading: "สินค้าขายดี & เซ็ตของฝากแนะนำ",
-        sectionSub: "ปรับราคาโปรโมชันและสต็อกสินค้าได้เองตลอดเวลา",
-        address: "ถ.แสงชูโต อ.เมือง จ.กาญจนบุรี 71000",
-        phone: "097-145-1628",
-        line: "joeslave",
-        items: [
-          { title: "เซ็ตของฝากพรีเมียม 5 อย่าง", price: "490 บาท / กล่อง", desc: "รวมขนมขึ้นชื่อเมืองกาญจน์ บรรจุกล่องพร้อมมอบเป็นของฝาก", active: true, img: "https://images.unsplash.com/photo-1558961363-fa8fdf82db35?auto=format&fit=crop&w=800&q=80" },
-          { title: "วุ้นมะพร้าวน้ำหอมสูตรโบราณ (ยกลัง)", price: "350 บาท / ลัง", desc: "หวานกำลังดี หอมกลิ่นมะพร้าวน้ำหอมแท้ ทำสดใหม่", active: true, img: "https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?auto=format&fit=crop&w=800&q=80" },
-          { title: "กาแฟดริปคั่วกลาง กาญจนบุรี", price: "280 บาท / แพ็ก", desc: "เมล็ดกาแฟคั่วสดใหม่ หอมนุ่ม ชงง่ายทั้งที่บ้านและที่ทำงาน", active: true, img: "https://images.unsplash.com/photo-1497935586351-b67a49e012bf?auto=format&fit=crop&w=800&q=80" }
-        ]
-      },
-      service: {
-        name: "กาญจน์ บิลเดอร์ & ดีไซน์ (รับสร้างบ้าน & บริการ)",
-        location: "ให้บริการทั่ว จ.กาญจนบุรี",
-        isOpen: true,
-        badge: "เข้าดูหน้างานและประเมินราคาก่อนตกลง",
-        title: "รับสร้างบ้าน ต่อเติม รีโนเวทอาคาร ในพื้นที่กาญจนบุรี",
-        subtitle: "รวมผลงานจริง แพ็กเกจงาน และข้อมูลติดต่อชัดเจน ช่วยให้เจ้าของบ้านและร้านค้าตัดสินใจง่ายขึ้น",
-        ctaPrimary: "ดูแพ็กเกจงานและผลงาน",
-        heroImg: "https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1400&q=80",
-        sectionHeading: "รูปแบบงานก่อสร้างและบริการ",
-        sectionSub: "เพิ่มรูปผลงานและอัปเดตแพ็กเกจงานได้ง่ายด้วยตัวเอง",
-        address: "ต.ปากแพรก อ.เมือง จ.กาญจนบุรี 71000",
-        phone: "097-145-1628",
-        line: "joeslave",
-        items: [
-          { title: "สร้างบ้านชั้นเดียว สไตล์โมเดิร์น", price: "เริ่มต้น 1.29 ล้านบาท", desc: "วางผังครบ 2 ห้องนอน 2 ห้องน้ำ พร้อมให้คำปรึกษาขั้นตอนก่อสร้าง", active: true, img: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80" },
-          { title: "ต่อเติมครัวไทย & โรงจอดรถ", price: "เริ่มต้น 85,000 บาท", desc: "ออกแบบให้เข้ากับโครงสร้างเดิม งานเรียบร้อย ตรงเวลา", active: true, img: "https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=800&q=80" },
-          { title: "รีโนเวทอาคารพาณิชย์ / ร้านค้า / คาเฟ่", price: "ประเมินตามหน้างาน", desc: "ปรับโฉมหน้าร้านและพื้นที่ใช้งานให้ทันสมัย ดึงดูดลูกค้า", active: true, img: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80" }
-        ]
-      },
-      agri: {
-        name: "ลานรับซื้ออ้อย & มันสำปะหลังเมืองกาญจน์",
-        location: "โซนพนมทวน • ท่าม่วง • ท่ามะกา • บ่อพลอย จ.กาญจนบุรี",
-        isOpen: true,
-        badge: "อัปเดตราคารับซื้อรายวัน • เครื่องชั่งได้มาตรฐาน",
-        title: "รับซื้ออ้อยสด-อ้อยไฟไหม้ และมันสำปะหลังสดถึงลาน",
-        subtitle: "มีเว็บกลางให้เกษตรกรเช็กเรทรับซื้อประจำวัน คิวรถ และจุดรับซื้อได้ตลอด 24 ชม. ลดคำถามซ้ำๆ ทางโทรศัพท์",
-        ctaPrimary: "ดูเรทรับซื้อและเงื่อนไข",
-        heroImg: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1400&q=80",
-        sectionHeading: "รายการรับซื้อ & เรทราคาตัวอย่าง",
-        sectionSub: "แอดมินลานแก้ราคา/เปอร์เซ็นต์แป้ง/คิวรับซื้อเองได้ในไม่กี่วินาที",
-        address: "โซนพนมทวน - ท่าม่วง จ.กาญจนบุรี",
-        phone: "097-145-1628",
-        line: "joeslave",
-        items: [
-          { title: "อ้อยสดคุณภาพดี (เกรดมาตรฐาน)", price: "1,350 บาท / ตัน (ตัวอย่าง)", desc: "ตัดสด สะอาด ไม่ปนดิน/ใบแห้ง มีคิวรถและจุดชั่งชัดเจน", active: true, img: "https://images.unsplash.com/photo-1625246333195-78d9c38ad449?auto=format&fit=crop&w=800&q=80" },
-          { title: "อ้อยไฟไหม้ / อ้อยค้างไร่", price: "ตามเรทโรงงานประจำวัน", desc: "แจ้งเรทรับซื้อรายวันชัดเจน นัดหมายเวลาเข้าส่งล่วงหน้าได้", active: true, img: "https://images.unsplash.com/photo-1592982537447-7440770cbfc9?auto=format&fit=crop&w=800&q=80" },
-          { title: "มันสำปะหลังสด (คิดตาม % แป้ง)", price: "2.85 บาท / กก. (ฐาน 25%)", desc: "ตรวจเช็กเปอร์เซ็นต์แป้งโปร่งใส ชั่งตรง จ่ายเงินตรงเวลา", active: true, img: "https://images.unsplash.com/photo-1574943320219-553eb213f72d?auto=format&fit=crop&w=800&q=80" }
-        ]
-      }
     };
 
-    let currentBiz = 'resort';
-    let currentMode = 'front';
-    let currentAdminTab = 'dashboard';
-    let appData = JSON.parse(localStorage.getItem('kanWebDemoDataV3')) || JSON.parse(JSON.stringify(defaultData));
+    /* 5 FAQ Items */
+    const FAQ_ITEMS = [
+      {
+        q: '1. ต้องเสียค่าบริการรายเดือนไหม?',
+        a: 'ไม่มีค่าบริการรายเดือนแอบแฝงครับ ค่าจัดทำเว็บไซต์จ่ายครั้งเดียวจบ ลูกค้าถือสิทธิ์ชื่อโดเมน 100% โดยมีเฉพาะค่าต่ออายุชื่อโดเมน (.com) ตามจริงในปีถัดไปประมาณ 400–500 บาท/ปี ซึ่งลูกค้าสามารถต่ออายุเองโดยตรงกับผู้ให้บริการได้เลย',
+      },
+      {
+        q: '2. ไม่มีพื้นฐานคอมพิวเตอร์ จะแก้ข้อมูลในระบบหลังบ้านเองได้ไหม?',
+        a: 'ทำได้แน่นอนครับ ระบบหลังบ้านออกแบบมาเป็นภาษาไทยทั้งหมด ใช้งานง่ายเหมือนโพสต์ Facebook สามารถกดพิมพ์แก้ข้อความ ปรับราคา หรืออัปโหลดรูปจากมือถือได้ทันที พร้อมมีคลิป/คำแนะนำสอนใช้งานให้หลังส่งมอบครับ',
+      },
+      {
+        q: '3. มีโดเมนหรือเว็บไซต์เดิมอยู่แล้ว สามารถนำมาใช้ต่อได้ไหม?',
+        a: 'ได้ครับ สามารถนำชื่อโดเมนเดิมมาเชื่อมต่อกับเว็บไซต์ใหม่ได้ทันทีโดยไม่เสียชื่อเดิม และหากเลือกแพ็กเกจ Corporate & Enterprise ทางทีมมีบริการช่วยย้ายข้อมูลและรีวิวจากเว็บเดิมเข้าสู่ระบบใหม่ให้ครบชุดครับ',
+      },
+      {
+        q: '4. หากต้องการเพิ่มฟีเจอร์หรือหน้าเว็บในอนาคต ทำได้ไหม?',
+        a: 'ทำได้ครับ โครงสร้างเว็บไซต์ออกแบบให้รองรับการขยายตัวในอนาคต หากธุรกิจเติบโตและต้องการเพิ่มหน้าใหม่ เพิ่มภาษา หรือเพิ่มระบบเฉพาะทาง สามารถแจ้งอัปเกรดเพิ่มเติมได้ตลอดเวลาครับ',
+      },
+      {
+        q: '5. ชำระเงินอย่างไร และเริ่มงานได้เมื่อไหร่?',
+        a: 'แบ่งชำระเป็น 2 งวดอย่างชัดเจนครับ งวดแรกมัดจำ 50% เพื่อจองคิวและเริ่มงานทันทีหลังจากได้รับข้อมูลธุรกิจ และงวดที่สองชำระอีก 50% เมื่อลูกค้าตรวจสอบ Test Link เสร็จสมบูรณ์เรียบร้อยแล้วก่อนเปิดใช้งานจริงครับ',
+      },
+    ];
 
-    function saveData() {
-      localStorage.setItem('kanWebDemoDataV3', JSON.stringify(appData));
+    /* Runtime State */
+    let appState = loadState();
+    let currentView = 'demo';
+    let currentAdminTab = 'general';
+    let pendingNewServiceImg = '';
+    let pendingGalleryImg = '';
+    let pendingConfirmCallback = null;
+
+    /* -----------------------------------------------------------------------
+     * LOCALSTORAGE HELPERS
+     * --------------------------------------------------------------------- */
+    function deepClone(obj) {
+      return JSON.parse(JSON.stringify(obj));
     }
 
-    function openPromoPopup() {
-      document.getElementById('promo-popup').classList.remove('hidden');
-    }
-
-    function closePromoPopup() {
-      document.getElementById('promo-popup').classList.add('hidden');
-    }
-
-    function closePromoPopupOnBackdrop(e) {
-      if (e.target.id === 'promo-popup') closePromoPopup();
-    }
-
-    function copyLineId() {
-      if (navigator.clipboard) {
-        navigator.clipboard.writeText('joeslave');
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return deepClone(PRESETS.studio);
+        const parsed = JSON.parse(raw);
+        if (!parsed || !parsed.businessName || !Array.isArray(parsed.services)) {
+          return deepClone(PRESETS.studio);
+        }
+        return parsed;
+      } catch (err) {
+        return deepClone(PRESETS.studio);
       }
-      const btn = document.getElementById('popup-line-btn');
-      btn.textContent = '✅ คัดลอก ID: joeslave แล้ว';
-      setTimeout(() => {
-        btn.textContent = '💬 LINE : joeslave (กดคัดลอก)';
-      }, 2500);
     }
 
-    // เด้ง Pop-up โฆษณาอัตโนมัติหลังลูกค้าเปิดเว็บดูไปแล้ว 10 วินาที
-    setTimeout(() => {
-      if (!sessionStorage.getItem('kanPromoShown')) {
-        openPromoPopup();
-        sessionStorage.setItem('kanPromoShown', '1');
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+        return true;
+      } catch (err) {
+        showToast('พื้นที่จัดเก็บในเบราว์เซอร์เต็ม กรุณาลบรูปขนาดใหญ่บางรูปออกก่อนครับ', 'error');
+        return false;
       }
-    }, 10000);
-
-    function render() {
-      const data = appData[currentBiz];
-
-      document.querySelectorAll('.biz-btn').forEach(btn => {
-        btn.className = 'biz-btn px-2.5 py-1.5 rounded-lg text-xs font-medium transition text-slate-300 hover:text-white';
-      });
-      document.getElementById('btn-' + currentBiz).className = 'biz-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold transition bg-amber-400 text-slate-950 shadow';
-
-      if (currentMode === 'front') {
-        document.getElementById('frontend-view').classList.remove('hidden');
-        document.getElementById('admin-view').classList.add('hidden');
-        document.getElementById('mode-front').className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-900';
-        document.getElementById('mode-admin').className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-amber-400 border border-amber-400/40 hover:bg-slate-700';
-      } else {
-        document.getElementById('frontend-view').classList.add('hidden');
-        document.getElementById('admin-view').classList.remove('hidden');
-        document.getElementById('mode-front').className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:text-white';
-        document.getElementById('mode-admin').className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-amber-400 text-slate-950';
-      }
-
-      document.getElementById('site-name').textContent = data.name;
-      document.getElementById('site-location').textContent = "📍 " + data.location;
-      const statusBadge = document.getElementById('site-status-badge');
-      if (data.isOpen) {
-        statusBadge.textContent = "● เปิดให้บริการ";
-        statusBadge.className = "text-xs font-semibold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800";
-      } else {
-        statusBadge.textContent = "● ปิดชั่วคราว";
-        statusBadge.className = "text-xs font-semibold px-2.5 py-0.5 rounded-full bg-red-100 text-red-700";
-      }
-
-      document.getElementById('hero-badge').textContent = data.badge;
-      document.getElementById('hero-title').textContent = data.title;
-      document.getElementById('hero-subtitle').textContent = data.subtitle;
-      document.getElementById('hero-cta-primary').textContent = data.ctaPrimary;
-      document.getElementById('hero-img').src = data.heroImg;
-      document.getElementById('section-heading').textContent = data.sectionHeading;
-      document.getElementById('section-sub').textContent = data.sectionSub;
-      document.getElementById('contact-desc').textContent = data.subtitle;
-      document.getElementById('contact-address').textContent = data.address;
-      document.getElementById('contact-phone').textContent = data.phone;
-      document.getElementById('contact-line').textContent = data.line;
-      document.getElementById('site-tel-link').href = "tel:" + data.phone.replace(/[^0-9]/g, '');
-
-      const visibleItems = data.items.filter(i => i.active !== false);
-      const grid = document.getElementById('items-grid');
-      grid.innerHTML = visibleItems.map(item => `
-        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden flex flex-col justify-between hover:shadow-md transition">
-          <div>
-            <img src="${item.img || 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80'}" alt="${item.title}" class="w-full h-48 object-cover" />
-            <div class="p-5 space-y-2">
-              <h4 class="font-bold text-slate-900 text-base">${item.title}</h4>
-              <p class="text-emerald-700 font-bold text-sm">${item.price}</p>
-              <p class="text-xs text-slate-500 leading-relaxed">${item.desc}</p>
-            </div>
-          </div>
-          <div class="px-5 pb-5">
-            <a href="#contact" class="block w-full text-center py-2.5 rounded-xl bg-slate-900 text-white text-xs font-semibold hover:bg-slate-800 transition">
-              สอบถาม / นัดหมายรายการนี้
-            </a>
-          </div>
-        </div>
-      `).join('');
-
-      document.getElementById('sidebar-biz-name').textContent = data.name;
-      document.getElementById('sidebar-biz-tag').textContent = bizLabels[currentBiz];
-      document.getElementById('sidebar-item-count').textContent = data.items.length;
-
-      document.querySelectorAll('.admin-nav-btn').forEach(btn => {
-        btn.className = 'admin-nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs sm:text-sm font-medium transition text-left text-slate-300 hover:bg-slate-800 hover:text-white';
-      });
-      const activeNav = document.getElementById('tab-' + currentAdminTab);
-      if (activeNav) {
-        activeNav.className = 'admin-nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition text-left bg-amber-400 text-slate-950 shadow';
-      }
-
-      document.querySelectorAll('.admin-panel').forEach(p => p.classList.add('hidden'));
-      document.getElementById('panel-' + currentAdminTab).classList.remove('hidden');
-
-      document.getElementById('dash-active-count').textContent = visibleItems.length;
-      const dashStatus = document.getElementById('dash-open-status');
-      dashStatus.textContent = data.isOpen ? "เปิดให้บริการปกติ" : "ปิดปรับปรุงชั่วคราว";
-      dashStatus.className = data.isOpen ? "text-lg font-bold text-emerald-700 mt-1" : "text-lg font-bold text-red-600 mt-1";
-      document.getElementById('dash-contact-summary').textContent = `โทร ${data.phone} • LINE: ${data.line}`;
-
-      document.getElementById('edit-badge').value = data.badge;
-      document.getElementById('edit-title').value = data.title;
-      document.getElementById('edit-subtitle').value = data.subtitle;
-
-      document.getElementById('edit-name').value = data.name;
-      document.getElementById('edit-is-open').value = String(data.isOpen);
-      document.getElementById('edit-address').value = data.address;
-      document.getElementById('edit-phone').value = data.phone;
-      document.getElementById('edit-line').value = data.line;
-
-      const adminList = document.getElementById('admin-items-list');
-      adminList.innerHTML = data.items.map((item, idx) => `
-        <div class="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white">
-          <div class="space-y-1 flex-1">
-            <div class="flex items-center gap-2 flex-wrap">
-              <p class="font-semibold text-sm text-slate-900">${item.title}</p>
-              <span class="text-[11px] px-2 py-0.5 rounded-full ${item.active !== false ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-200 text-slate-600'}">
-                ${item.active !== false ? 'แสดงหน้าเว็บ' : 'ซ่อนอยู่'}
-              </span>
-            </div>
-            <p class="text-xs text-slate-500">${item.desc}</p>
-            <div class="pt-1 flex items-center gap-2">
-              <input id="price-input-${idx}" type="text" value="${item.price}" class="border border-slate-300 rounded-lg px-2.5 py-1 text-xs font-semibold text-emerald-700 w-48" />
-              <button onclick="updateItemPrice(${idx})" class="text-xs bg-emerald-600 hover:bg-emerald-700 text-white px-2.5 py-1 rounded-lg">บันทึกราคา</button>
-            </div>
-          </div>
-          <div class="flex items-center gap-2 shrink-0">
-            <button onclick="toggleItemActive(${idx})" class="text-xs border border-slate-300 hover:bg-slate-100 px-3 py-1.5 rounded-lg font-medium">
-              ${item.active !== false ? 'ซ่อน' : 'เปิดแสดง'}
-            </button>
-            <button onclick="deleteItem(${idx})" class="text-xs bg-red-50 text-red-700 hover:bg-red-100 px-3 py-1.5 rounded-lg font-medium">
-              ลบ
-            </button>
-          </div>
-        </div>
-      `).join('');
     }
 
-    function switchBusiness(biz) {
-      currentBiz = biz;
-      render();
+    function escHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
     }
 
-    function setMode(mode) {
-      currentMode = mode;
-      render();
+    function formatPrice(val) {
+      const s = String(val || '').trim();
+      if (!s) return 'สอบถามราคา';
+      if (s.includes('บาท') || s.includes('ประเมิน') || s.includes('สอบถาม')) return s;
+      return `${s} บาท`;
     }
 
-    function switchAdminTab(tab) {
-      currentAdminTab = tab;
-      render();
+    function buildLineUrl(lineId) {
+      const clean = String(lineId || '').trim();
+      if (!clean) return 'https://line.me/ti/p/~joeslave';
+      if (clean.startsWith('http')) return clean;
+      if (clean.startsWith('@')) return `https://line.me/R/ti/p/${encodeURIComponent(clean)}`;
+      return `https://line.me/ti/p/~${encodeURIComponent(clean)}`;
     }
 
-    function toggleStoreOpen() {
-      appData[currentBiz].isOpen = !appData[currentBiz].isOpen;
-      saveData();
-      render();
-    }
-
-    function saveBannerInfo() {
-      const data = appData[currentBiz];
-      data.badge = document.getElementById('edit-badge').value;
-      data.title = document.getElementById('edit-title').value;
-      data.subtitle = document.getElementById('edit-subtitle').value;
-      saveData();
-      alert('อัปเดตแบนเนอร์หน้าแรกเรียบร้อยแล้วครับ');
-      render();
-    }
-
-    function saveSettingsInfo() {
-      const data = appData[currentBiz];
-      data.name = document.getElementById('edit-name').value;
-      data.isOpen = document.getElementById('edit-is-open').value === 'true';
-      data.address = document.getElementById('edit-address').value;
-      data.phone = document.getElementById('edit-phone').value;
-      data.line = document.getElementById('edit-line').value;
-      saveData();
-      alert('บันทึกการตั้งค่าเว็บไซต์เรียบร้อยแล้วครับ');
-      render();
-    }
-
-    function addNewItem() {
-      const title = document.getElementById('new-item-title').value.trim();
-      const price = document.getElementById('new-item-price').value.trim();
-      const desc = document.getElementById('new-item-desc').value.trim();
-      if (!title || !price) {
-        alert('กรุณากรอกชื่อรายการและราคาครับ');
+    /* -----------------------------------------------------------------------
+     * IMAGE COMPRESSION (MAX 800px ON CANVAS SO LOCALSTORAGE NEVER OVERFLOWS)
+     * --------------------------------------------------------------------- */
+    function compressUploadedImage(file, callback) {
+      if (!file || !file.type.startsWith('image/')) {
+        showToast('กรุณาเลือกไฟล์รูปภาพ (JPG, PNG, WebP)', 'error');
         return;
       }
-      appData[currentBiz].items.unshift({
-        title,
-        price,
-        desc: desc || 'รายการใหม่ที่เพิ่มจากระบบหลังบ้าน',
-        active: true,
-        img: 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80'
+      const reader = new FileReader();
+      reader.onload = function (ev) {
+        const img = new Image();
+        img.onload = function () {
+          try {
+            const maxDim = 800;
+            let width = img.width;
+            let height = img.height;
+            if (width > maxDim || height > maxDim) {
+              if (width >= height) {
+                height = Math.round((height * maxDim) / width);
+                width = maxDim;
+              } else {
+                width = Math.round((width * maxDim) / height);
+                height = maxDim;
+              }
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, width, height);
+            const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.78);
+            callback(compressedDataUrl);
+          } catch (e) {
+            showToast('ไม่สามารถประมวลผลรูปภาพได้ กรุณาลองรูปอื่น', 'error');
+          }
+        };
+        img.onerror = function () {
+          showToast('ไม่สามารถอ่านไฟล์รูปภาพนี้ได้', 'error');
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    /* -----------------------------------------------------------------------
+     * VIEW ROUTING & URL HASH SYNC (#demo, #admin, #packages)
+     * --------------------------------------------------------------------- */
+    function navigateTo(view, updateHash = true) {
+      const valid = ['demo', 'admin', 'packages'];
+      const target = valid.includes(view) ? view : 'demo';
+      currentView = target;
+
+      if (updateHash && window.location.hash !== `#${target}`) {
+        try {
+          history.replaceState(null, '', `#${target}`);
+        } catch (e) {
+          window.location.hash = `#${target}`;
+        }
+      }
+
+      document.getElementById('view-demo').classList.toggle('hidden', target !== 'demo');
+      document.getElementById('view-admin').classList.toggle('hidden', target !== 'admin');
+      document.getElementById('view-packages').classList.toggle('hidden', target !== 'packages');
+
+      // Update Desktop Nav Styles
+      document.querySelectorAll('.agency-nav-btn').forEach(btn => {
+        const active = btn.getAttribute('data-nav') === target;
+        btn.className = active
+          ? 'agency-nav-btn px-3.5 py-2 rounded-lg text-xs font-bold bg-white text-corpnavy shadow-sm transition-all'
+          : 'agency-nav-btn px-3.5 py-2 rounded-lg text-xs font-semibold text-slate-200 hover:bg-white/10 hover:text-white transition-all';
       });
-      document.getElementById('new-item-title').value = '';
-      document.getElementById('new-item-price').value = '';
-      document.getElementById('new-item-desc').value = '';
-      saveData();
-      alert('เพิ่มรายการขึ้นหน้าเว็บเรียบร้อยแล้วครับ');
-      render();
+
+      // Update Mobile Nav Styles
+      document.querySelectorAll('.agency-nav-mob-btn').forEach(btn => {
+        const active = btn.getAttribute('data-nav-mob') === target;
+        btn.className = active
+          ? 'agency-nav-mob-btn py-2 px-1.5 rounded-lg text-[11px] sm:text-xs font-bold text-center leading-tight bg-white text-corpnavy shadow-sm transition-all'
+          : 'agency-nav-mob-btn py-2 px-1.5 rounded-lg text-[11px] sm:text-xs font-semibold text-center leading-tight text-slate-200 hover:bg-white/10 transition-all';
+      });
+
+      if (target === 'demo') renderDemoView();
+      if (target === 'admin') renderAdminView();
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    function updateItemPrice(index) {
-      const val = document.getElementById('price-input-' + index).value.trim();
-      if (!val) return;
-      appData[currentBiz].items[index].price = val;
-      saveData();
-      alert('อัปเดตราคาเรียบร้อยแล้วครับ');
-      render();
+    function syncFromHash() {
+      const hash = (window.location.hash || '').replace('#', '').toLowerCase();
+      if (hash === 'admin' || hash === 'packages' || hash === 'demo') {
+        navigateTo(hash, false);
+      } else if (!hash) {
+        navigateTo('demo', false);
+      }
     }
 
-    function toggleItemActive(index) {
-      const item = appData[currentBiz].items[index];
-      item.active = item.active === false ? true : false;
-      saveData();
-      render();
+    /* -----------------------------------------------------------------------
+     * RENDER VIEW 1: FRONT-END DEMO (#demo)
+     * --------------------------------------------------------------------- */
+    function renderDemoView() {
+      const d = appState;
+      const telClean = String(d.phone || '0971451628').replace(/[^0-9+]/g, '');
+      const lineHref = buildLineUrl(d.lineId);
+
+      // Header & Hero Text
+      document.getElementById('demo-logo-initial').textContent = (d.businessName || 'A').trim().charAt(0).toUpperCase();
+      document.getElementById('demo-header-bizname').textContent = d.businessName;
+      document.getElementById('demo-header-sub').textContent = d.tagline;
+      document.getElementById('demo-hdr-phone-text').textContent = d.phone;
+      document.getElementById('demo-hdr-phone-link').href = `tel:${telClean}`;
+      document.getElementById('demo-hdr-line-text').textContent = d.lineId;
+      document.getElementById('demo-hdr-line-link').href = lineHref;
+
+      document.getElementById('demo-hero-tagline').textContent = d.tagline;
+      document.getElementById('demo-hero-headline').textContent = d.headline;
+      document.getElementById('demo-hero-desc').textContent = d.description;
+      document.getElementById('demo-hero-line-btn').href = lineHref;
+      document.getElementById('demo-hero-phone-btn').href = `tel:${telClean}`;
+      document.getElementById('demo-hero-img-caption').textContent = d.businessName;
+
+      // Hero Image with graceful fallback
+      const heroImgEl = document.getElementById('demo-hero-img');
+      heroImgEl.onerror = function () {
+        this.onerror = null;
+        this.src = `https://placehold.co/900x620/0F2540/FFFFFF?text=${encodeURIComponent(d.businessName || 'KW+DEMO')}`;
+      };
+      heroImgEl.src = d.heroImage || `https://placehold.co/900x620/0F2540/FFFFFF?text=${encodeURIComponent(d.businessName || 'KW+DEMO')}`;
+
+      // Services Grid
+      const srvGrid = document.getElementById('demo-services-grid');
+      if (!d.services.length) {
+        srvGrid.innerHTML = `<div class="col-span-full bg-softslate rounded-2xl border border-slate-200 p-10 text-center text-sm text-slate-500">ยังไม่มีรายการสินค้า/บริการ ลองเพิ่มรายการใหม่ได้ในแท็บ “ทดลองระบบหลังบ้าน”</div>`;
+      } else {
+        srvGrid.innerHTML = d.services.map(item => `
+          <article class="group bg-white rounded-2xl border border-slate-200/90 overflow-hidden shadow-card hover:shadow-soft transition-all flex flex-col justify-between">
+            <div>
+              <div class="aspect-[16/10] bg-slate-100 relative overflow-hidden">
+                <img
+                  src="${escHtml(item.image)}"
+                  alt="${escHtml(item.title)}"
+                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  onerror="this.onerror=null; this.src='https://placehold.co/800x500/E6F4F4/0F2540?text=SERVICE';"
+                />
+                <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-white/95 text-corpteal text-[11px] font-bold shadow-sm">
+                  ${escHtml(item.category)}
+                </span>
+              </div>
+              <div class="p-5">
+                <h3 class="text-base sm:text-lg font-extrabold text-corpnavy leading-snug group-hover:text-corpteal transition-colors">
+                  ${escHtml(item.title)}
+                </h3>
+                <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">
+                  ${escHtml(item.description)}
+                </p>
+              </div>
+            </div>
+            <div class="px-5 pb-5 pt-3 border-t border-slate-100 flex items-center justify-between gap-3">
+              <div>
+                <span class="block text-[10px] font-semibold text-slate-400">ราคาบริการ</span>
+                <span class="text-base sm:text-lg font-extrabold text-corpteal">${escHtml(formatPrice(item.price))}</span>
+              </div>
+              <button
+                type="button"
+                onclick="openServiceInquiry('${escHtml(item.id)}')"
+                class="px-3.5 py-2 rounded-xl bg-corpnavy hover:bg-corpteal text-white text-xs font-bold transition-colors shrink-0"
+              >
+                สอบถามรายการนี้
+              </button>
+            </div>
+          </article>
+        `).join('');
+      }
+
+      // Gallery Grid
+      const galGrid = document.getElementById('demo-gallery-grid');
+      if (!d.gallery.length) {
+        galGrid.innerHTML = `<div class="col-span-full bg-white rounded-2xl border border-slate-200 p-10 text-center text-sm text-slate-500">ยังไม่มีรูปในแกลเลอรี ลองอัปโหลดรูปภาพในแท็บ “ทดลองระบบหลังบ้าน”</div>`;
+      } else {
+        galGrid.innerHTML = d.gallery.map(g => `
+          <button
+            type="button"
+            onclick="openLightbox('${escHtml(g.id)}')"
+            class="group relative aspect-[4/3] rounded-2xl overflow-hidden bg-slate-200 border border-slate-200/80 shadow-card text-left focus:outline-none focus:ring-2 focus:ring-corpteal"
+          >
+            <img
+              src="${escHtml(g.image)}"
+              alt="${escHtml(g.caption)}"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              onerror="this.onerror=null; this.src='https://placehold.co/600x450/0F2540/FFFFFF?text=GALLERY';"
+            />
+            <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-corpnavy/85 via-corpnavy/30 to-transparent p-3 sm:p-4">
+              <p class="text-[11px] sm:text-xs font-semibold text-white line-clamp-1">${escHtml(g.caption)}</p>
+            </div>
+          </button>
+        `).join('');
+      }
+
+      // Contact & Map
+      document.getElementById('demo-contact-address').textContent = d.address;
+      document.getElementById('demo-contact-hours').textContent = d.hours;
+      document.getElementById('demo-contact-phone-text').textContent = d.phone;
+      document.getElementById('demo-contact-phone-btn').href = `tel:${telClean}`;
+      document.getElementById('demo-contact-line-text').textContent = d.lineId;
+      document.getElementById('demo-contact-line-btn').href = lineHref;
+
+      document.getElementById('demo-map-bizname').textContent = d.businessName;
+      document.getElementById('demo-map-address').textContent = d.address;
+      document.getElementById('demo-map-link').href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(d.address || d.businessName)}`;
+
+      // Mobile Sticky Bar
+      document.getElementById('demo-mob-phone').href = `tel:${telClean}`;
+      document.getElementById('demo-mob-line').href = lineHref;
     }
 
-    function deleteItem(index) {
-      appData[currentBiz].items.splice(index, 1);
-      saveData();
-      render();
+    /* -----------------------------------------------------------------------
+     * RENDER VIEW 2: ADMIN PANEL (#admin)
+     * --------------------------------------------------------------------- */
+    function switchAdminTab(tab) {
+      currentAdminTab = tab;
+      document.querySelectorAll('.admin-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById(`admin-panel-${tab}`)?.classList.remove('hidden');
+
+      document.querySelectorAll('.admin-subtab-btn').forEach(btn => {
+        const active = btn.getAttribute('data-admintab') === tab;
+        btn.className = active
+          ? 'admin-subtab-btn flex items-center justify-between gap-2 px-3.5 py-3 rounded-xl text-xs sm:text-sm font-bold text-left bg-corpteal text-white shadow-sm transition-all'
+          : 'admin-subtab-btn flex items-center justify-between gap-2 px-3.5 py-3 rounded-xl text-xs sm:text-sm font-bold text-left text-corpnavy hover:bg-softslate transition-all';
+      });
     }
 
-    function resetDemoData() {
-      appData = JSON.parse(JSON.stringify(defaultData));
-      saveData();
-      render();
+    function renderAdminView() {
+      const d = appState;
+
+      // Preset Button Highlight
+      document.querySelectorAll('.preset-btn').forEach(btn => {
+        const active = btn.getAttribute('data-preset') === d.presetKey;
+        btn.className = active
+          ? 'preset-btn px-3.5 py-2 rounded-xl border border-corpteal bg-corpteal text-white text-xs font-bold shadow-sm transition-all'
+          : 'preset-btn px-3.5 py-2 rounded-xl border border-slate-300 bg-white hover:border-corpteal text-corpnavy text-xs font-bold transition-all';
+      });
+
+      // Badge counts
+      document.getElementById('admin-count-services').textContent = d.services.length;
+      document.getElementById('admin-count-gallery').textContent = d.gallery.length;
+
+      // Populate General Form
+      document.getElementById('ed-bizname').value = d.businessName || '';
+      document.getElementById('ed-tagline').value = d.tagline || '';
+      document.getElementById('ed-headline').value = d.headline || '';
+      document.getElementById('ed-desc').value = d.description || '';
+      document.getElementById('ed-hero-url').value = d.heroImage || '';
+      syncHeroPreview(d.heroImage);
+      document.getElementById('ed-phone').value = d.phone || '';
+      document.getElementById('ed-line').value = d.lineId || '';
+      document.getElementById('ed-hours').value = d.hours || '';
+      document.getElementById('ed-address').value = d.address || '';
+
+      // Render Admin Services List
+      const srvList = document.getElementById('admin-services-list');
+      srvList.innerHTML = d.services.length
+        ? d.services.map(item => `
+            <div class="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-softslate/60 transition-colors">
+              <div class="flex items-center gap-3.5 min-w-0">
+                <img
+                  src="${escHtml(item.image)}"
+                  alt="${escHtml(item.title)}"
+                  class="w-16 h-12 rounded-xl object-cover border border-slate-200 shrink-0 bg-slate-100"
+                  onerror="this.onerror=null; this.src='https://placehold.co/160x120/E6F4F4/0F2540?text=IMG';"
+                />
+                <div class="min-w-0">
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <span class="px-2 py-0.5 rounded bg-corpteal-soft text-corpteal text-[10px] font-bold">${escHtml(item.category)}</span>
+                    <span class="text-xs font-extrabold text-corpnavy">${escHtml(formatPrice(item.price))}</span>
+                  </div>
+                  <h4 class="text-sm font-bold text-corpnavy truncate mt-0.5">${escHtml(item.title)}</h4>
+                  <p class="text-xs text-slate-500 truncate">${escHtml(item.description)}</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-2 shrink-0 justify-end">
+                <button type="button" onclick="openEditServiceModal('${escHtml(item.id)}')" class="px-3 py-1.5 rounded-lg border border-slate-300 hover:border-corpteal hover:text-corpteal text-corpnavy text-xs font-bold transition-colors">
+                  แก้ไข
+                </button>
+                <button type="button" onclick="confirmDeleteService('${escHtml(item.id)}')" class="px-3 py-1.5 rounded-lg border border-rose-200 text-rose-600 hover:bg-rose-50 text-xs font-bold transition-colors">
+                  ลบ
+                </button>
+              </div>
+            </div>
+          `).join('')
+        : `<div class="p-8 text-center text-xs text-slate-400">ยังไม่มีรายการสินค้า/บริการ</div>`;
+
+      // Render Admin Gallery Grid
+      const galGrid = document.getElementById('admin-gallery-grid');
+      galGrid.innerHTML = d.gallery.length
+        ? d.gallery.map(g => `
+            <div class="rounded-xl overflow-hidden border border-slate-200 bg-softslate flex flex-col justify-between">
+              <div class="aspect-[4/3] bg-slate-200 overflow-hidden">
+                <img
+                  src="${escHtml(g.image)}"
+                  alt="${escHtml(g.caption)}"
+                  class="w-full h-full object-cover"
+                  onerror="this.onerror=null; this.src='https://placehold.co/400x300/0F2540/FFFFFF?text=IMG';"
+                />
+              </div>
+              <div class="p-3 flex items-center justify-between gap-2 bg-white">
+                <p class="text-xs font-semibold text-corpnavy truncate">${escHtml(g.caption)}</p>
+                <button type="button" onclick="confirmDeleteGallery('${escHtml(g.id)}')" class="text-xs font-bold text-rose-600 hover:underline shrink-0">ลบ</button>
+              </div>
+            </div>
+          `).join('')
+        : `<div class="col-span-full py-8 text-center text-xs text-slate-400">ยังไม่มีรูปภาพในแกลเลอรี</div>`;
+
+      switchAdminTab(currentAdminTab);
     }
 
-    render();
+    /* Admin Actions */
+    function applyIndustryPreset(key) {
+      if (!PRESETS[key]) return;
+      appState = deepClone(PRESETS[key]);
+      saveState();
+      renderAdminView();
+      renderDemoView();
+      showToast(`สลับตัวอย่างเป็น “${appState.businessName}” เรียบร้อยแล้ว`, 'success');
+    }
+
+    function resetToDefault() {
+      try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+      appState = deepClone(PRESETS.studio);
+      saveState();
+      renderAdminView();
+      renderDemoView();
+      showToast('รีเซ็ตข้อมูลกลับสู่ค่าเริ่มต้นเรียบร้อยแล้ว', 'success');
+    }
+
+    function syncHeroPreview(url) {
+      const img = document.getElementById('ed-hero-preview');
+      img.onerror = function () {
+        this.onerror = null;
+        this.src = 'https://placehold.co/400x250/0F2540/FFFFFF?text=HERO+PREVIEW';
+      };
+      img.src = (url || '').trim() || 'https://placehold.co/400x250/0F2540/FFFFFF?text=HERO+PREVIEW';
+    }
+
+    function handleHeroFileUpload(e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      compressUploadedImage(file, dataUrl => {
+        document.getElementById('ed-hero-url').value = dataUrl;
+        syncHeroPreview(dataUrl);
+        showToast('อัปโหลดรูปหน้าปกเรียบร้อย กด “บันทึกการเปลี่ยนแปลง” เพื่อใช้งาน', 'info');
+      });
+      e.target.value = '';
+    }
+
+    function handleSaveGeneral(e) {
+      e.preventDefault();
+      appState.businessName = document.getElementById('ed-bizname').value.trim() || 'AURA LIVING STUDIO';
+      appState.tagline = document.getElementById('ed-tagline').value.trim();
+      appState.headline = document.getElementById('ed-headline').value.trim();
+      appState.description = document.getElementById('ed-desc').value.trim();
+      appState.heroImage = document.getElementById('ed-hero-url').value.trim();
+      appState.phone = document.getElementById('ed-phone').value.trim() || '097-145-1628';
+      appState.lineId = document.getElementById('ed-line').value.trim() || '@auraliving';
+      appState.hours = document.getElementById('ed-hours').value.trim();
+      appState.address = document.getElementById('ed-address').value.trim();
+
+      if (saveState()) {
+        renderDemoView();
+        showToast('บันทึกการเปลี่ยนแปลงหน้าแรกเรียบร้อยแล้ว!', 'success');
+      }
+    }
+
+    function handleNewServiceFile(e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      compressUploadedImage(file, dataUrl => {
+        pendingNewServiceImg = dataUrl;
+        document.getElementById('add-srv-file-label').textContent = `พร้อมอัปโหลด: ${file.name}`;
+        showToast('ย่อขนาดรูปภาพเรียบร้อยแล้ว', 'info');
+      });
+      e.target.value = '';
+    }
+
+    function handleAddService(e) {
+      e.preventDefault();
+      const title = document.getElementById('add-srv-title').value.trim();
+      const category = document.getElementById('add-srv-cat').value.trim() || 'บริการแนะนำ';
+      const price = document.getElementById('add-srv-price').value.trim();
+      const description = document.getElementById('add-srv-desc').value.trim();
+      const urlInput = document.getElementById('add-srv-url').value.trim();
+      const image = pendingNewServiceImg || urlInput || 'https://placehold.co/800x500/E6F4F4/0F2540?text=NEW+SERVICE';
+
+      appState.services.unshift({
+        id: 'srv-' + Date.now(),
+        title,
+        category,
+        price,
+        description,
+        image,
+      });
+
+      if (saveState()) {
+        pendingNewServiceImg = '';
+        document.getElementById('admin-add-service-form').reset();
+        document.getElementById('add-srv-file-label').textContent = 'ยังไม่ได้เลือกไฟล์';
+        renderAdminView();
+        renderDemoView();
+        showToast(`เพิ่มรายการ “${title}” ขึ้นหน้าเว็บเรียบร้อยแล้ว!`, 'success');
+      }
+    }
+
+    function openEditServiceModal(id) {
+      const item = appState.services.find(s => s.id === id);
+      if (!item) return;
+      document.getElementById('es-id').value = item.id;
+      document.getElementById('es-title').value = item.title;
+      document.getElementById('es-cat').value = item.category;
+      document.getElementById('es-price').value = item.price;
+      document.getElementById('es-desc').value = item.description;
+      document.getElementById('es-url').value = item.image;
+      document.getElementById('edit-service-modal').classList.remove('hidden');
+    }
+
+    function handleEditServiceFile(e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      compressUploadedImage(file, dataUrl => {
+        document.getElementById('es-url').value = dataUrl;
+        showToast('เปลี่ยนรูปภาพรายการเรียบร้อย กดบันทึกเพื่อยืนยัน', 'info');
+      });
+      e.target.value = '';
+    }
+
+    function handleSaveEditService(e) {
+      e.preventDefault();
+      const id = document.getElementById('es-id').value;
+      const item = appState.services.find(s => s.id === id);
+      if (!item) return;
+
+      item.title = document.getElementById('es-title').value.trim();
+      item.category = document.getElementById('es-cat').value.trim();
+      item.price = document.getElementById('es-price').value.trim();
+      item.description = document.getElementById('es-desc').value.trim();
+      item.image = document.getElementById('es-url').value.trim() || item.image;
+
+      if (saveState()) {
+        closeModal('edit-service-modal');
+        renderAdminView();
+        renderDemoView();
+        showToast('อัปเดตรายการสินค้า/บริการเรียบร้อยแล้ว!', 'success');
+      }
+    }
+
+    function confirmDeleteService(id) {
+      const item = appState.services.find(s => s.id === id);
+      if (!item) return;
+      openConfirmModal('ลบรายการสินค้า/บริการ?', `ต้องการลบ “${item.title}” ออกจากหน้าเว็บไซต์ใช่หรือไม่?`, () => {
+        appState.services = appState.services.filter(s => s.id !== id);
+        saveState();
+        renderAdminView();
+        renderDemoView();
+        showToast('ลบรายการเรียบร้อยแล้ว', 'info');
+      });
+    }
+
+    function handleGalleryFileSelect(e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      compressUploadedImage(file, dataUrl => {
+        pendingGalleryImg = dataUrl;
+        const preview = document.getElementById('gal-preview-img');
+        preview.src = dataUrl;
+        preview.classList.remove('hidden');
+        document.getElementById('gal-drop-label').textContent = `เลือกไฟล์แล้ว: ${file.name} (คลิกเพื่อเปลี่ยน)`;
+      });
+      e.target.value = '';
+    }
+
+    function handleAddGallery(e) {
+      e.preventDefault();
+      const caption = document.getElementById('gal-caption-input').value.trim();
+      const urlVal = document.getElementById('gal-url-input').value.trim();
+      const image = pendingGalleryImg || urlVal;
+
+      if (!image) {
+        showToast('กรุณาอัปโหลดรูปภาพหรือวางลิงก์ URL รูปภาพก่อนครับ', 'error');
+        return;
+      }
+
+      appState.gallery.unshift({
+        id: 'gal-' + Date.now(),
+        caption: caption || 'ภาพบรรยากาศและผลงาน',
+        image,
+      });
+
+      if (saveState()) {
+        pendingGalleryImg = '';
+        document.getElementById('admin-add-gallery-form').reset();
+        document.getElementById('gal-preview-img').classList.add('hidden');
+        document.getElementById('gal-drop-label').textContent = 'ลากและวางรูปภาพที่นี่ หรือคลิกเลือกไฟล์จากเครื่อง';
+        renderAdminView();
+        renderDemoView();
+        showToast('เพิ่มรูปภาพเข้าแกลเลอรีเรียบร้อยแล้ว!', 'success');
+      }
+    }
+
+    function confirmDeleteGallery(id) {
+      openConfirmModal('ลบรูปภาพออกจากแกลเลอรี?', 'รูปภาพนี้จะถูกลบออกจากหน้าเว็บตัวอย่างทันที', () => {
+        appState.gallery = appState.gallery.filter(g => g.id !== id);
+        saveState();
+        renderAdminView();
+        renderDemoView();
+        showToast('ลบรูปภาพเรียบร้อยแล้ว', 'info');
+      });
+    }
+
+    /* -----------------------------------------------------------------------
+     * FAQ ACCORDION RENDER & TOGGLE
+     * --------------------------------------------------------------------- */
+    function renderFaq() {
+      const container = document.getElementById('faq-accordion');
+      container.innerHTML = FAQ_ITEMS.map((item, idx) => `
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-card overflow-hidden">
+          <button
+            type="button"
+            onclick="toggleFaq(${idx})"
+            class="w-full px-5 py-4 flex items-center justify-between gap-4 text-left hover:bg-softslate/60 transition-colors"
+          >
+            <span class="font-bold text-sm sm:text-base text-corpnavy">${escHtml(item.q)}</span>
+            <span id="faq-icon-${idx}" class="w-6 h-6 rounded-full bg-corpteal-soft text-corpteal flex items-center justify-center font-bold text-sm shrink-0 transition-transform duration-200">+</span>
+          </button>
+          <div id="faq-body-${idx}" class="hidden px-5 pb-5 pt-1 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100">
+            ${escHtml(item.a)}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function toggleFaq(idx) {
+      const body = document.getElementById(`faq-body-${idx}`);
+      const icon = document.getElementById(`faq-icon-${idx}`);
+      const isHidden = body.classList.contains('hidden');
+      body.classList.toggle('hidden', !isHidden);
+      icon.textContent = isHidden ? '−' : '+';
+    }
+
+    /* -----------------------------------------------------------------------
+     * MODALS, CLIPBOARD & TOAST UTILITIES
+     * --------------------------------------------------------------------- */
+    function openPackageOrderModal(pkgName, fullPrice, depositPrice) {
+      document.getElementById('pom-pkg-name').textContent = pkgName;
+      document.getElementById('pom-full-price').textContent = `${fullPrice} บาท`;
+      document.getElementById('pom-deposit-price').textContent = `${depositPrice} บาท`;
+      document.getElementById('pom-inquiry-text').value =
+        `สวัสดีครับ คุณโจ้ (KW WEB STUDIO)\n` +
+        `สนใจจัดทำเว็บไซต์แพ็กเกจ ${pkgName} ราคาโปรโมชั่น ${fullPrice} บาท (มัดจำเริ่มงาน 50% = ${depositPrice} บาท)\n` +
+        `ประเภทธุรกิจของผม/ดิฉันคือ: [ระบุประเภทธุรกิจ]\n` +
+        `รบกวนส่งรายละเอียดขั้นตอนการเริ่มงานให้หน่อยครับ`;
+      document.getElementById('package-order-modal').classList.remove('hidden');
+    }
+
+    function openQuickContactModal() {
+      document.getElementById('quick-contact-modal').classList.remove('hidden');
+    }
+
+    function openServiceInquiry(id) {
+      const item = appState.services.find(s => s.id === id);
+      if (!item) return;
+      const telClean = String(appState.phone || '0971451628').replace(/[^0-9+]/g, '');
+      document.getElementById('sim-title').textContent = item.title;
+      document.getElementById('sim-price').textContent = formatPrice(item.price);
+      document.getElementById('sim-desc').textContent = item.description;
+      document.getElementById('sim-line-btn').href = buildLineUrl(appState.lineId);
+      document.getElementById('sim-phone-btn').href = `tel:${telClean}`;
+      document.getElementById('service-inquiry-modal').classList.remove('hidden');
+    }
+
+    function openLightbox(id) {
+      const g = appState.gallery.find(x => x.id === id);
+      if (!g) return;
+      document.getElementById('lb-caption').textContent = g.caption;
+      const img = document.getElementById('lb-img');
+      img.onerror = function () {
+        this.onerror = null;
+        this.src = 'https://placehold.co/800x600/0F2540/FFFFFF?text=GALLERY';
+      };
+      img.src = g.image;
+      document.getElementById('lightbox-modal').classList.remove('hidden');
+    }
+
+    function openConfirmModal(title, desc, onConfirm) {
+      document.getElementById('cfm-title').textContent = title;
+      document.getElementById('cfm-desc').textContent = desc;
+      pendingConfirmCallback = onConfirm;
+      document.getElementById('confirm-modal').classList.remove('hidden');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id)?.classList.add('hidden');
+    }
+
+    /* Reliable Clipboard Copy (Works inside iFrames & GitHub Pages) */
+    function copyTextFromId(elementId) {
+      const el = document.getElementById(elementId);
+      if (!el) return;
+      el.select();
+      el.setSelectionRange(0, 99999);
+      let ok = false;
+      try {
+        ok = document.execCommand('copy');
+      } catch (err) {
+        ok = false;
+      }
+      if (ok) {
+        showToast('คัดลอกข้อความเรียบร้อยแล้ว! กดวางในแชท LINE ได้เลย', 'success');
+      } else {
+        showToast('กรุณากด Ctrl+C หรือกดค้างเพื่อคัดลอกข้อความ', 'info');
+      }
+    }
+
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const colors = {
+        success: 'bg-emerald-600 text-white',
+        error: 'bg-rose-600 text-white',
+        info: 'bg-corpnavy text-white',
+      };
+      const el = document.createElement('div');
+      el.className = `pointer-events-auto px-4 py-3 rounded-xl shadow-lg text-xs font-bold leading-snug ${colors[type] || colors.info} animate-view`;
+      el.textContent = message;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transition = 'opacity 0.25s ease';
+        setTimeout(() => el.remove(), 260);
+      }, 3200);
+    }
+
+    /* Setup Gallery Drag & Drop */
+    function setupDragAndDrop() {
+      const zone = document.getElementById('gallery-dropzone');
+      if (!zone) return;
+      ['dragenter', 'dragover'].forEach(ev => {
+        zone.addEventListener(ev, e => {
+          e.preventDefault();
+          zone.classList.add('border-corpteal', 'bg-corpteal-soft/40');
+        });
+      });
+      ['dragleave', 'drop'].forEach(ev => {
+        zone.addEventListener(ev, e => {
+          e.preventDefault();
+          zone.classList.remove('border-corpteal', 'bg-corpteal-soft/40');
+        });
+      });
+      zone.addEventListener('drop', e => {
+        const file = e.dataTransfer?.files?.[0];
+        if (file && file.type.startsWith('image/')) {
+          compressUploadedImage(file, dataUrl => {
+            pendingGalleryImg = dataUrl;
+            const preview = document.getElementById('gal-preview-img');
+            preview.src = dataUrl;
+            preview.classList.remove('hidden');
+            document.getElementById('gal-drop-label').textContent = `วางรูปเรียบร้อย: ${file.name}`;
+          });
+        }
+      });
+    }
+
+    /* -----------------------------------------------------------------------
+     * INITIALIZATION
+     * --------------------------------------------------------------------- */
+    document.getElementById('cfm-ok-btn').addEventListener('click', () => {
+      closeModal('confirm-modal');
+      if (typeof pendingConfirmCallback === 'function') {
+        const cb = pendingConfirmCallback;
+        pendingConfirmCallback = null;
+        cb();
+      }
+    });
+
+    window.addEventListener('hashchange', syncFromHash);
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderFaq();
+      setupDragAndDrop();
+      renderDemoView();
+      renderAdminView();
+      syncFromHash();
+    });
   </script>
 </body>
 </html>
