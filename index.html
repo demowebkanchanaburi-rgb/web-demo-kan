@@ -24,21 +24,12 @@
       --muted: #64748B;
       --border: #E2E8F0;
       --line-green: #06C755;
-      --radius: 18px;
       --shadow: 0 10px 28px rgba(15, 34, 61, 0.08);
       --shadow-lg: 0 20px 45px rgba(15, 34, 61, 0.14);
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
       font-family: 'Noto Sans Thai', sans-serif;
       background: var(--bg);
@@ -46,1249 +37,342 @@
       line-height: 1.65;
       -webkit-font-smoothing: antialiased;
     }
-
-    h1, h2, h3, h4 {
-      font-family: 'Prompt', sans-serif;
-      line-height: 1.3;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    .container {
-      width: 100%;
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 0 20px;
-    }
+    h1, h2, h3, h4 { font-family: 'Prompt', sans-serif; line-height: 1.3; }
+    a { color: inherit; text-decoration: none; }
+    .container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 20px; }
 
     /* Navbar */
     .navbar {
-      position: sticky;
-      top: 0;
-      z-index: 90;
+      position: sticky; top: 0; z-index: 90;
       background: rgba(15, 34, 61, 0.96);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid rgba(255, 255, 255, 0.1);
       color: #FFFFFF;
     }
-
-    .nav-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      height: 70px;
-      gap: 16px;
-    }
-
-    .logo {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-family: 'Prompt', sans-serif;
-      font-weight: 700;
-      font-size: 1.12rem;
-    }
-
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 70px; gap: 16px; }
+    .logo { display: flex; align-items: center; gap: 10px; font-family: 'Prompt', sans-serif; font-weight: 700; font-size: 1.12rem; }
     .logo-badge {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
+      width: 36px; height: 36px; border-radius: 10px;
       background: linear-gradient(135deg, var(--teal), var(--gold));
-      display: grid;
-      place-items: center;
-      font-weight: 800;
-      color: #FFFFFF;
-      font-size: 0.92rem;
+      display: grid; place-items: center; font-weight: 800; color: #FFFFFF; font-size: 0.92rem;
     }
-
-    .nav-links {
-      display: flex;
-      gap: 22px;
-      font-size: 0.92rem;
-      color: rgba(255, 255, 255, 0.85);
-    }
-
-    .nav-links a:hover {
-      color: var(--gold);
-    }
+    .nav-links { display: flex; gap: 22px; font-size: 0.92rem; color: rgba(255, 255, 255, 0.85); }
+    .nav-links a:hover { color: var(--gold); }
 
     /* Buttons */
     .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 12px 20px;
-      border-radius: 999px;
-      font-family: 'Prompt', sans-serif;
-      font-weight: 600;
-      font-size: 0.93rem;
-      border: none;
-      cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 12px 20px; border-radius: 999px;
+      font-family: 'Prompt', sans-serif; font-weight: 600; font-size: 0.92rem;
+      border: none; cursor: pointer;
       transition: transform 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
     }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { background: var(--teal); color: #FFFFFF; box-shadow: 0 8px 18px rgba(13, 115, 119, 0.28); }
+    .btn-primary:hover { background: var(--teal-hover); }
+    .btn-gold { background: var(--gold); color: var(--navy-dark); box-shadow: 0 8px 18px rgba(212, 175, 55, 0.3); }
+    .btn-gold:hover { background: #C49E2A; }
+    .btn-navy { background: var(--navy); color: #FFFFFF; }
+    .btn-navy:hover { background: var(--navy-light); }
+    .btn-line { background: var(--line-green); color: #FFFFFF; }
+    .btn-line:hover { background: #05B14B; }
+    .btn-outline { background: #FFFFFF; color: var(--navy); border: 1.5px solid var(--border); }
+    .btn-outline:hover { border-color: var(--teal); color: var(--teal); }
+    .btn-outline-light { background: rgba(255, 255, 255, 0.08); color: #FFFFFF; border: 1px solid rgba(255, 255, 255, 0.28); }
+    .btn-outline-light:hover { background: rgba(255, 255, 255, 0.16); }
+    .btn-sm { padding: 8px 14px; font-size: 0.84rem; }
+    .btn-block { width: 100%; }
 
-    .btn:hover {
-      transform: translateY(-2px);
-    }
-
-    .btn-primary {
-      background: var(--teal);
-      color: #FFFFFF;
-      box-shadow: 0 8px 18px rgba(13, 115, 119, 0.28);
-    }
-
-    .btn-primary:hover {
-      background: var(--teal-hover);
-    }
-
-    .btn-gold {
-      background: var(--gold);
-      color: var(--navy-dark);
-      box-shadow: 0 8px 18px rgba(212, 175, 55, 0.3);
-    }
-
-    .btn-gold:hover {
-      background: #C49E2A;
-    }
-
-    .btn-navy {
-      background: var(--navy);
-      color: #FFFFFF;
-    }
-
-    .btn-navy:hover {
-      background: var(--navy-light);
-    }
-
-    .btn-line {
-      background: var(--line-green);
-      color: #FFFFFF;
-    }
-
-    .btn-line:hover {
-      background: #05B14B;
-    }
-
-    .btn-outline {
-      background: #FFFFFF;
-      color: var(--navy);
-      border: 1.5px solid var(--border);
-    }
-
-    .btn-outline:hover {
-      border-color: var(--teal);
-      color: var(--teal);
-    }
-
-    .btn-outline-light {
-      background: rgba(255, 255, 255, 0.08);
-      color: #FFFFFF;
-      border: 1px solid rgba(255, 255, 255, 0.28);
-    }
-
-    .btn-outline-light:hover {
-      background: rgba(255, 255, 255, 0.16);
-    }
-
-    .btn-sm {
-      padding: 8px 15px;
-      font-size: 0.85rem;
-    }
-
-    .btn-block {
-      width: 100%;
-    }
-
-    /* Hero Split */
+    /* Hero */
     .hero {
       background: radial-gradient(circle at top right, #193D63 0%, var(--navy) 55%, var(--navy-dark) 100%);
-      color: #FFFFFF;
-      padding: 68px 0 78px;
+      color: #FFFFFF; padding: 66px 0 76px;
     }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 40px;
-      align-items: center;
-    }
-
+    .hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 40px; align-items: center; }
     .pill-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: rgba(212, 175, 55, 0.16);
-      border: 1px solid rgba(212, 175, 55, 0.45);
-      color: #F6DC7F;
-      font-size: 0.83rem;
-      font-weight: 600;
-      margin-bottom: 16px;
+      display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; border-radius: 999px;
+      background: rgba(212, 175, 55, 0.16); border: 1px solid rgba(212, 175, 55, 0.45);
+      color: #F6DC7F; font-size: 0.83rem; font-weight: 600; margin-bottom: 16px;
     }
+    .hero h1 { font-size: clamp(1.95rem, 3.8vw, 2.95rem); font-weight: 800; margin-bottom: 14px; }
+    .hero h1 span { color: var(--gold); }
+    .hero p.lead { font-size: 1.03rem; color: rgba(255, 255, 255, 0.86); margin-bottom: 24px; }
+    .hero-badges { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 26px; }
+    .hero-badge { background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.16); padding: 7px 13px; border-radius: 10px; font-size: 0.85rem; }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; }
+    .hero-visual { background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 255, 255, 0.18); border-radius: 22px; padding: 18px; box-shadow: var(--shadow-lg); }
+    .mini-browser { background: #FFFFFF; border-radius: 14px; overflow: hidden; color: var(--text); }
+    .mini-bar { background: #E2E8F0; padding: 8px 12px; display: flex; align-items: center; gap: 8px; }
+    .mini-dots { display: flex; gap: 5px; }
+    .mini-dots span { width: 9px; height: 9px; border-radius: 50%; background: #94A3B8; }
+    .mini-url { flex: 1; background: #FFFFFF; border-radius: 999px; padding: 2px 10px; font-size: 0.74rem; color: var(--muted); }
+    .mini-img-wrap { aspect-ratio: 16 / 10; background: linear-gradient(135deg, var(--navy), var(--teal)); overflow: hidden; }
+    .mini-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .mini-caption { padding: 14px 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 0.84rem; }
 
-    .hero h1 {
-      font-size: clamp(1.95rem, 3.8vw, 2.95rem);
-      font-weight: 800;
-      margin-bottom: 14px;
-    }
-
-    .hero h1 span {
-      color: var(--gold);
-    }
-
-    .hero p.lead {
-      font-size: 1.03rem;
-      color: rgba(255, 255, 255, 0.86);
-      margin-bottom: 24px;
-    }
-
-    .hero-badges {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 26px;
-    }
-
-    .hero-badge {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      padding: 7px 13px;
-      border-radius: 10px;
-      font-size: 0.85rem;
-    }
-
-    .hero-cta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    /* Hero Mini Showcase Frame */
-    .hero-visual {
-      background: rgba(255, 255, 255, 0.07);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      border-radius: 22px;
-      padding: 18px;
-      box-shadow: var(--shadow-lg);
-    }
-
-    .mini-browser {
-      background: #FFFFFF;
-      border-radius: 14px;
-      overflow: hidden;
-      color: var(--text);
-    }
-
-    .mini-bar {
-      background: #E2E8F0;
-      padding: 8px 12px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .mini-dots {
-      display: flex;
-      gap: 5px;
-    }
-
-    .mini-dots span {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: #94A3B8;
-    }
-
-    .mini-url {
-      flex: 1;
-      background: #FFFFFF;
-      border-radius: 999px;
-      padding: 2px 10px;
-      font-size: 0.74rem;
-      color: var(--muted);
-    }
-
-    .mini-img-wrap {
-      position: relative;
-      aspect-ratio: 16 / 10;
-      background: linear-gradient(135deg, var(--navy), var(--teal));
-      overflow: hidden;
-    }
-
-    .mini-img-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .mini-caption {
-      padding: 14px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      font-size: 0.84rem;
-    }
-
-    /* Section Headings */
-    section {
-      padding: 68px 0;
-    }
-
-    .section-head {
-      text-align: center;
-      max-width: 740px;
-      margin: 0 auto 40px;
-    }
-
+    /* Sections */
+    section { padding: 68px 0; }
+    .section-head { text-align: center; max-width: 740px; margin: 0 auto 40px; }
     .kicker {
-      display: inline-block;
-      font-family: 'Prompt', sans-serif;
-      font-size: 0.8rem;
-      font-weight: 700;
-      color: var(--teal);
-      background: var(--teal-soft);
-      padding: 4px 12px;
-      border-radius: 999px;
-      margin-bottom: 8px;
+      display: inline-block; font-family: 'Prompt', sans-serif; font-size: 0.8rem; font-weight: 700;
+      color: var(--teal); background: var(--teal-soft); padding: 4px 12px; border-radius: 999px; margin-bottom: 8px;
     }
-
-    .section-head h2 {
-      font-size: clamp(1.55rem, 2.8vw, 2.15rem);
-      color: var(--navy);
-      margin-bottom: 8px;
-    }
-
-    .section-head p {
-      color: var(--muted);
-      font-size: 0.96rem;
-    }
+    .section-head h2 { font-size: clamp(1.55rem, 2.8vw, 2.15rem); color: var(--navy); margin-bottom: 8px; }
+    .section-head p { color: var(--muted); font-size: 0.96rem; }
 
     /* Showcase Portfolio Grid */
-    .showcase-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
-    }
-
+    .showcase-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
     .demo-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      overflow: hidden;
-      box-shadow: var(--shadow);
-      display: flex;
-      flex-direction: column;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 20px;
+      overflow: hidden; box-shadow: var(--shadow); display: flex; flex-direction: column;
       transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
-
-    .demo-card:hover {
-      transform: translateY(-5px);
-      box-shadow: var(--shadow-lg);
-    }
-
-    .demo-thumb {
-      position: relative;
-      aspect-ratio: 16 / 10;
-      background: linear-gradient(135deg, #102A4C, #0D7377);
-      overflow: hidden;
-    }
-
-    .demo-thumb img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
+    .demo-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-lg); }
+    .demo-thumb { position: relative; aspect-ratio: 16 / 10; background: linear-gradient(135deg, #102A4C, #0D7377); overflow: hidden; }
+    .demo-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .demo-thumb-fallback {
-      position: absolute;
-      inset: 0;
-      display: none;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      color: #FFFFFF;
-      padding: 20px;
-      text-align: center;
-      background: linear-gradient(135deg, var(--navy), var(--teal));
+      position: absolute; inset: 0; display: none; flex-direction: column; align-items: center; justify-content: center;
+      color: #FFFFFF; padding: 20px; text-align: center; background: linear-gradient(135deg, var(--navy), var(--teal));
     }
-
     .demo-cat-badge {
-      position: absolute;
-      top: 12px;
-      left: 12px;
-      background: rgba(15, 34, 61, 0.86);
-      color: var(--gold);
-      font-family: 'Prompt', sans-serif;
-      font-size: 0.76rem;
-      font-weight: 600;
-      padding: 4px 11px;
-      border-radius: 999px;
+      position: absolute; top: 12px; left: 12px; background: rgba(15, 34, 61, 0.88); color: var(--gold);
+      font-family: 'Prompt', sans-serif; font-size: 0.76rem; font-weight: 600; padding: 4px 11px; border-radius: 999px;
     }
+    .demo-body { padding: 20px; display: flex; flex-direction: column; flex: 1; }
+    .demo-body h3 { font-size: 1.12rem; color: var(--navy); margin-bottom: 6px; }
+    .demo-body p { font-size: 0.88rem; color: var(--muted); margin-bottom: 14px; flex: 1; }
+    .demo-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+    .demo-tags span { font-size: 0.76rem; background: #F1F5F9; color: var(--navy); padding: 3px 9px; border-radius: 8px; font-weight: 500; }
 
-    .demo-body {
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      flex: 1;
-    }
+    /* Story & Process */
+    .story-section { background: #FFFFFF; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .story-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-bottom: 48px; }
+    .story-card { background: var(--bg); border: 1px solid var(--border); border-radius: 18px; padding: 24px; }
+    .story-card h3 { font-size: 1.08rem; color: var(--navy); margin-bottom: 8px; }
+    .story-card p { font-size: 0.9rem; color: var(--muted); }
+    .process-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+    .process-step { background: #FFFFFF; border: 1.5px solid var(--border); border-radius: 16px; padding: 20px; }
+    .process-num { display: inline-block; font-family: 'Prompt', sans-serif; font-weight: 800; font-size: 0.84rem; color: var(--gold); background: var(--navy); padding: 4px 10px; border-radius: 8px; margin-bottom: 10px; }
+    .process-step h4 { font-size: 1rem; color: var(--navy); margin-bottom: 6px; }
+    .process-step p { font-size: 0.86rem; color: var(--muted); }
 
-    .demo-body h3 {
-      font-size: 1.12rem;
-      color: var(--navy);
-      margin-bottom: 6px;
-    }
-
-    .demo-body p {
-      font-size: 0.88rem;
-      color: var(--muted);
-      margin-bottom: 14px;
-      flex: 1;
-    }
-
-    .demo-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 16px;
-    }
-
-    .demo-tags span {
-      font-size: 0.76rem;
-      background: #F1F5F9;
-      color: var(--navy);
-      padding: 3px 9px;
-      border-radius: 8px;
-      font-weight: 500;
-    }
-
-    /* Editorial / What We Do & 4-Step Process */
-    .story-section {
-      background: #FFFFFF;
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .story-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
-      margin-bottom: 48px;
-    }
-
-    .story-card {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 24px;
-    }
-
-    .story-card h3 {
-      font-size: 1.08rem;
-      color: var(--navy);
-      margin-bottom: 8px;
-    }
-
-    .story-card p {
-      font-size: 0.9rem;
-      color: var(--muted);
-    }
-
-    .process-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 18px;
-    }
-
-    .process-step {
-      background: #FFFFFF;
-      border: 1.5px solid var(--border);
-      border-radius: 16px;
-      padding: 20px;
-      position: relative;
-    }
-
-    .process-num {
-      display: inline-block;
-      font-family: 'Prompt', sans-serif;
-      font-weight: 800;
-      font-size: 0.85rem;
-      color: var(--gold);
-      background: var(--navy);
-      padding: 4px 10px;
-      border-radius: 8px;
-      margin-bottom: 10px;
-    }
-
-    .process-step h4 {
-      font-size: 1rem;
-      color: var(--navy);
-      margin-bottom: 6px;
-    }
-
-    .process-step p {
-      font-size: 0.86rem;
-      color: var(--muted);
-    }
-
-    /* Calculator & Quotation Builder */
-    .builder-grid {
-      display: grid;
-      grid-template-columns: 1.38fr 0.82fr;
-      gap: 28px;
-      align-items: start;
-    }
-
-    .step-block {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 26px;
-      box-shadow: var(--shadow);
-      margin-bottom: 24px;
-    }
-
-    .step-title {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 18px;
-    }
-
-    .step-num {
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      background: var(--navy);
-      color: var(--gold);
-      font-family: 'Prompt', sans-serif;
-      font-weight: 700;
-      font-size: 0.9rem;
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-    }
-
-    .step-title h3 {
-      font-size: 1.18rem;
-      color: var(--navy);
-    }
-
-    .pkg-list {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 14px;
-    }
-
-    .pkg-card {
-      border: 2px solid var(--border);
-      border-radius: 16px;
-      padding: 20px;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      background: #FFFFFF;
-    }
-
-    .pkg-card:hover {
-      border-color: #94A3B8;
-    }
-
-    .pkg-card.selected {
-      border-color: var(--teal);
-      background: #F4FBFB;
-      box-shadow: 0 8px 24px rgba(13, 115, 119, 0.14);
-    }
-
-    .pkg-top {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 10px;
-    }
-
-    .pkg-radio-wrap {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .pkg-radio {
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      border: 2px solid #94A3B8;
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-    }
-
-    .pkg-card.selected .pkg-radio {
-      border-color: var(--teal);
-      background: var(--teal);
-    }
-
-    .pkg-card.selected .pkg-radio::after {
-      content: "";
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #FFFFFF;
-    }
-
-    .pkg-name {
-      font-family: 'Prompt', sans-serif;
-      font-size: 1.14rem;
-      font-weight: 700;
-      color: var(--navy);
-    }
-
-    .pkg-tag {
-      display: inline-block;
-      font-size: 0.74rem;
-      font-weight: 700;
-      padding: 2px 9px;
-      border-radius: 999px;
-      margin-left: 6px;
-      vertical-align: middle;
-    }
-
-    .tag-popular {
-      background: var(--gold);
-      color: var(--navy-dark);
-    }
-
-    .tag-start {
-      background: var(--teal-soft);
-      color: var(--teal);
-    }
-
-    .pkg-price-box {
-      text-align: right;
-      flex-shrink: 0;
-    }
-
-    .pkg-price {
-      font-family: 'Prompt', sans-serif;
-      font-size: 1.45rem;
-      font-weight: 800;
-      color: var(--teal);
-      line-height: 1.1;
-    }
-
-    .pkg-deposit {
-      font-size: 0.78rem;
-      color: var(--muted);
-    }
-
-    .pkg-sub {
-      font-size: 0.87rem;
-      color: var(--muted);
-      margin-bottom: 12px;
-    }
-
-    .pkg-features {
-      list-style: none;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px 14px;
-      font-size: 0.85rem;
-    }
-
-    .pkg-features li {
-      display: flex;
-      align-items: flex-start;
-      gap: 6px;
-    }
-
-    .pkg-features span.chk {
-      color: var(--teal);
-      font-weight: 700;
-    }
+    /* Calculator */
+    .builder-grid { display: grid; grid-template-columns: 1.38fr 0.82fr; gap: 28px; align-items: start; }
+    .step-block { background: var(--surface); border: 1px solid var(--border); border-radius: 22px; padding: 26px; box-shadow: var(--shadow); margin-bottom: 24px; }
+    .step-title { display: flex; align-items: center; gap: 10px; margin-bottom: 18px; }
+    .step-num { width: 30px; height: 30px; border-radius: 50%; background: var(--navy); color: var(--gold); font-family: 'Prompt', sans-serif; font-weight: 700; font-size: 0.9rem; display: grid; place-items: center; flex-shrink: 0; }
+    .step-title h3 { font-size: 1.18rem; color: var(--navy); }
+    .pkg-list { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    .pkg-card { border: 2px solid var(--border); border-radius: 16px; padding: 20px; cursor: pointer; transition: all 0.2s ease; background: #FFFFFF; }
+    .pkg-card:hover { border-color: #94A3B8; }
+    .pkg-card.selected { border-color: var(--teal); background: #F4FBFB; box-shadow: 0 8px 24px rgba(13, 115, 119, 0.14); }
+    .pkg-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+    .pkg-radio-wrap { display: flex; align-items: center; gap: 10px; }
+    .pkg-radio { width: 22px; height: 22px; border-radius: 50%; border: 2px solid #94A3B8; display: grid; place-items: center; flex-shrink: 0; }
+    .pkg-card.selected .pkg-radio { border-color: var(--teal); background: var(--teal); }
+    .pkg-card.selected .pkg-radio::after { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #FFFFFF; }
+    .pkg-name { font-family: 'Prompt', sans-serif; font-size: 1.14rem; font-weight: 700; color: var(--navy); }
+    .pkg-tag { display: inline-block; font-size: 0.74rem; font-weight: 700; padding: 2px 9px; border-radius: 999px; margin-left: 6px; vertical-align: middle; }
+    .tag-popular { background: var(--gold); color: var(--navy-dark); }
+    .tag-start { background: var(--teal-soft); color: var(--teal); }
+    .pkg-price-box { text-align: right; flex-shrink: 0; }
+    .pkg-price { font-family: 'Prompt', sans-serif; font-size: 1.45rem; font-weight: 800; color: var(--teal); line-height: 1.1; }
+    .pkg-deposit { font-size: 0.78rem; color: var(--muted); }
+    .pkg-sub { font-size: 0.87rem; color: var(--muted); margin-bottom: 12px; }
+    .pkg-features { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 14px; font-size: 0.85rem; }
+    .pkg-features li { display: flex; align-items: flex-start; gap: 6px; }
+    .pkg-features span.chk { color: var(--teal); font-weight: 700; }
 
     /* Add-ons */
-    .addon-list {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
+    .addon-list { display: flex; flex-direction: column; gap: 12px; }
+    .addon-item { display: flex; align-items: center; justify-content: space-between; gap: 14px; border: 1.5px solid var(--border); border-radius: 14px; padding: 14px 16px; background: #FFFFFF; }
+    .addon-item.active { border-color: var(--teal); background: #F4FBFB; }
+    .addon-item.included { background: #F8FAFC; border-style: dashed; border-color: #CBD5E1; }
+    .addon-left { display: flex; align-items: flex-start; gap: 12px; flex: 1; cursor: pointer; }
+    .addon-left input[type="checkbox"] { width: 20px; height: 20px; margin-top: 2px; accent-color: var(--teal); cursor: pointer; flex-shrink: 0; }
+    .addon-title { font-family: 'Prompt', sans-serif; font-weight: 600; font-size: 0.95rem; color: var(--navy); }
+    .addon-desc { font-size: 0.82rem; color: var(--muted); }
+    .addon-price { font-family: 'Prompt', sans-serif; font-weight: 700; font-size: 0.96rem; color: var(--navy); white-space: nowrap; }
+    .included-badge { display: inline-block; background: #DCFCE7; color: #166534; font-size: 0.75rem; font-weight: 700; padding: 3px 9px; border-radius: 999px; white-space: nowrap; }
+    .qty-control { display: inline-flex; align-items: center; gap: 8px; background: #F1F5F9; padding: 4px 8px; border-radius: 999px; }
+    .qty-btn { width: 26px; height: 26px; border-radius: 50%; border: none; background: var(--navy); color: #FFFFFF; font-weight: 700; cursor: pointer; }
+    .qty-val { min-width: 20px; text-align: center; font-family: 'Prompt', sans-serif; font-weight: 700; }
 
-    .addon-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      border: 1.5px solid var(--border);
-      border-radius: 14px;
-      padding: 14px 16px;
-      background: #FFFFFF;
-    }
+    /* Summary */
+    .summary-card { position: sticky; top: 90px; background: var(--navy); color: #FFFFFF; border-radius: 22px; padding: 26px; box-shadow: var(--shadow-lg); }
+    .summary-head { display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid rgba(255, 255, 255, 0.14); padding-bottom: 14px; margin-bottom: 16px; }
+    .summary-head h3 { font-size: 1.1rem; color: var(--gold); }
+    .summary-lines { list-style: none; display: flex; flex-direction: column; gap: 10px; margin-bottom: 18px; font-size: 0.89rem; }
+    .summary-lines li { display: flex; justify-content: space-between; gap: 10px; color: rgba(255, 255, 255, 0.9); }
+    .summary-lines li span:last-child { font-family: 'Prompt', sans-serif; font-weight: 600; white-space: nowrap; }
+    .summary-totals { background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 14px; padding: 16px; margin-bottom: 18px; }
+    .total-row { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; }
+    .total-big { font-family: 'Prompt', sans-serif; font-size: 1.75rem; font-weight: 800; color: var(--gold); }
+    .deposit-row { display: flex; justify-content: space-between; font-size: 0.85rem; color: #A7F3D0; padding-top: 8px; border-top: 1px dashed rgba(255, 255, 255, 0.2); }
+    .client-inputs { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
+    .client-inputs label { display: block; font-size: 0.79rem; color: rgba(255, 255, 255, 0.78); margin-bottom: 4px; }
+    .client-inputs input { width: 100%; padding: 9px 12px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.2); background: rgba(255, 255, 255, 0.1); color: #FFFFFF; font-family: 'Noto Sans Thai', sans-serif; font-size: 0.89rem; }
+    .client-inputs input::placeholder { color: rgba(255, 255, 255, 0.45); }
+    .summary-actions { display: flex; flex-direction: column; gap: 10px; }
+    .toast-msg { display: none; margin-top: 10px; background: rgba(6, 199, 85, 0.2); border: 1px solid rgba(6, 199, 85, 0.5); color: #BBF7D0; padding: 9px 12px; border-radius: 10px; font-size: 0.82rem; text-align: center; }
 
-    .addon-item.active {
-      border-color: var(--teal);
-      background: #F4FBFB;
-    }
+    /* FAQ & Footer */
+    .faq-list { max-width: 840px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+    .faq-item { background: #FFFFFF; border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
+    .faq-q { width: 100%; text-align: left; background: transparent; border: none; padding: 16px 20px; font-family: 'Prompt', sans-serif; font-size: 0.98rem; font-weight: 600; color: var(--navy); display: flex; justify-content: space-between; cursor: pointer; }
+    .faq-a { display: none; padding: 0 20px 16px; font-size: 0.9rem; color: var(--muted); }
+    .faq-item.open .faq-a { display: block; }
+    footer { background: var(--navy-dark); color: rgba(255, 255, 255, 0.78); padding: 34px 0; text-align: center; font-size: 0.88rem; }
 
-    .addon-item.included {
-      background: #F8FAFC;
-      border-style: dashed;
-      border-color: #CBD5E1;
+    /* ============================================================
+       FULL-SCREEN LIVE DEMO WEBSITE VIEWER (3 REALISTIC SITES)
+       ============================================================ */
+    .demo-overlay {
+      display: none; position: fixed; inset: 0; z-index: 300;
+      background: #0B1320; flex-direction: column;
     }
+    .demo-overlay.open { display: flex; }
 
-    .addon-left {
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
-      flex: 1;
-      cursor: pointer;
-    }
-
-    .addon-left input[type="checkbox"] {
-      width: 20px;
-      height: 20px;
-      margin-top: 2px;
-      accent-color: var(--teal);
-      cursor: pointer;
+    .demo-topbar {
+      background: var(--navy-dark); color: #FFFFFF;
+      padding: 10px 18px; border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
       flex-shrink: 0;
     }
+    .demo-switcher, .device-switcher {
+      display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+    }
+    .sw-btn {
+      background: rgba(255, 255, 255, 0.1); color: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.18); border-radius: 999px;
+      padding: 6px 13px; font-family: 'Prompt', sans-serif; font-size: 0.8rem; cursor: pointer;
+    }
+    .sw-btn.active { background: var(--teal); color: #FFFFFF; border-color: var(--gold); font-weight: 600; }
 
-    .addon-title {
-      font-family: 'Prompt', sans-serif;
-      font-weight: 600;
-      font-size: 0.95rem;
-      color: var(--navy);
+    .demo-stage {
+      flex: 1; overflow-y: auto; padding: 20px;
+      display: flex; justify-content: center; align-items: flex-start;
+      background: #1E293B;
+    }
+    .demo-frame {
+      width: 100%; max-width: 1120px; min-height: 100%;
+      background: #FFFFFF; border-radius: 16px; overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      transition: max-width 0.25s ease;
+      display: flex; flex-direction: column;
+    }
+    .demo-frame.mobile-view {
+      max-width: 410px;
+      border: 8px solid #0F172A;
+      border-radius: 32px;
     }
 
-    .addon-desc {
-      font-size: 0.82rem;
-      color: var(--muted);
+    /* Inside Live Demo Site */
+    .ld-nav {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+      padding: 16px 26px; border-bottom: 1px solid rgba(0,0,0,0.08);
+      position: sticky; top: 0; z-index: 10; background: #FFFFFF;
     }
-
-    .addon-price {
-      font-family: 'Prompt', sans-serif;
-      font-weight: 700;
-      font-size: 0.96rem;
-      color: var(--navy);
-      white-space: nowrap;
+    .ld-brand { font-family: 'Prompt', sans-serif; font-weight: 800; font-size: 1.12rem; display: flex; align-items: center; gap: 10px; }
+    .ld-brand-mark { width: 34px; height: 34px; border-radius: 9px; display: grid; place-items: center; color: #FFFFFF; font-weight: 800; font-size: 0.9rem; }
+    .ld-menu { display: flex; gap: 6px; flex-wrap: wrap; }
+    .ld-menu-btn {
+      border: 1px solid var(--border); background: #F8FAFC; color: var(--text);
+      padding: 7px 14px; border-radius: 999px; font-family: 'Prompt', sans-serif;
+      font-size: 0.83rem; font-weight: 600; cursor: pointer;
     }
+    .ld-menu-btn.active { color: #FFFFFF; border-color: transparent; }
+    .ld-menu-btn.admin-tab { background: #FEF3C7; color: #92400E; border-color: #FDE68A; }
+    .ld-menu-btn.admin-tab.active { background: #0F223D; color: #F6DC7F; }
 
-    .included-badge {
-      display: inline-block;
-      background: #DCFCE7;
-      color: #166534;
-      font-size: 0.75rem;
-      font-weight: 700;
-      padding: 3px 9px;
-      border-radius: 999px;
-      white-space: nowrap;
+    .ld-body { padding: 0; flex: 1; }
+    .ld-hero {
+      position: relative; padding: 54px 32px; color: #FFFFFF;
+      background-size: cover; background-position: center;
     }
+    .ld-hero-overlay { position: absolute; inset: 0; }
+    .ld-hero-inner { position: relative; z-index: 2; max-width: 680px; }
+    .ld-hero-tag { display: inline-block; padding: 4px 12px; border-radius: 999px; font-size: 0.8rem; font-weight: 600; background: rgba(255,255,255,0.2); margin-bottom: 12px; }
+    .ld-hero h2 { font-size: clamp(1.6rem, 3vw, 2.3rem); margin-bottom: 10px; }
+    .ld-hero p { font-size: 0.96rem; opacity: 0.92; margin-bottom: 20px; }
 
-    .qty-control {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: #F1F5F9;
-      padding: 4px 8px;
-      border-radius: 999px;
+    .ld-sec { padding: 34px 30px; }
+    .ld-sec-title { font-size: 1.35rem; margin-bottom: 6px; }
+    .ld-sec-sub { font-size: 0.9rem; color: var(--muted); margin-bottom: 22px; }
+
+    .ld-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .ld-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .demo-frame.mobile-view .ld-grid-3,
+    .demo-frame.mobile-view .ld-grid-2 { grid-template-columns: 1fr; }
+
+    .ld-card {
+      background: #FFFFFF; border: 1px solid var(--border); border-radius: 14px; padding: 20px;
+      box-shadow: 0 4px 14px rgba(15, 34, 61, 0.05);
     }
+    .ld-card h4 { font-size: 1.02rem; margin-bottom: 6px; }
+    .ld-card p { font-size: 0.86rem; color: var(--muted); }
+    .ld-price { font-family: 'Prompt', sans-serif; font-size: 1.3rem; font-weight: 800; margin: 10px 0 12px; }
 
-    .qty-btn {
-      width: 26px;
-      height: 26px;
-      border-radius: 50%;
-      border: none;
-      background: var(--navy);
-      color: #FFFFFF;
-      font-weight: 700;
-      cursor: pointer;
+    .ld-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; background: #FFFFFF; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); }
+    .ld-table th, .ld-table td { padding: 10px 14px; text-align: left; border-bottom: 1px solid var(--border); }
+    .ld-table th { background: #F1F5F9; font-family: 'Prompt', sans-serif; color: var(--navy); }
+
+    .ld-form { display: flex; flex-direction: column; gap: 12px; }
+    .ld-form label { display: block; font-size: 0.84rem; font-weight: 600; margin-bottom: 4px; color: var(--navy); }
+    .ld-form input, .ld-form select, .ld-form textarea {
+      width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border);
+      font-family: 'Noto Sans Thai', sans-serif; font-size: 0.9rem;
     }
+    .ld-alert { display: none; background: #DCFCE7; color: #166534; padding: 12px 14px; border-radius: 10px; font-size: 0.88rem; font-weight: 600; }
 
-    .qty-val {
-      min-width: 20px;
-      text-align: center;
-      font-family: 'Prompt', sans-serif;
-      font-weight: 700;
-    }
+    .ld-footer { padding: 22px 30px; text-align: center; font-size: 0.84rem; color: rgba(255,255,255,0.85); }
 
-    /* Sticky Summary Panel */
-    .summary-card {
-      position: sticky;
-      top: 90px;
-      background: var(--navy);
-      color: #FFFFFF;
-      border-radius: 22px;
-      padding: 26px;
-      box-shadow: var(--shadow-lg);
-    }
-
-    .summary-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
-      padding-bottom: 14px;
-      margin-bottom: 16px;
-    }
-
-    .summary-head h3 {
-      font-size: 1.1rem;
-      color: var(--gold);
-    }
-
-    .summary-lines {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-bottom: 18px;
-      font-size: 0.89rem;
-    }
-
-    .summary-lines li {
-      display: flex;
-      justify-content: space-between;
-      gap: 10px;
-      color: rgba(255, 255, 255, 0.9);
-    }
-
-    .summary-lines li span:last-child {
-      font-family: 'Prompt', sans-serif;
-      font-weight: 600;
-      white-space: nowrap;
-    }
-
-    .summary-totals {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 14px;
-      padding: 16px;
-      margin-bottom: 18px;
-    }
-
-    .total-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      margin-bottom: 6px;
-    }
-
-    .total-big {
-      font-family: 'Prompt', sans-serif;
-      font-size: 1.75rem;
-      font-weight: 800;
-      color: var(--gold);
-    }
-
-    .deposit-row {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.85rem;
-      color: #A7F3D0;
-      padding-top: 8px;
-      border-top: 1px dashed rgba(255, 255, 255, 0.2);
-    }
-
-    .client-inputs {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-bottom: 16px;
-    }
-
-    .client-inputs label {
-      display: block;
-      font-size: 0.79rem;
-      color: rgba(255, 255, 255, 0.78);
-      margin-bottom: 4px;
-    }
-
-    .client-inputs input {
-      width: 100%;
-      padding: 9px 12px;
-      border-radius: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      background: rgba(255, 255, 255, 0.1);
-      color: #FFFFFF;
-      font-family: 'Noto Sans Thai', sans-serif;
-      font-size: 0.89rem;
-    }
-
-    .client-inputs input::placeholder {
-      color: rgba(255, 255, 255, 0.45);
-    }
-
-    .summary-actions {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .toast-msg {
-      display: none;
-      margin-top: 10px;
-      background: rgba(6, 199, 85, 0.2);
-      border: 1px solid rgba(6, 199, 85, 0.5);
-      color: #BBF7D0;
-      padding: 9px 12px;
-      border-radius: 10px;
-      font-size: 0.82rem;
-      text-align: center;
-    }
-
-    /* FAQ */
-    .faq-list {
-      max-width: 840px;
-      margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .faq-item {
-      background: #FFFFFF;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      overflow: hidden;
-    }
-
-    .faq-q {
-      width: 100%;
-      text-align: left;
-      background: transparent;
-      border: none;
-      padding: 16px 20px;
-      font-family: 'Prompt', sans-serif;
-      font-size: 0.98rem;
-      font-weight: 600;
-      color: var(--navy);
-      display: flex;
-      justify-content: space-between;
-      cursor: pointer;
-    }
-
-    .faq-a {
-      display: none;
-      padding: 0 20px 16px;
-      font-size: 0.9rem;
-      color: var(--muted);
-    }
-
-    .faq-item.open .faq-a {
-      display: block;
-    }
-
-    /* Footer */
-    footer {
-      background: var(--navy-dark);
-      color: rgba(255, 255, 255, 0.78);
-      padding: 34px 0;
-      text-align: center;
-      font-size: 0.88rem;
-    }
-
-    /* Modals (Live Template Preview & Quotation) */
+    /* Quotation Modal */
     .modal-backdrop {
-      display: none;
-      position: fixed;
-      inset: 0;
-      z-index: 200;
-      background: rgba(8, 19, 36, 0.75);
-      backdrop-filter: blur(4px);
-      overflow-y: auto;
-      padding: 24px 16px;
+      display: none; position: fixed; inset: 0; z-index: 350;
+      background: rgba(8, 19, 36, 0.75); backdrop-filter: blur(4px);
+      overflow-y: auto; padding: 24px 16px;
     }
-
-    .modal-backdrop.open {
-      display: flex;
-      justify-content: center;
-      align-items: flex-start;
-    }
-
-    .modal-box {
-      width: 100%;
-      max-width: 840px;
-      background: #FFFFFF;
-      border-radius: 16px;
-      overflow: hidden;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
-    }
-
-    .modal-toolbar {
-      background: var(--navy);
-      color: #FFFFFF;
-      padding: 14px 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    /* Interactive 3-Page Preview Inside Modal */
-    .preview-nav {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 10px;
-      padding: 14px 24px;
-      border-bottom: 1px solid var(--border);
-      background: #F8FAFC;
-    }
-
-    .preview-brand {
-      font-family: 'Prompt', sans-serif;
-      font-weight: 700;
-      color: var(--navy);
-      font-size: 1.05rem;
-    }
-
-    .preview-tabs {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .p-tab {
-      border: 1px solid var(--border);
-      background: #FFFFFF;
-      color: var(--navy);
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-family: 'Prompt', sans-serif;
-      font-size: 0.83rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .p-tab.active {
-      background: var(--teal);
-      color: #FFFFFF;
-      border-color: var(--teal);
-    }
-
-    .preview-content {
-      padding: 28px 24px;
-    }
-
-    .preview-hero-banner {
-      background: linear-gradient(135deg, var(--navy), var(--teal));
-      color: #FFFFFF;
-      border-radius: 16px;
-      padding: 28px 24px;
-      margin-bottom: 20px;
-    }
-
-    .preview-items-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
-      margin-top: 14px;
-    }
-
-    .preview-item-card {
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 16px;
-      background: #F8FAFC;
-    }
-
-    .preview-item-price {
-      font-family: 'Prompt', sans-serif;
-      font-weight: 700;
-      color: var(--teal);
-      font-size: 1.15rem;
-      margin-top: 6px;
-    }
-
-    /* Printable Quotation Sheet */
-    .quote-sheet {
-      padding: 36px 40px;
-      color: #1E293B;
-      background: #FFFFFF;
-    }
-
-    .q-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 20px;
-      border-bottom: 3px solid var(--navy);
-      padding-bottom: 18px;
-      margin-bottom: 22px;
-    }
-
-    .q-brand h2 {
-      font-size: 1.5rem;
-      color: var(--navy);
-    }
-
-    .q-brand p, .q-doc-title p {
-      font-size: 0.85rem;
-      color: var(--muted);
-    }
-
-    .q-doc-title {
-      text-align: right;
-    }
-
-    .q-doc-title h3 {
-      font-size: 1.35rem;
-      color: var(--teal);
-    }
-
-    .q-meta {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 18px;
-      margin-bottom: 22px;
-      background: #F8FAFC;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 16px;
-      font-size: 0.88rem;
-    }
-
-    .q-table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-bottom: 20px;
-      font-size: 0.9rem;
-    }
-
-    .q-table th {
-      background: var(--navy);
-      color: #FFFFFF;
-      padding: 10px 12px;
-      text-align: left;
-      font-family: 'Prompt', sans-serif;
-    }
-
-    .q-table th:last-child, .q-table td:last-child {
-      text-align: right;
-    }
-
-    .q-table td {
-      padding: 11px 12px;
-      border-bottom: 1px solid var(--border);
-      vertical-align: top;
-    }
-
-    .q-summary-box {
-      margin-left: auto;
-      width: 100%;
-      max-width: 340px;
-      border: 1.5px solid var(--border);
-      border-radius: 12px;
-      padding: 14px 16px;
-      font-size: 0.92rem;
-      margin-bottom: 22px;
-    }
-
-    .q-sum-row {
-      display: flex;
-      justify-content: space-between;
-      margin-bottom: 6px;
-    }
-
-    .q-sum-total {
-      display: flex;
-      justify-content: space-between;
-      font-family: 'Prompt', sans-serif;
-      font-weight: 800;
-      font-size: 1.15rem;
-      color: var(--navy);
-      border-top: 2px solid var(--navy);
-      padding-top: 8px;
-      margin-top: 6px;
-    }
-
-    .q-terms {
-      background: var(--gold-soft);
-      border: 1px solid #F3E2A9;
-      border-radius: 12px;
-      padding: 14px 16px;
-      font-size: 0.83rem;
-      color: #475569;
-    }
-
-    .q-terms ul {
-      padding-left: 18px;
-      margin-top: 4px;
-    }
+    .modal-backdrop.open { display: flex; justify-content: center; align-items: flex-start; }
+    .modal-box { width: 100%; max-width: 840px; background: #FFFFFF; border-radius: 16px; overflow: hidden; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35); }
+    .modal-toolbar { background: var(--navy); color: #FFFFFF; padding: 14px 20px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+    .quote-sheet { padding: 36px 40px; color: #1E293B; background: #FFFFFF; }
+    .q-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; border-bottom: 3px solid var(--navy); padding-bottom: 18px; margin-bottom: 22px; }
+    .q-brand h2 { font-size: 1.5rem; color: var(--navy); }
+    .q-brand p, .q-doc-title p { font-size: 0.85rem; color: var(--muted); }
+    .q-doc-title { text-align: right; }
+    .q-doc-title h3 { font-size: 1.35rem; color: var(--teal); }
+    .q-meta { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 22px; background: #F8FAFC; border: 1px solid var(--border); border-radius: 12px; padding: 16px; font-size: 0.88rem; }
+    .q-table { width: 100%; border-collapse: collapse; margin-bottom: 20px; font-size: 0.9rem; }
+    .q-table th { background: var(--navy); color: #FFFFFF; padding: 10px 12px; text-align: left; font-family: 'Prompt', sans-serif; }
+    .q-table th:last-child, .q-table td:last-child { text-align: right; }
+    .q-table td { padding: 11px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    .q-summary-box { margin-left: auto; width: 100%; max-width: 340px; border: 1.5px solid var(--border); border-radius: 12px; padding: 14px 16px; font-size: 0.92rem; margin-bottom: 22px; }
+    .q-sum-row { display: flex; justify-content: space-between; margin-bottom: 6px; }
+    .q-sum-total { display: flex; justify-content: space-between; font-family: 'Prompt', sans-serif; font-weight: 800; font-size: 1.15rem; color: var(--navy); border-top: 2px solid var(--navy); padding-top: 8px; margin-top: 6px; }
+    .q-terms { background: var(--gold-soft); border: 1px solid #F3E2A9; border-radius: 12px; padding: 14px 16px; font-size: 0.83rem; color: #475569; }
+    .q-terms ul { padding-left: 18px; margin-top: 4px; }
 
     /* Responsive */
     @media (max-width: 960px) {
-      .hero-grid,
-      .showcase-grid,
-      .story-grid,
-      .process-grid,
-      .builder-grid,
-      .preview-items-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .summary-card {
-        position: static;
-      }
-
-      .nav-links {
-        display: none;
-      }
+      .hero-grid, .showcase-grid, .story-grid, .process-grid, .builder-grid, .ld-grid-3, .ld-grid-2 { grid-template-columns: 1fr; }
+      .summary-card { position: static; }
+      .nav-links, .device-switcher { display: none; }
+      .demo-stage { padding: 8px; }
     }
-
     @media (max-width: 600px) {
-      .pkg-features, .q-meta {
-        grid-template-columns: 1fr;
-      }
-
-      .q-header {
-        flex-direction: column;
-      }
-
-      .q-doc-title {
-        text-align: left;
-      }
-
-      .quote-sheet {
-        padding: 22px 18px;
-      }
+      .pkg-features, .q-meta { grid-template-columns: 1fr; }
+      .q-header { flex-direction: column; }
+      .q-doc-title { text-align: left; }
+      .quote-sheet { padding: 22px 18px; }
+      .ld-sec { padding: 22px 18px; }
     }
-
     @media print {
-      body * {
-        visibility: hidden;
-      }
-
-      #quoteModal,
-      #quoteSheet,
-      #quoteSheet * {
-        visibility: visible;
-      }
-
-      #quoteModal {
-        position: absolute;
-        inset: 0;
-        background: #FFFFFF;
-        padding: 0;
-        display: block !important;
-      }
-
-      .modal-box {
-        box-shadow: none;
-        max-width: 100%;
-      }
-
-      .modal-toolbar {
-        display: none !important;
-      }
+      body * { visibility: hidden; }
+      #quoteModal, #quoteSheet, #quoteSheet * { visibility: visible; }
+      #quoteModal { position: absolute; inset: 0; background: #FFFFFF; padding: 0; display: block !important; }
+      .modal-box { box-shadow: none; max-width: 100%; }
+      .modal-toolbar { display: none !important; }
     }
   </style>
 </head>
@@ -1306,9 +390,7 @@
         <a href="#calculator">คำนวณราคา &amp; ใบเสนอราคา</a>
         <a href="#faq">คำถามที่พบบ่อย</a>
       </nav>
-      <a href="https://line.me/ti/p/~onloq" target="_blank" rel="noopener noreferrer" class="btn btn-line btn-sm">
-        LINE ID: onloq
-      </a>
+      <a href="https://line.me/ti/p/~onloq" target="_blank" rel="noopener noreferrer" class="btn btn-line btn-sm">LINE ID: onloq</a>
     </div>
   </header>
 
@@ -1329,7 +411,7 @@
           <div class="hero-badge">✓ ฟรีโดเมน .com ปีแรก</div>
         </div>
         <div class="hero-cta">
-          <a href="#showcase" class="btn btn-gold">ดูตัวอย่างหน้าเว็บที่เราทำ</a>
+          <a href="#showcase" class="btn btn-gold">ลองเปิดเล่นเว็บตัวอย่างทั้ง 3 แบบ</a>
           <a href="#calculator" class="btn btn-outline-light">คำนวณราคา &amp; ออกใบเสนอราคา</a>
         </div>
       </div>
@@ -1346,101 +428,71 @@
           <div class="mini-caption">
             <div>
               <strong style="color:var(--navy);display:block;">รองรับทั้งคอมพิวเตอร์และมือถือ 100%</strong>
-              <span style="color:var(--muted);font-size:0.78rem;">คลิกดูตัวอย่างจริง 3 สายธุรกิจด้านล่างได้เลย</span>
+              <span style="color:var(--muted);font-size:0.78rem;">กดทดลองเปิดดูเว็บจริงครบ 3 สายธุรกิจด้านล่าง</span>
             </div>
-            <a href="#showcase" class="btn btn-primary btn-sm">ดูตัวอย่าง</a>
+            <button type="button" class="btn btn-primary btn-sm" onclick="openLiveDemo('clinic')">เปิดลองเล่น</button>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Showcase / Portfolio Examples Section -->
+  <!-- Showcase Section -->
   <section id="showcase">
     <div class="container">
       <div class="section-head">
         <span class="kicker">WEBSITE SHOWCASE</span>
         <h2>ตัวอย่างหน้าตาเว็บไซต์ที่เราออกแบบให้ลูกค้า</h2>
-        <p>ออกแบบสะอาดตา โหลดไว ใช้งานง่ายทั้งบนมือถือและคอมพิวเตอร์ ลองกดปุ่ม "ทดลองเปิดดู 3 หน้า" เพื่อสัมผัสประสบการณ์ใช้งานจริงก่อนตัดสินใจครับ</p>
+        <p>กดปุ่ม <strong>"ทดลองเปิดดูประสบการณ์หน้าเว็บ (3 หน้า)"</strong> เพื่อเข้าไปลองกดสลับหน้า กรอกฟอร์ม และทดลอง Export ข้อมูลในหลังบ้านได้จริงครับ</p>
       </div>
 
       <div class="showcase-grid">
-        <!-- Demo 1: Clinic -->
         <article class="demo-card">
           <div class="demo-thumb">
             <span class="demo-cat-badge">สายคลินิก / สุขภาพ</span>
             <img src="demo-clinic.jpg" alt="ตัวอย่างเว็บคลินิกแพทย์เฉพาะทาง" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-            <div class="demo-thumb-fallback">
-              <h4>ตัวอย่างเว็บคลินิกแพทย์เฉพาะทาง</h4>
-              <p style="font-size:0.82rem;opacity:0.85;">ตารางออกตรวจ + รายการบริการ + ปุ่มจองคิว LINE</p>
-            </div>
+            <div class="demo-thumb-fallback"><h4>ตัวอย่างเว็บคลินิกแพทย์เฉพาะทาง</h4></div>
           </div>
           <div class="demo-body">
             <h3>เว็บไซต์คลินิก &amp; ศูนย์ความงาม</h3>
             <p>เน้นความสะอาด น่าเชื่อถือ รวมโปรแกรมบริการ ราคาชัดเจน ตารางออกตรวจแพทย์ และปุ่มจองคิวผ่าน LINE ทันที ลดภาระแอดมินตอบคำถามซ้ำ</p>
-            <div class="demo-tags">
-              <span>3 หน้าเต็ม</span>
-              <span>ตารางวันเปิด-ปิด</span>
-              <span>ฟอร์มจองคิว</span>
-            </div>
-            <button type="button" class="btn btn-navy btn-block" onclick="openTemplatePreview('clinic')">
-              ทดลองเปิดดูประสบการณ์หน้าเว็บ (3 หน้า)
-            </button>
+            <div class="demo-tags"><span>3 หน้าเต็ม</span><span>ตารางออกตรวจ</span><span>ฟอร์มจองคิว</span></div>
+            <button type="button" class="btn btn-navy btn-block" onclick="openLiveDemo('clinic')">ทดลองเปิดดูประสบการณ์หน้าเว็บ (3 หน้า)</button>
           </div>
         </article>
 
-        <!-- Demo 2: Cafe & Restaurant -->
         <article class="demo-card">
           <div class="demo-thumb">
             <span class="demo-cat-badge">สายร้านอาหาร / คาเฟ่</span>
             <img src="demo-cafe.jpg" alt="ตัวอย่างเว็บร้านอาหารและคาเฟ่" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-            <div class="demo-thumb-fallback">
-              <h4>ตัวอย่างเว็บร้านอาหาร &amp; คาเฟ่</h4>
-              <p style="font-size:0.82rem;opacity:0.85;">เมนูแนะนำ + แกลเลอรี + แผนที่นำทาง + จองโต๊ะ</p>
-            </div>
+            <div class="demo-thumb-fallback"><h4>ตัวอย่างเว็บร้านอาหาร &amp; คาเฟ่</h4></div>
           </div>
           <div class="demo-body">
             <h3>เว็บไซต์ร้านอาหาร &amp; คาเฟ่</h3>
             <p>โชว์เมนูซิกเนเจอร์พร้อมราคา แกลเลอรีบรรยากาศร้าน ปักหมุดแผนที่ Google Maps และฟอร์มจองโต๊ะล่วงหน้า ลูกค้าเสิร์ชชื่อร้านใน Google เจอง่าย</p>
-            <div class="demo-tags">
-              <span>เมนูอาหารออนไลน์</span>
-              <span>แผนที่นำทาง</span>
-              <span>อัปเดตเมนูเองได้</span>
-            </div>
-            <button type="button" class="btn btn-navy btn-block" onclick="openTemplatePreview('cafe')">
-              ทดลองเปิดดูประสบการณ์หน้าเว็บ (3 หน้า)
-            </button>
+            <div class="demo-tags"><span>เมนูออนไลน์</span><span>แผนที่นำทาง</span><span>ฟอร์มจองโต๊ะ</span></div>
+            <button type="button" class="btn btn-navy btn-block" onclick="openLiveDemo('cafe')">ทดลองเปิดดูประสบการณ์หน้าเว็บ (3 หน้า)</button>
           </div>
         </article>
 
-        <!-- Demo 3: Resort & Hotel -->
         <article class="demo-card">
           <div class="demo-thumb">
             <span class="demo-cat-badge">สายรีสอร์ท / ที่พัก</span>
             <img src="demo-resort.jpg" alt="ตัวอย่างเว็บรีสอร์ทและที่พัก" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-            <div class="demo-thumb-fallback">
-              <h4>ตัวอย่างเว็บรีสอร์ท &amp; พูลวิลล่า</h4>
-              <p style="font-size:0.82rem;opacity:0.85;">ประเภทห้องพัก + ราคาต่อคืน + ปุ่มจองตรงไม่เสียค่าคอมฯ</p>
-            </div>
+            <div class="demo-thumb-fallback"><h4>ตัวอย่างเว็บรีสอร์ท &amp; พูลวิลล่า</h4></div>
           </div>
           <div class="demo-body">
             <h3>เว็บไซต์รีสอร์ท &amp; ที่พักพูลวิลล่า</h3>
             <p>รวมภาพห้องพักแต่ละแบบ สิ่งอำนวยความสะดวก ราคาแต่ละฤดูกาล และปุ่มทักจองตรงกับที่พัก ช่วยลดการพึ่งพาแอปตัวกลางและเพิ่มความมั่นใจก่อนโอนมัดจำ</p>
-            <div class="demo-tags">
-              <span>โชว์ห้องพัก &amp; ราคา</span>
-              <span>แกลเลอรีภาพสวย</span>
-              <span>รองรับ Add-on 2 ภาษา</span>
-            </div>
-            <button type="button" class="btn btn-navy btn-block" onclick="openTemplatePreview('resort')">
-              ทดลองเปิดดูประสบการณ์หน้าเว็บ (3 หน้า)
-            </button>
+            <div class="demo-tags"><span>ห้องพัก &amp; ราคา</span><span>กิจกรรมรีสอร์ท</span><span>ฟอร์มเช็กห้องว่าง</span></div>
+            <button type="button" class="btn btn-navy btn-block" onclick="openLiveDemo('resort')">ทดลองเปิดดูประสบการณ์หน้าเว็บ (3 หน้า)</button>
           </div>
         </article>
       </div>
     </div>
   </section>
 
-  <!-- Editorial Story: What We Do & 4-Step Process -->
+  <!-- Process Section -->
   <section id="process" class="story-section">
     <div class="container">
       <div class="section-head">
@@ -1469,31 +521,15 @@
       </div>
 
       <div class="process-grid">
-        <div class="process-step">
-          <span class="process-num">STEP 01</span>
-          <h4>เลือกแพ็กเกจ &amp; คุยบรีฟ</h4>
-          <p>ลองติ๊กเลือกแพ็กเกจและ Add-on ด้านล่าง ส่งใบเสนอราคาเข้า LINE: onloq เพื่อปรึกษาฟรี</p>
-        </div>
-        <div class="process-step">
-          <span class="process-num">STEP 02</span>
-          <h4>ส่งข้อมูล &amp; มัดจำ 50%</h4>
-          <p>ส่งโลโก้ รูปภาพ และรายละเอียดบริการ พร้อมโอนมัดจำ 50% เพื่อเริ่มจดโดเมนและขึ้นงาน</p>
-        </div>
-        <div class="process-step">
-          <span class="process-num">STEP 03</span>
-          <h4>ตรวจรับงานบนลิงก์จริง</h4>
-          <p>ทีมงานส่งลิงก์ตัวอย่างให้ตรวจหน้าบ้านและทดลองใช้งานหลังบ้านภายใน 3–5 วันทำการ</p>
-        </div>
-        <div class="process-step">
-          <span class="process-num">STEP 04</span>
-          <h4>เปิดใช้งาน &amp; ส่งมอบสิทธิ์</h4>
-          <p>ชำระส่วนที่เหลือ 50% เชื่อมโดเมนจริง ส่งมอบรหัสหลังบ้านและสิทธิ์โดเมน 100%</p>
-        </div>
+        <div class="process-step"><span class="process-num">STEP 01</span><h4>เลือกแพ็กเกจ &amp; คุยบรีฟ</h4><p>ลองติ๊กเลือกแพ็กเกจและ Add-on ด้านล่าง ส่งใบเสนอราคาเข้า LINE: onloq เพื่อปรึกษาฟรี</p></div>
+        <div class="process-step"><span class="process-num">STEP 02</span><h4>ส่งข้อมูล &amp; มัดจำ 50%</h4><p>ส่งโลโก้ รูปภาพ และรายละเอียดบริการ พร้อมโอนมัดจำ 50% เพื่อเริ่มจดโดเมนและขึ้นงาน</p></div>
+        <div class="process-step"><span class="process-num">STEP 03</span><h4>ตรวจรับงานบนลิงก์จริง</h4><p>ทีมงานส่งลิงก์ตัวอย่างให้ตรวจหน้าบ้านและทดลองใช้งานหลังบ้านภายใน 3–5 วันทำการ</p></div>
+        <div class="process-step"><span class="process-num">STEP 04</span><h4>เปิดใช้งาน &amp; ส่งมอบสิทธิ์</h4><p>ชำระส่วนที่เหลือ 50% เชื่อมโดเมนจริง ส่งมอบรหัสหลังบ้านและสิทธิ์โดเมน 100%</p></div>
       </div>
     </div>
   </section>
 
-  <!-- Interactive Calculator & Quotation Builder -->
+  <!-- Calculator & Quotation Builder -->
   <section id="calculator">
     <div class="container">
       <div class="section-head">
@@ -1503,29 +539,14 @@
       </div>
 
       <div class="builder-grid">
-        <!-- Left Column: Packages & Add-ons -->
         <div>
           <div class="step-block">
-            <div class="step-title">
-              <span class="step-num">1</span>
-              <h3>เลือกแพ็กเกจหลักที่เหมาะกับธุรกิจของคุณ</h3>
-            </div>
-
+            <div class="step-title"><span class="step-num">1</span><h3>เลือกแพ็กเกจหลักที่เหมาะกับธุรกิจของคุณ</h3></div>
             <div class="pkg-list" id="pkgList">
-              <!-- Start Pro -->
               <div class="pkg-card selected" data-pkg="start" onclick="selectPackage('start')">
                 <div class="pkg-top">
-                  <div class="pkg-radio-wrap">
-                    <span class="pkg-radio"></span>
-                    <div>
-                      <span class="pkg-name">START PRO</span>
-                      <span class="pkg-tag tag-start">คุ้มที่สุดสำหรับเริ่มต้น</span>
-                    </div>
-                  </div>
-                  <div class="pkg-price-box">
-                    <div class="pkg-price">2,990.-</div>
-                    <div class="pkg-deposit">มัดจำ 50% (1,495.-)</div>
-                  </div>
+                  <div class="pkg-radio-wrap"><span class="pkg-radio"></span><div><span class="pkg-name">START PRO</span><span class="pkg-tag tag-start">คุ้มที่สุดสำหรับเริ่มต้น</span></div></div>
+                  <div class="pkg-price-box"><div class="pkg-price">2,990.-</div><div class="pkg-deposit">มัดจำ 50% (1,495.-)</div></div>
                 </div>
                 <p class="pkg-sub">เว็บ 3 หน้าเต็มพร้อมหลังบ้านมาตรฐานครบเครื่อง เหมาะกับทุกธุรกิจเริ่มต้นที่ไม่อยากได้แค่ Sale Page หน้าเดียว</p>
                 <ul class="pkg-features">
@@ -1538,20 +559,10 @@
                 </ul>
               </div>
 
-              <!-- Growth Business -->
               <div class="pkg-card" data-pkg="growth" onclick="selectPackage('growth')">
                 <div class="pkg-top">
-                  <div class="pkg-radio-wrap">
-                    <span class="pkg-radio"></span>
-                    <div>
-                      <span class="pkg-name">GROWTH BUSINESS</span>
-                      <span class="pkg-tag tag-popular">★ ยอดนิยม</span>
-                    </div>
-                  </div>
-                  <div class="pkg-price-box">
-                    <div class="pkg-price">4,990.-</div>
-                    <div class="pkg-deposit">มัดจำ 50% (2,495.-)</div>
-                  </div>
+                  <div class="pkg-radio-wrap"><span class="pkg-radio"></span><div><span class="pkg-name">GROWTH BUSINESS</span><span class="pkg-tag tag-popular">★ ยอดนิยม</span></div></div>
+                  <div class="pkg-price-box"><div class="pkg-price">4,990.-</div><div class="pkg-deposit">มัดจำ 50% (2,495.-)</div></div>
                 </div>
                 <p class="pkg-sub">ได้ครบทุกอย่างใน Start Pro + ขยายหน้าเพิ่ม จัดการหมวดหมู่สินค้า แจ้งเตือนเข้า LINE และพร้อมยิงแอด</p>
                 <ul class="pkg-features">
@@ -1564,19 +575,10 @@
                 </ul>
               </div>
 
-              <!-- Custom Scale -->
               <div class="pkg-card" data-pkg="custom" onclick="selectPackage('custom')">
                 <div class="pkg-top">
-                  <div class="pkg-radio-wrap">
-                    <span class="pkg-radio"></span>
-                    <div>
-                      <span class="pkg-name">CUSTOM SCALE</span>
-                    </div>
-                  </div>
-                  <div class="pkg-price-box">
-                    <div class="pkg-price">9,900.-</div>
-                    <div class="pkg-deposit">เริ่มต้น • มัดจำ 50% (4,950.-)</div>
-                  </div>
+                  <div class="pkg-radio-wrap"><span class="pkg-radio"></span><div><span class="pkg-name">CUSTOM SCALE</span></div></div>
+                  <div class="pkg-price-box"><div class="pkg-price">9,900.-</div><div class="pkg-deposit">เริ่มต้น • มัดจำ 50% (4,950.-)</div></div>
                 </div>
                 <p class="pkg-sub">ได้ครบทุกอย่างใน Growth Business + ออกแบบหน้าตาเฉพาะแบรนด์ พร้อมฟังก์ชันเฉพาะทางตามหน้างาน</p>
                 <ul class="pkg-features">
@@ -1591,43 +593,19 @@
             </div>
           </div>
 
-          <!-- Step 2: Select Add-ons -->
           <div class="step-block">
-            <div class="step-title">
-              <span class="step-num">2</span>
-              <h3>เลือกฟีเจอร์เสริม (Add-on) เพิ่มเติมตามต้องการ</h3>
-            </div>
-
+            <div class="step-title"><span class="step-num">2</span><h3>เลือกฟีเจอร์เสริม (Add-on) เพิ่มเติมตามต้องการ</h3></div>
             <div class="addon-list">
               <div class="addon-item" id="row-security">
-                <label class="addon-left" for="addon-security">
-                  <input type="checkbox" id="addon-security" onchange="recalculate()" />
-                  <div>
-                    <div class="addon-title">Security Shield &amp; Audit Log</div>
-                    <div class="addon-desc">ติดตั้ง Cloudflare ป้องกันบอท/สแปม + บันทึกประวัติการเข้าใช้งานและแก้ไขข้อมูลของพนักงาน</div>
-                  </div>
-                </label>
+                <label class="addon-left" for="addon-security"><input type="checkbox" id="addon-security" onchange="recalculate()" /><div><div class="addon-title">Security Shield &amp; Audit Log</div><div class="addon-desc">ติดตั้ง Cloudflare ป้องกันบอท/สแปม + บันทึกประวัติการเข้าใช้งานและแก้ไขข้อมูลของพนักงาน</div></div></label>
                 <div class="addon-right"><div class="addon-price">+1,000.-</div></div>
               </div>
-
               <div class="addon-item" id="row-notify">
-                <label class="addon-left" for="addon-notify">
-                  <input type="checkbox" id="addon-notify" onchange="recalculate()" />
-                  <div>
-                    <div class="addon-title">ระบบแจ้งเตือนลูกค้าใหม่เข้า LINE / Email ทันที</div>
-                    <div class="addon-desc">มีลูกค้ากรอกฟอร์มหน้าเว็บ เด้งเตือนเข้ามือถือเจ้าของร้านทันที ไม่พลาดทุกโอกาสปิดการขาย</div>
-                  </div>
-                </label>
+                <label class="addon-left" for="addon-notify"><input type="checkbox" id="addon-notify" onchange="recalculate()" /><div><div class="addon-title">ระบบแจ้งเตือนลูกค้าใหม่เข้า LINE / Email ทันที</div><div class="addon-desc">มีลูกค้ากรอกฟอร์มหน้าเว็บ เด้งเตือนเข้ามือถือเจ้าของร้านทันที ไม่พลาดทุกโอกาสปิดการขาย</div></div></label>
                 <div class="addon-right" id="price-notify"><div class="addon-price">+800.-</div></div>
               </div>
-
               <div class="addon-item" id="row-pages">
-                <div class="addon-left" style="cursor:default;">
-                  <div>
-                    <div class="addon-title">เพิ่มหน้าเว็บไซต์พิเศษ (Extra Page)</div>
-                    <div class="addon-desc">เพิ่มจำนวนหน้าเมนูจากแพ็กเกจหลัก (หน้าละ 500.-)</div>
-                  </div>
-                </div>
+                <div class="addon-left" style="cursor:default;"><div><div class="addon-title">เพิ่มหน้าเว็บไซต์พิเศษ (Extra Page)</div><div class="addon-desc">เพิ่มจำนวนหน้าเมนูจากแพ็กเกจหลัก (หน้าละ 500.-)</div></div></div>
                 <div class="addon-right" style="display:flex;align-items:center;gap:12px;">
                   <div class="qty-control">
                     <button type="button" class="qty-btn" onclick="changeExtraPages(-1)" aria-label="ลดจำนวนหน้า">-</button>
@@ -1637,102 +615,43 @@
                   <div class="addon-price" id="extraPagesPrice">+0.-</div>
                 </div>
               </div>
-
               <div class="addon-item" id="row-lang">
-                <label class="addon-left" for="addon-lang">
-                  <input type="checkbox" id="addon-lang" onchange="recalculate()" />
-                  <div>
-                    <div class="addon-title">ระบบรองรับ 2 ภาษา (ไทย / อังกฤษ)</div>
-                    <div class="addon-desc">ปุ่มสลับภาษาหน้าเว็บพร้อมช่องกรอกเนื้อหา 2 ภาษาในหลังบ้าน</div>
-                  </div>
-                </label>
+                <label class="addon-left" for="addon-lang"><input type="checkbox" id="addon-lang" onchange="recalculate()" /><div><div class="addon-title">ระบบรองรับ 2 ภาษา (ไทย / อังกฤษ)</div><div class="addon-desc">ปุ่มสลับภาษาหน้าเว็บพร้อมช่องกรอกเนื้อหา 2 ภาษาในหลังบ้าน</div></div></label>
                 <div class="addon-right"><div class="addon-price">+1,500.-</div></div>
               </div>
-
               <div class="addon-item" id="row-seo">
-                <label class="addon-left" for="addon-seo">
-                  <input type="checkbox" id="addon-seo" onchange="recalculate()" />
-                  <div>
-                    <div class="addon-title">ชุดพร้อมยิงแอด (Tracking &amp; SEO Pack)</div>
-                    <div class="addon-desc">ติดตั้ง Facebook Pixel, TikTok Pixel, Google Analytics, Search Console และปักหมุดแผนที่</div>
-                  </div>
-                </label>
+                <label class="addon-left" for="addon-seo"><input type="checkbox" id="addon-seo" onchange="recalculate()" /><div><div class="addon-title">ชุดพร้อมยิงแอด (Tracking &amp; SEO Pack)</div><div class="addon-desc">ติดตั้ง Facebook Pixel, TikTok Pixel, Google Analytics, Search Console และปักหมุดแผนที่</div></div></label>
                 <div class="addon-right" id="price-seo"><div class="addon-price">+800.-</div></div>
               </div>
-
               <div class="addon-item" id="row-content">
-                <label class="addon-left" for="addon-content">
-                  <input type="checkbox" id="addon-content" onchange="recalculate()" />
-                  <div>
-                    <div class="addon-title">แพ็กเกจทำคอนเทนต์ + แบนเนอร์พร้อมลง (3 ภาพ)</div>
-                    <div class="addon-desc">ช่วยเรียบเรียงข้อความขายหน้าเว็บ พร้อมออกแบบภาพแบนเนอร์โปรโมตธุรกิจให้ 3 ภาพ</div>
-                  </div>
-                </label>
+                <label class="addon-left" for="addon-content"><input type="checkbox" id="addon-content" onchange="recalculate()" /><div><div class="addon-title">แพ็กเกจทำคอนเทนต์ + แบนเนอร์พร้อมลง (3 ภาพ)</div><div class="addon-desc">ช่วยเรียบเรียงข้อความขายหน้าเว็บ พร้อมออกแบบภาพแบนเนอร์โปรโมตธุรกิจให้ 3 ภาพ</div></div></label>
                 <div class="addon-right"><div class="addon-price">+1,200.-</div></div>
               </div>
-
               <div class="addon-item" id="row-care">
-                <label class="addon-left" for="addon-care">
-                  <input type="checkbox" id="addon-care" onchange="recalculate()" />
-                  <div>
-                    <div class="addon-title">แพ็กเกจดูแลระบบ &amp; ต่ออายุโดเมนรายปี (ไม่บังคับ)</div>
-                    <div class="addon-desc">ดูแลต่ออายุโดเมน ตรวจเช็กความเรียบร้อยของระบบ และซัพพอร์ตฉุกเฉินตลอด 1 ปี</div>
-                  </div>
-                </label>
+                <label class="addon-left" for="addon-care"><input type="checkbox" id="addon-care" onchange="recalculate()" /><div><div class="addon-title">แพ็กเกจดูแลระบบ &amp; ต่ออายุโดเมนรายปี (ไม่บังคับ)</div><div class="addon-desc">ดูแลต่ออายุโดเมน ตรวจเช็กความเรียบร้อยของระบบ และซัพพอร์ตฉุกเฉินตลอด 1 ปี</div></div></label>
                 <div class="addon-right"><div class="addon-price">+1,500.- / ปี</div></div>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- Right Column: Live Summary & Quotation Actions -->
         <aside class="summary-card">
-          <div class="summary-head">
-            <h3>สรุปรายการ &amp; ใบเสนอราคา</h3>
-            <span style="font-size:0.78rem;color:#A7F3D0;">● Real-time</span>
-          </div>
-
+          <div class="summary-head"><h3>สรุปรายการ &amp; ใบเสนอราคา</h3><span style="font-size:0.78rem;color:#A7F3D0;">● Real-time</span></div>
           <ul class="summary-lines" id="summaryLines"></ul>
-
           <div class="summary-totals">
-            <div class="total-row">
-              <span>ยอดรวมสุทธิ</span>
-              <span class="total-big" id="totalPrice">2,990.-</span>
-            </div>
-            <div class="deposit-row">
-              <span>มัดจำเริ่มงาน 50%</span>
-              <strong id="depositPrice">1,495.-</strong>
-            </div>
+            <div class="total-row"><span>ยอดรวมสุทธิ</span><span class="total-big" id="totalPrice">2,990.-</span></div>
+            <div class="deposit-row"><span>มัดจำเริ่มงาน 50%</span><strong id="depositPrice">1,495.-</strong></div>
           </div>
-
           <div class="client-inputs">
-            <div>
-              <label for="clientBiz">ชื่อธุรกิจ / ชื่อร้าน (แสดงบนใบเสนอราคา)</label>
-              <input id="clientBiz" type="text" placeholder="เช่น คลินิก / ร้านอาหาร / บริษัท..." />
-            </div>
-            <div>
-              <label for="clientName">ชื่อผู้ติดต่อ</label>
-              <input id="clientName" type="text" placeholder="ระบุชื่อเล่นหรือชื่อจริง" />
-            </div>
-            <div>
-              <label for="clientContact">เบอร์โทร หรือ LINE ID</label>
-              <input id="clientContact" type="text" placeholder="เช่น 08x-xxx-xxxx" />
-            </div>
+            <div><label for="clientBiz">ชื่อธุรกิจ / ชื่อร้าน (แสดงบนใบเสนอราคา)</label><input id="clientBiz" type="text" placeholder="เช่น คลินิก / ร้านอาหาร / บริษัท..." /></div>
+            <div><label for="clientName">ชื่อผู้ติดต่อ</label><input id="clientName" type="text" placeholder="ระบุชื่อเล่นหรือชื่อจริง" /></div>
+            <div><label for="clientContact">เบอร์โทร หรือ LINE ID</label><input id="clientContact" type="text" placeholder="เช่น 08x-xxx-xxxx" /></div>
           </div>
-
           <div class="summary-actions">
-            <button type="button" class="btn btn-gold btn-block" onclick="openQuotationModal()">
-              สร้างใบเสนอราคา (พิมพ์ / Save PDF)
-            </button>
-            <button type="button" class="btn btn-line btn-block" onclick="sendToLine()">
-              คัดลอกสรุป &amp; ส่งเข้า LINE: onloq
-            </button>
+            <button type="button" class="btn btn-gold btn-block" onclick="openQuotationModal()">สร้างใบเสนอราคา (พิมพ์ / Save PDF)</button>
+            <button type="button" class="btn btn-line btn-block" onclick="sendToLine()">คัดลอกสรุป &amp; ส่งเข้า LINE: onloq</button>
           </div>
-
-          <div id="toastMsg" class="toast-msg">
-            คัดลอกรายละเอียดเรียบร้อย! กดวางส่งในแชท LINE ID: onloq ได้เลยครับ
-          </div>
-
+          <div id="toastMsg" class="toast-msg">คัดลอกรายละเอียดเรียบร้อย! กดวางส่งในแชท LINE ID: onloq ได้เลยครับ</div>
           <div style="margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,0.12);font-size:0.8rem;color:rgba(255,255,255,0.75);text-align:center;">
             สอบถามด่วน โทร: <a href="tel:0971451628" style="color:#FFFFFF;font-weight:600;">097-145-1628</a> | LINE ID: <strong style="color:var(--gold);">onloq</strong>
           </div>
@@ -1741,41 +660,22 @@
     </div>
   </section>
 
-  <!-- FAQ Section -->
+  <!-- FAQ -->
   <section id="faq" style="background:#FFFFFF;border-top:1px solid var(--border);">
     <div class="container">
-      <div class="section-head">
-        <span class="kicker">FAQ</span>
-        <h2>คำถามที่เจ้าของธุรกิจถามบ่อย</h2>
-      </div>
-
+      <div class="section-head"><span class="kicker">FAQ</span><h2>คำถามที่เจ้าของธุรกิจถามบ่อย</h2></div>
       <div class="faq-list">
         <div class="faq-item open">
-          <button type="button" class="faq-q" onclick="this.parentElement.classList.toggle('open')">
-            <span>แพ็กเกจเริ่มต้น 2,990.- มีค่าบริการรายเดือนแอบแฝงไหม?</span>
-            <span>+</span>
-          </button>
-          <div class="faq-a">
-            ไม่มีค่าบริการรายเดือนแอบแฝงครับ จ่ายครั้งเดียวจบ ฟรีชื่อโดเมน .com ปีแรกในนามลูกค้า (ถือสิทธิ์ 100%) ปีถัดไปลูกค้าสามารถต่ออายุชื่อโดเมนตามอัตราจริงของผู้ให้บริการได้เลยครับ
-          </div>
+          <button type="button" class="faq-q" onclick="this.parentElement.classList.toggle('open')"><span>แพ็กเกจเริ่มต้น 2,990.- มีค่าบริการรายเดือนแอบแฝงไหม?</span><span>+</span></button>
+          <div class="faq-a">ไม่มีค่าบริการรายเดือนแอบแฝงครับ จ่ายครั้งเดียวจบ ฟรีชื่อโดเมน .com ปีแรกในนามลูกค้า (ถือสิทธิ์ 100%) ปีถัดไปลูกค้าสามารถต่ออายุชื่อโดเมนตามอัตราจริงของผู้ให้บริการได้เลยครับ</div>
         </div>
         <div class="faq-item">
-          <button type="button" class="faq-q" onclick="this.parentElement.classList.toggle('open')">
-            <span>ลูกค้าจะเก็บสำรองข้อมูลรายชื่อลูกค้าเองได้ยังไง?</span>
-            <span>+</span>
-          </button>
-          <div class="faq-a">
-            ในระบบหลังบ้านมีปุ่มกด Export รายชื่อและข้อมูลลูกค้าออกเป็นไฟล์ CSV/Excel ให้ลูกค้ากดดาวน์โหลดเก็บไว้ในเครื่องตัวเองได้ตลอด 24 ชม. โดยไม่มีค่าใช้จ่ายเพิ่มเติมครับ
-          </div>
+          <button type="button" class="faq-q" onclick="this.parentElement.classList.toggle('open')"><span>ลูกค้าจะเก็บสำรองข้อมูลรายชื่อลูกค้าเองได้ยังไง?</span><span>+</span></button>
+          <div class="faq-a">ในระบบหลังบ้านมีปุ่มกด Export รายชื่อและข้อมูลลูกค้าออกเป็นไฟล์ CSV/Excel ให้ลูกค้ากดดาวน์โหลดเก็บไว้ในเครื่องตัวเองได้ตลอด 24 ชม. โดยไม่มีค่าใช้จ่ายเพิ่มเติมครับ</div>
         </div>
         <div class="faq-item">
-          <button type="button" class="faq-q" onclick="this.parentElement.classList.toggle('open')">
-            <span>ถ้าเริ่มต้นที่ 2,990.- แต่อนาคตอยากเพิ่มฟีเจอร์ Add-on ทีหลังได้ไหม?</span>
-            <span>+</span>
-          </button>
-          <div class="faq-a">
-            ได้แน่นอนครับ โครงสร้างระบบของเรารองรับการอัปเกรดฟีเจอร์เสริม เช่น ระบบแจ้งเตือนเข้า LINE, เพิ่มหน้า, หรือ 2 ภาษา ได้ทันทีโดยไม่ต้องรื้อเว็บไซต์ทำใหม่ครับ
-          </div>
+          <button type="button" class="faq-q" onclick="this.parentElement.classList.toggle('open')"><span>ถ้าเริ่มต้นที่ 2,990.- แต่อนาคตอยากเพิ่มฟีเจอร์ Add-on ทีหลังได้ไหม?</span><span>+</span></button>
+          <div class="faq-a">ได้แน่นอนครับ โครงสร้างระบบของเรารองรับการอัปเกรดฟีเจอร์เสริม เช่น ระบบแจ้งเตือนเข้า LINE, เพิ่มหน้า, หรือ 2 ภาษา ได้ทันทีโดยไม่ต้องรื้อเว็บไซต์ทำใหม่ครับ</div>
         </div>
       </div>
     </div>
@@ -1789,29 +689,49 @@
     </div>
   </footer>
 
-  <!-- Interactive 3-Page Template Preview Modal -->
-  <div id="previewModal" class="modal-backdrop" role="dialog" aria-modal="true">
-    <div class="modal-box">
-      <div class="modal-toolbar">
-        <strong id="previewModalTitle">ตัวอย่างประสบการณ์หน้าเว็บ 3 หน้าเต็ม</strong>
-        <div style="display:flex;gap:8px;">
-          <a href="#calculator" onclick="closePreviewModal()" class="btn btn-gold btn-sm">ทำเว็บแบบนี้ (เริ่ม 2,990.-)</a>
-          <button type="button" class="btn btn-outline btn-sm" onclick="closePreviewModal()">ปิดตัวอย่าง</button>
+  <!-- ============================================================
+       FULL-SCREEN LIVE DEMO OVERLAY (3 REALISTIC INTERACTIVE SITES)
+       ============================================================ -->
+  <div id="liveDemoOverlay" class="demo-overlay" role="dialog" aria-modal="true" aria-label="ตัวอย่างเว็บไซต์แบบเต็มจอ">
+    <div class="demo-topbar">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <button type="button" class="btn btn-outline-light btn-sm" onclick="closeLiveDemo()">&larr; กลับหน้า KW WEB STUDIO</button>
+        <div class="demo-switcher">
+          <button type="button" class="sw-btn" id="sw-clinic" onclick="openLiveDemo('clinic')">1. เว็บคลินิก</button>
+          <button type="button" class="sw-btn" id="sw-cafe" onclick="openLiveDemo('cafe')">2. เว็บร้านอาหาร/คาเฟ่</button>
+          <button type="button" class="sw-btn" id="sw-resort" onclick="openLiveDemo('resort')">3. เว็บรีสอร์ท/ที่พัก</button>
         </div>
       </div>
-      <div class="preview-nav">
-        <div id="pvBrand" class="preview-brand">ชื่อธุรกิจตัวอย่าง</div>
-        <div class="preview-tabs">
-          <button type="button" class="p-tab active" onclick="renderPreviewPage('home', this)">1. หน้าแรก</button>
-          <button type="button" class="p-tab" onclick="renderPreviewPage('services', this)">2. บริการ / ราคา</button>
-          <button type="button" class="p-tab" onclick="renderPreviewPage('contact', this)">3. ติดต่อเรา &amp; แผนที่</button>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <div class="device-switcher">
+          <button type="button" class="sw-btn active" id="dev-desktop" onclick="setDemoDevice('desktop')">จอคอม</button>
+          <button type="button" class="sw-btn" id="dev-mobile" onclick="setDemoDevice('mobile')">จอมือถือ</button>
         </div>
+        <button type="button" class="btn btn-gold btn-sm" onclick="jumpToCalculatorFromDemo()">ทำเว็บแบบนี้ (เริ่ม 2,990.-)</button>
       </div>
-      <div id="previewContent" class="preview-content"></div>
+    </div>
+
+    <div class="demo-stage">
+      <div id="demoFrame" class="demo-frame">
+        <div class="ld-nav">
+          <div class="ld-brand">
+            <span id="ldMark" class="ld-brand-mark">V</span>
+            <span id="ldBrandName">ชื่อธุรกิจตัวอย่าง</span>
+          </div>
+          <div class="ld-menu">
+            <button type="button" class="ld-menu-btn" id="ldTab-home" onclick="renderLivePage('home')">1. หน้าแรก</button>
+            <button type="button" class="ld-menu-btn" id="ldTab-services" onclick="renderLivePage('services')">2. บริการ / ราคา</button>
+            <button type="button" class="ld-menu-btn" id="ldTab-contact" onclick="renderLivePage('contact')">3. ติดต่อ &amp; จองคิว</button>
+            <button type="button" class="ld-menu-btn admin-tab" id="ldTab-admin" onclick="renderLivePage('admin')">★ ตัวอย่างหลังบ้าน</button>
+          </div>
+        </div>
+        <div id="ldBody" class="ld-body"></div>
+        <div id="ldFooter" class="ld-footer"></div>
+      </div>
     </div>
   </div>
 
-  <!-- Formal Quotation Modal (Print / Save PDF) -->
+  <!-- Quotation Modal -->
   <div id="quoteModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="quoteModalTitle">
     <div class="modal-box">
       <div class="modal-toolbar">
@@ -1822,7 +742,6 @@
           <button type="button" class="btn btn-outline btn-sm" onclick="closeQuotationModal()">ปิดหน้าต่าง</button>
         </div>
       </div>
-
       <div id="quoteSheet" class="quote-sheet">
         <div class="q-header">
           <div class="q-brand">
@@ -1837,52 +756,20 @@
             <p>ยืนยันราคาภายใน: 15 วัน</p>
           </div>
         </div>
-
         <div class="q-meta">
-          <div>
-            <strong>ข้อมูลลูกค้า (Customer)</strong>
-            <div>ธุรกิจ/กิจการ: <span id="qClientBiz">ลูกค้าทั่วไป</span></div>
-            <div>ผู้ติดต่อ: <span id="qClientName">-</span></div>
-            <div>ช่องทางติดต่อ: <span id="qClientContact">-</span></div>
-          </div>
-          <div>
-            <strong>สรุปเงื่อนไขการชำระเงิน</strong>
-            <div>• มัดจำเริ่มงาน 50% ก่อนเริ่มดำเนินการ</div>
-            <div>• ชำระส่วนที่เหลือ 50% หลังตรวจรับงานเรียบร้อย</div>
-            <div>• ไม่มีค่าบริการรายเดือนแอบแฝง / ถือสิทธิ์โดเมน 100%</div>
-          </div>
+          <div><strong>ข้อมูลลูกค้า (Customer)</strong><div>ธุรกิจ/กิจการ: <span id="qClientBiz">ลูกค้าทั่วไป</span></div><div>ผู้ติดต่อ: <span id="qClientName">-</span></div><div>ช่องทางติดต่อ: <span id="qClientContact">-</span></div></div>
+          <div><strong>สรุปเงื่อนไขการชำระเงิน</strong><div>• มัดจำเริ่มงาน 50% ก่อนเริ่มดำเนินการ</div><div>• ชำระส่วนที่เหลือ 50% หลังตรวจรับงานเรียบร้อย</div><div>• ไม่มีค่าบริการรายเดือนแอบแฝง / ถือสิทธิ์โดเมน 100%</div></div>
         </div>
-
         <table class="q-table">
-          <thead>
-            <tr>
-              <th style="width:8%;">ลำดับ</th>
-              <th>รายการและรายละเอียดขอบเขตงาน</th>
-              <th style="width:22%;">จำนวนเงิน (บาท)</th>
-            </tr>
-          </thead>
+          <thead><tr><th style="width:8%;">ลำดับ</th><th>รายการและรายละเอียดขอบเขตงาน</th><th style="width:22%;">จำนวนเงิน (บาท)</th></tr></thead>
           <tbody id="qTableBody"></tbody>
         </table>
-
         <div class="q-summary-box">
-          <div class="q-sum-row">
-            <span>รวมมูลค่างานทั้งหมด</span>
-            <strong id="qSubTotal">2,990 บาท</strong>
-          </div>
-          <div class="q-sum-row" style="color:var(--teal);">
-            <span>ยอดมัดจำเริ่มงาน (50%)</span>
-            <strong id="qDeposit">1,495 บาท</strong>
-          </div>
-          <div class="q-sum-row" style="color:var(--muted);">
-            <span>ยอดคงเหลือวันส่งมอบ (50%)</span>
-            <span id="qBalance">1,495 บาท</span>
-          </div>
-          <div class="q-sum-total">
-            <span>ยอดสุทธิทั้งสิ้น</span>
-            <span id="qGrandTotal">2,990 บาท</span>
-          </div>
+          <div class="q-sum-row"><span>รวมมูลค่างานทั้งหมด</span><strong id="qSubTotal">2,990 บาท</strong></div>
+          <div class="q-sum-row" style="color:var(--teal);"><span>ยอดมัดจำเริ่มงาน (50%)</span><strong id="qDeposit">1,495 บาท</strong></div>
+          <div class="q-sum-row" style="color:var(--muted);"><span>ยอดคงเหลือวันส่งมอบ (50%)</span><span id="qBalance">1,495 บาท</span></div>
+          <div class="q-sum-total"><span>ยอดสุทธิทั้งสิ้น</span><span id="qGrandTotal">2,990 บาท</span></div>
         </div>
-
         <div class="q-terms">
           <strong>หมายเหตุและเงื่อนไขการให้บริการ:</strong>
           <ul>
@@ -1896,118 +783,356 @@
   </div>
 
   <script>
-    // 1. Live 3-Page Template Showcase Data
-    const TEMPLATES = {
+    /* ============================================================
+       1. FULL INTERACTIVE 3-BUSINESS LIVE DEMO ENGINE
+       ============================================================ */
+    const LIVE_DEMOS = {
       clinic: {
-        brand: 'คลินิกแพทย์เฉพาะทาง (ตัวอย่าง)',
+        mark: 'C+',
+        brand: 'คลินิกแพทย์เฉพาะทาง เมดิแคร์',
+        primary: '#0D7377',
+        dark: '#0F223D',
+        softBg: '#F0FDFA',
+        heroImg: 'demo-clinic.jpg',
+        heroTag: '● เปิดให้บริการวันนี้ 09:00 – 19:00 น.',
         heroTitle: 'ดูแลสุขภาพคุณและครอบครัว โดยทีมแพทย์เฉพาะทาง',
-        heroSub: 'เปิดให้บริการทุกวัน 09:00 – 19:00 น. พร้อมระบบนัดหมายล่วงหน้าผ่าน LINE ไม่ต้องรอคิวนาน',
-        items: [
-          { name: 'โปรแกรมตรวจสุขภาพประจำปี', desc: 'ตรวจครบ 14 รายการ พร้อมผลอ่านละเอียด', price: '1,500.-' },
-          { name: 'ปรึกษาแพทย์เฉพาะทาง', desc: 'ตรวจวินิจฉัยและวางแผนการรักษาเฉพาะบุคคล', price: '800.-' },
-          { name: 'วัคซีนป้องกันไข้หวัดใหญ่', desc: 'วัคซีน 4 สายพันธุ์รุ่นล่าสุด เห็นผลไว', price: '550.-' }
+        heroSub: 'ตรวจรักษาอย่างใส่ใจ พร้อมเครื่องมือมาตรฐานสากล จองคิวล่วงหน้าผ่านหน้าเว็บหรือ LINE ไม่ต้องรอคิวนาน',
+        tab2Label: '2. บริการ & ราคา',
+        tab3Label: '3. จองคิว & แผนที่',
+        highlights: [
+          { title: 'ทีมแพทย์เฉพาะทางประจำทุกวัน', desc: 'ให้คำปรึกษาละเอียด ไม่เร่งรีบ ดูแลต่อเนื่องทั้งครอบครัว' },
+          { title: 'แจ้งราคาชัดเจนก่อนรับบริการ', desc: 'โปร่งใสทุกโปรแกรม ไม่มีค่าใช้จ่ายแอบแฝงหน้างาน' },
+          { title: 'จองคิวออนไลน์ ไม่ต้องรอคิวนาน', desc: 'เลือกวันเวลาที่สะดวกได้จากหน้าเว็บ แอดมินยืนยันคิวไว' }
         ],
-        contact: 'เปิดบริการทุกวัน 09:00 – 19:00 น. • มีที่จอดรถหน้าร้าน • เชื่อมปุ่มโทรด่วน LINE OA และ Google Maps'
+        itemsTitle: 'รายการบริการและโปรแกรมตรวจสุขภาพ',
+        items: [
+          { name: 'โปรแกรมตรวจสุขภาพประจำปี', desc: 'ตรวจครบ 14 รายการพื้นฐาน พร้อมแพทย์อ่านผลละเอียด', price: '1,500.-', badge: 'ยอดนิยม' },
+          { name: 'ปรึกษาแพทย์เฉพาะทาง', desc: 'ตรวจวินิจฉัยโรคทั่วไปและวางแผนการรักษาเฉพาะบุคคล', price: '800.-', badge: 'แนะนำ' },
+          { name: 'วัคซีนป้องกันไข้หวัดใหญ่ 4 สายพันธุ์', desc: 'วัคซีนรุ่นล่าสุดสำหรับเด็กและผู้ใหญ่ ฉีดโดยพยาบาลวิชาชีพ', price: '550.-', badge: 'โปรโมชั่น' }
+        ],
+        scheduleTitle: 'ตารางเวลาออกตรวจแพทย์ (ปรับเปลี่ยนวันหยุดเองได้จากหลังบ้าน)',
+        scheduleRows: [
+          ['จันทร์ – ศุกร์', '09:00 – 19:00 น.', 'เปิดให้บริการปกติ'],
+          ['เสาร์ – อาทิตย์', '09:00 – 17:00 น.', 'เปิดให้บริการปกติ'],
+          ['วันหยุดนักขัตฤกษ์', 'กรุณาเช็กประกาศหน้าเว็บ', 'ปรับสถานะได้ใน 1 คลิก']
+        ],
+        formTitle: 'ฟอร์มลงทะเบียนจองคิวตรวจล่วงหน้า',
+        formOptionLabel: 'เลือกโปรแกรมที่สนใจ',
+        address: 'ติดถนนใหญ่ใจกลางเมือง มีที่จอดรถฟรีด้านหน้าคลินิก 15 คัน • โทร: 097-145-1628',
+        leads: [
+          { date: '15/12/2026 09:15', name: 'คุณสมชาย (ตัวอย่าง)', phone: '081-234-5678', detail: 'โปรแกรมตรวจสุขภาพประจำปี' },
+          { date: '15/12/2026 10:40', name: 'คุณนภา (ตัวอย่าง)', phone: '089-876-5432', detail: 'วัคซีนป้องกันไข้หวัดใหญ่ 4 สายพันธุ์' }
+        ]
       },
       cafe: {
-        brand: 'SIAM BISTRO &amp; CAFE (ตัวอย่าง)',
-        heroTitle: 'รสชาติต้นตำรับ บรรยากาศอบอุ่นใจกลางเมือง',
-        heroSub: 'สำรับอาหารไทยโฮมเมดและกาแฟ Specialty คัดพิเศษ พร้อมมุมถ่ายรูปและห้องรับรองส่วนตัว',
-        items: [
-          { name: 'ผัดไทยกุ้งแม่น้ำซอสมะขาม', desc: 'กุ้งแม่น้ำสดย่างเตาถ่าน เส้นเหนียวนุ่ม', price: '325.-' },
-          { name: 'ต้มยำกุ้งน้ำข้นสมุนไพรสด', desc: 'รสจัดจ้านกลมกล่อม เสิร์ฟหม้อไฟร้อนๆ', price: '390.-' },
-          { name: 'กาแฟส้มมะพร้าวอ่อน', desc: 'เมล็ดคั่วกลางหอมนุ่ม ผสานน้ำส้มคั้นสด', price: '175.-' }
+        mark: 'SB',
+        brand: 'SIAM BISTRO & SPECIALTY CAFE',
+        primary: '#B45309',
+        dark: '#1C1917',
+        softBg: '#FFFBEB',
+        heroImg: 'demo-cafe.jpg',
+        heroTag: '★ ร้านอาหารไทย & กาแฟคั่วพิเศษ • เปิด 10:00 – 21:00 น.',
+        heroTitle: 'รสชาติไทยต้นตำรับ ในบรรยากาศอบอุ่นใจกลางเมือง',
+        heroSub: 'คัดสรรวัตถุดิบสดใหม่ทุกวัน พร้อมเมล็ดกาแฟ Specialty คั่วกลางและห้องรับรองส่วนตัวสำหรับครอบครัวและจัดเลี้ยง',
+        tab2Label: '2. เมนูแนะนำ & ราคา',
+        tab3Label: '3. จองโต๊ะ & แผนที่',
+        highlights: [
+          { title: 'เมนูซิกเนเจอร์ปรุงสดจานต่อจาน', desc: 'สูตรต้นตำรับเข้มข้น กุ้งแม่น้ำสดย่างเตาถ่านหอมกรุ่น' },
+          { title: 'โซนคาเฟ่ & มุมถ่ายรูปสวย', desc: 'รองรับทั้งนั่งทำงาน นัดคุยงาน และพาครอบครัวมาพักผ่อน' },
+          { title: 'จองโต๊ะล่วงหน้าได้ทันที', desc: 'ลดเวลารอคิวช่วงวันหยุด เลือกโซน Indoor / Outdoor ได้' }
         ],
-        contact: 'เปิดบริการ 10:00 – 21:00 น. (หยุดวันพุธ) • รองรับฟอร์มจองโต๊ะล่วงหน้าและแผนที่นำทาง'
+        itemsTitle: 'เมนูซิกเนเจอร์ประจำร้าน (อัปเดตเมนูและราคาเองได้จากหลังบ้าน)',
+        items: [
+          { name: 'ผัดไทยกุ้งแม่น้ำซอสมะขาม', desc: 'เส้นจันท์เหนียวนุ่ม ผัดซอสมะขามสูตรพิเศษ เสิร์ฟกุ้งแม่น้ำตัวใหญ่', price: '325.-', badge: 'ขายดีอันดับ 1' },
+          { name: 'ต้มยำกุ้งน้ำข้นสมุนไพรสด', desc: 'รสจัดจ้านกลมกล่อม มันกุ้งแท้ เสิร์ฟในหม้อไฟร้อนๆ', price: '390.-', badge: 'เชฟแนะนำ' },
+          { name: 'กาแฟส้มมะพร้าวอ่อน Specialty', desc: 'ช็อตเอสเพรสโซ่คั่วกลางหอมนุ่ม ผสานน้ำส้มคั้นสดและเนื้อมะพร้าว', price: '175.-', badge: 'Signature' }
+        ],
+        scheduleTitle: 'เวลาเปิดให้บริการ & โซนที่นั่ง',
+        scheduleRows: [
+          ['อังคาร – ศุกร์', '10:00 – 21:00 น.', 'ครัวปิด 20:30 น.'],
+          ['เสาร์ – อาทิตย์', '09:30 – 21:30 น.', 'แนะนำจองโต๊ะล่วงหน้า'],
+          ['วันจันทร์', 'หยุดประจำสัปดาห์', 'เปิด-ปิดวันหยุดได้จากหลังบ้าน']
+        ],
+        formTitle: 'ฟอร์มจองโต๊ะล่วงหน้า (ไม่ต้องรอคิว)',
+        formOptionLabel: 'เลือกโซนที่นั่ง / จำนวนท่าน',
+        address: 'ใกล้จุดชมวิวริมน้ำ มีลานจอดรถกว้างรองรับ 30 คัน • โทร: 097-145-1628',
+        leads: [
+          { date: '15/12/2026 11:20', name: 'คุณกานต์ (ตัวอย่าง)', phone: '082-555-1234', detail: 'จองโต๊ะโซนห้องแอร์ 4 ท่าน (18:30 น.)' },
+          { date: '15/12/2026 12:05', name: 'คุณแพรว (ตัวอย่าง)', phone: '094-111-8899', detail: 'จองโต๊ะโซนสวน 6 ท่าน (19:00 น.)' }
+        ]
       },
       resort: {
-        brand: 'RIVERVIEW BOUTIQUE RESORT (ตัวอย่าง)',
+        mark: 'RV',
+        brand: 'RIVERVIEW BOUTIQUE RESORT',
+        primary: '#0F766E',
+        dark: '#134E4A',
+        softBg: '#F0FDF4',
+        heroImg: 'demo-resort.jpg',
+        heroTag: '★ พูลวิลล่าส่วนตัวริมน้ำ • จองตรงกับที่พักได้ราคาดีที่สุด',
         heroTitle: 'สัมผัสความสุขริมแม่น้ำ พักผ่อนท่ามกลางธรรมชาติ',
-        heroSub: 'พูลวิลล่าส่วนตัววิวแม่น้ำ พร้อมอาหารเช้าลอยน้ำและกิจกรรมพายคายัค จองตรงกับที่พักได้ราคาดีที่สุด',
-        items: [
-          { name: 'Riverfront Pool Villa', desc: 'วิลล่าสระส่วนตัวติดริมน้ำ สำหรับ 2 ท่าน + อาหารเช้า', price: '2,400.- / คืน' },
-          { name: 'Garden Deluxe Room', desc: 'ห้องพักวิวสวนร่มรื่น ระเบียงกว้างเป็นส่วนตัว', price: '1,650.- / คืน' },
-          { name: 'Family Villa (4 ท่าน)', desc: '2 ห้องนอน ห้องนั่งเล่นใหญ่ เหมาะกับครอบครัว', price: '4,200.- / คืน' }
+        heroSub: 'บ้านพักพูลวิลล่าวิวโค้งน้ำส่วนตัว พร้อมอาหารเช้าลอยน้ำและกิจกรรมพายคายัคฟรี จองตรงไม่เสียค่าธรรมเนียมตัวกลาง',
+        tab2Label: '2. ห้องพัก & ราคา',
+        tab3Label: '3. เช็กห้องว่าง & แผนที่',
+        highlights: [
+          { title: 'จองตรงกับรีสอร์ท ราคาดีที่สุด', desc: 'ฟรีอาหารเช้า + ฟรีคายัค ไม่ต้องเสียค่าคอมมิชชั่นผ่านแอปตัวกลาง' },
+          { title: 'พูลวิลล่าส่วนตัวทุกหลัง', desc: 'ออกแบบเน้นความเป็นส่วนตัว วิวแม่น้ำและภูเขาแบบพาโนรามา' },
+          { title: 'อัปเดตราคาหน้าเทศกาลได้เอง', desc: 'เจ้าของที่พักปรับราคาวันธรรมดา/วันหยุดได้เองตลอด 24 ชม.' }
         ],
-        contact: 'เช็กอิน 14:00 น. / เช็กเอาต์ 12:00 น. • ปุ่มจองตรงผ่าน LINE ไม่เสียค่าธรรมเนียมตัวกลาง'
+        itemsTitle: 'ประเภทห้องพักและอัตราค่าบริการ',
+        items: [
+          { name: 'Riverfront Pool Villa', desc: 'วิลล่าสระส่วนตัวติดริมน้ำ สำหรับ 2 ท่าน + อาหารเช้าลอยน้ำ', price: '2,400.- / คืน', badge: 'ยอดนิยม' },
+          { name: 'Garden Deluxe Room', desc: 'ห้องพักวิวสวนร่มรื่น ระเบียงกว้างเป็นส่วนตัว พร้อมอาหารเช้า', price: '1,650.- / คืน', badge: 'คุ้มค่า' },
+          { name: 'Family Pool Villa (4 ท่าน)', desc: '2 ห้องนอน ห้องนั่งเล่นใหญ่ เหมาะกับครอบครัวและกลุ่มเพื่อน', price: '4,200.- / คืน', badge: 'สำหรับครอบครัว' }
+        ],
+        scheduleTitle: 'รายละเอียดการเข้าพัก & สิ่งอำนวยความสะดวก',
+        scheduleRows: [
+          ['เวลาเช็กอิน / เช็กเอาต์', 'เช็กอิน 14:00 น. / เช็กเอาต์ 12:00 น.', 'แจ้งเลทเช็กเอาต์ล่วงหน้าได้'],
+          ['อาหารเช้า & กิจกรรม', 'รวมอาหารเช้า + ฟรีพายคายัค / แพดเดิลบอร์ด', 'ให้บริการทุกวัน 07:30 – 10:00 น.'],
+          ['ที่จอดรถ & Wi-Fi', 'ที่จอดรถส่วนตัวหน้าวิลล่า + High-Speed Wi-Fi', 'ฟรีตลอดการเข้าพัก']
+        ],
+        formTitle: 'ฟอร์มสอบถามห้องว่าง / ขอจองตรงกับที่พัก',
+        formOptionLabel: 'เลือกประเภทห้องพักที่สนใจ',
+        address: 'ติดริมแม่น้ำ บรรยากาศสงบ เดินทางสะดวกจากตัวเมืองเพียง 15 นาที • โทร: 097-145-1628',
+        leads: [
+          { date: '15/12/2026 08:50', name: 'คุณวิชญ์ (ตัวอย่าง)', phone: '086-333-4455', detail: 'Riverfront Pool Villa (2 คืน เสาร์-อาทิตย์)' },
+          { date: '15/12/2026 13:10', name: 'คุณมิ้นท์ (ตัวอย่าง)', phone: '091-777-2233', detail: 'Family Pool Villa (4 ท่าน)' }
+        ]
       }
     };
 
-    let activeTemplateKey = 'clinic';
+    let currentDemoKey = 'clinic';
+    let currentDemoPage = 'home';
 
-    function openTemplatePreview(key) {
-      activeTemplateKey = key;
-      const tpl = TEMPLATES[key];
-      document.getElementById('pvBrand').innerHTML = tpl.brand;
-      const tabs = document.querySelectorAll('.p-tab');
-      tabs.forEach(function (t, i) { t.classList.toggle('active', i === 0); });
-      renderPreviewPage('home');
-      document.getElementById('previewModal').classList.add('open');
+    function openLiveDemo(key) {
+      currentDemoKey = key;
+      const d = LIVE_DEMOS[key];
+
+      document.getElementById('ldMark').textContent = d.mark;
+      document.getElementById('ldMark').style.background = d.primary;
+      document.getElementById('ldBrandName').textContent = d.brand;
+      document.getElementById('ldBrandName').style.color = d.dark;
+
+      document.getElementById('ldTab-services').textContent = d.tab2Label;
+      document.getElementById('ldTab-contact').textContent = d.tab3Label;
+
+      ['clinic', 'cafe', 'resort'].forEach(function (k) {
+        document.getElementById('sw-' + k).classList.toggle('active', k === key);
+      });
+
+      document.getElementById('ldFooter').style.background = d.dark;
+      document.getElementById('ldFooter').innerHTML =
+        '<strong>' + d.brand + '</strong> • นี่คือหน้าเว็บตัวอย่างจากแพ็กเกจ START PRO (2,990.-) โดย KW WEB STUDIO';
+
+      renderLivePage('home');
+      document.getElementById('liveDemoOverlay').classList.add('open');
+      document.body.style.overflow = 'hidden';
     }
 
-    function closePreviewModal() {
-      document.getElementById('previewModal').classList.remove('open');
+    function closeLiveDemo() {
+      document.getElementById('liveDemoOverlay').classList.remove('open');
+      document.body.style.overflow = '';
     }
 
-    function renderPreviewPage(page, btnEl) {
-      if (btnEl) {
-        document.querySelectorAll('.p-tab').forEach(function (b) { b.classList.remove('active'); });
-        btnEl.classList.add('active');
-      }
-      const tpl = TEMPLATES[activeTemplateKey];
-      const box = document.getElementById('previewContent');
+    function setDemoDevice(mode) {
+      const frame = document.getElementById('demoFrame');
+      frame.classList.toggle('mobile-view', mode === 'mobile');
+      document.getElementById('dev-desktop').classList.toggle('active', mode === 'desktop');
+      document.getElementById('dev-mobile').classList.toggle('active', mode === 'mobile');
+    }
+
+    function jumpToCalculatorFromDemo() {
+      closeLiveDemo();
+      document.getElementById('calculator').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function renderLivePage(page) {
+      currentDemoPage = page;
+      const d = LIVE_DEMOS[currentDemoKey];
+
+      ['home', 'services', 'contact', 'admin'].forEach(function (p) {
+        const btn = document.getElementById('ldTab-' + p);
+        const isActive = (p === page);
+        btn.classList.toggle('active', isActive);
+        if (p !== 'admin') {
+          btn.style.background = isActive ? d.primary : '#F8FAFC';
+          btn.style.color = isActive ? '#FFFFFF' : '#1E293B';
+        }
+      });
+
+      const body = document.getElementById('ldBody');
 
       if (page === 'home') {
-        box.innerHTML =
-          '<div class="preview-hero-banner">' +
-            '<span style="font-size:0.78rem;background:rgba(255,255,255,0.18);padding:3px 10px;border-radius:999px;">หน้าที่ 1: หน้าแรก (Home)</span>' +
-            '<h3 style="margin-top:10px;font-size:1.45rem;">' + tpl.heroTitle + '</h3>' +
-            '<p style="margin-top:6px;opacity:0.9;font-size:0.92rem;">' + tpl.heroSub + '</p>' +
-          '</div>' +
-          '<p style="font-size:0.88rem;color:#64748B;">แบนเนอร์และข้อความทั้งหมดในหน้านี้ สามารถเปลี่ยนรูปและแก้ไขคำได้เองผ่านระบบหลังบ้านตลอด 24 ชม.</p>';
-      } else if (page === 'services') {
-        let cardsHtml = '';
-        tpl.items.forEach(function (it) {
-          cardsHtml +=
-            '<div class="preview-item-card">' +
-              '<strong style="color:#0F223D;">' + it.name + '</strong>' +
-              '<p style="font-size:0.82rem;color:#64748B;margin-top:4px;">' + it.desc + '</p>' +
-              '<div class="preview-item-price">' + it.price + '</div>' +
+        let hiHtml = '';
+        d.highlights.forEach(function (h, i) {
+          hiHtml +=
+            '<div class="ld-card">' +
+              '<span style="display:inline-block;font-size:0.76rem;font-weight:700;color:' + d.primary + ';background:' + d.softBg + ';padding:3px 10px;border-radius:999px;margin-bottom:8px;">จุดเด่นข้อที่ ' + (i + 1) + '</span>' +
+              '<h4 style="color:' + d.dark + ';">' + h.title + '</h4>' +
+              '<p>' + h.desc + '</p>' +
             '</div>';
         });
-        box.innerHTML =
-          '<h3 style="color:#0F223D;">หน้าที่ 2: รายการบริการ / เมนู และราคา</h3>' +
-          '<p style="font-size:0.86rem;color:#64748B;">แยกหน้าเป็นสัดส่วนชัดเจน ไม่ปนกับหน้าแรก ลูกค้ากดดูราคาและตัดสินใจได้ทันที</p>' +
-          '<div class="preview-items-grid">' + cardsHtml + '</div>';
+
+        let schedHtml = '';
+        d.scheduleRows.forEach(function (r) {
+          schedHtml += '<tr><td><strong>' + r[0] + '</strong></td><td>' + r[1] + '</td><td style="color:' + d.primary + ';font-weight:600;">' + r[2] + '</td></tr>';
+        });
+
+        body.innerHTML =
+          '<div class="ld-hero" style="background-image:url(\'' + d.heroImg + '\');">' +
+            '<div class="ld-hero-overlay" style="background:linear-gradient(95deg, ' + d.dark + 'F0 0%, ' + d.dark + 'CC 58%, ' + d.primary + '88 100%);"></div>' +
+            '<div class="ld-hero-inner">' +
+              '<span class="ld-hero-tag">' + d.heroTag + '</span>' +
+              '<h2>' + d.heroTitle + '</h2>' +
+              '<p>' + d.heroSub + '</p>' +
+              '<div style="display:flex;gap:10px;flex-wrap:wrap;">' +
+                '<button type="button" class="btn btn-gold btn-sm" onclick="renderLivePage(\'services\')">ดูรายการ &amp; ราคา</button>' +
+                '<button type="button" class="btn btn-line btn-sm" onclick="renderLivePage(\'contact\')">จองคิว / ติดต่อเรา</button>' +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+          '<div class="ld-sec" style="background:' + d.softBg + ';">' +
+            '<h3 class="ld-sec-title" style="color:' + d.dark + ';">ทำไมลูกค้าถึงไว้วางใจเรา</h3>' +
+            '<p class="ld-sec-sub">ตัวอย่างการจัดวางหน้าแรกที่อ่านง่าย ชัดเจน และปรับเปลี่ยนข้อความได้เองจากหลังบ้าน</p>' +
+            '<div class="ld-grid-3">' + hiHtml + '</div>' +
+          '</div>' +
+          '<div class="ld-sec">' +
+            '<h3 class="ld-sec-title" style="color:' + d.dark + ';">' + d.scheduleTitle + '</h3>' +
+            '<table class="ld-table"><thead><tr><th>วัน / รายการ</th><th>รายละเอียดเวลา</th><th>สถานะ</th></tr></thead><tbody>' + schedHtml + '</tbody></table>' +
+          '</div>';
+      } else if (page === 'services') {
+        let cardsHtml = '';
+        d.items.forEach(function (it) {
+          cardsHtml +=
+            '<div class="ld-card" style="display:flex;flex-direction:column;justify-content:space-between;">' +
+              '<div>' +
+                '<span style="display:inline-block;font-size:0.74rem;font-weight:700;background:' + d.softBg + ';color:' + d.primary + ';padding:3px 9px;border-radius:999px;margin-bottom:8px;">' + it.badge + '</span>' +
+                '<h4 style="color:' + d.dark + ';">' + it.name + '</h4>' +
+                '<p>' + it.desc + '</p>' +
+              '</div>' +
+              '<div>' +
+                '<div class="ld-price" style="color:' + d.primary + ';">' + it.price + '</div>' +
+                '<button type="button" class="btn btn-sm btn-block" style="background:' + d.primary + ';color:#FFFFFF;" onclick="renderLivePage(\'contact\')">สนใจรายการนี้ / จองเลย</button>' +
+              '</div>' +
+            '</div>';
+        });
+
+        body.innerHTML =
+          '<div class="ld-sec" style="background:' + d.softBg + ';border-bottom:1px solid #E2E8F0;">' +
+            '<span style="font-size:0.8rem;font-weight:700;color:' + d.primary + ';">หน้าที่ 2 จาก 3 หน้าเต็ม</span>' +
+            '<h3 class="ld-sec-title" style="color:' + d.dark + ';margin-top:4px;">' + d.itemsTitle + '</h3>' +
+            '<p class="ld-sec-sub">แยกหน้าแสดงรายการชัดเจน ไม่ปนกับหน้าแรก ลูกค้ากดดูราคาและตัดสินใจได้ทันที</p>' +
+            '<div class="ld-grid-3">' + cardsHtml + '</div>' +
+          '</div>';
+      } else if (page === 'contact') {
+        let opts = '';
+        d.items.forEach(function (it) {
+          opts += '<option value="' + it.name + '">' + it.name + ' (' + it.price + ')</option>';
+        });
+
+        body.innerHTML =
+          '<div class="ld-sec">' +
+            '<span style="font-size:0.8rem;font-weight:700;color:' + d.primary + ';">หน้าที่ 3 จาก 3 หน้าเต็ม • เชื่อมต่อระบบเก็บข้อมูลลูกค้า</span>' +
+            '<h3 class="ld-sec-title" style="color:' + d.dark + ';margin-top:4px;">' + d.formTitle + '</h3>' +
+            '<p class="ld-sec-sub">ลองกรอกชื่อเล่นและเบอร์สมมติดูครับ ข้อมูลจะถูกบันทึกลงแท็บ "ตัวอย่างหลังบ้าน" ทันที!</p>' +
+            '<div class="ld-grid-2">' +
+              '<form class="ld-card ld-form" onsubmit="submitDemoLead(event)">' +
+                '<div><label>ชื่อผู้ติดต่อ</label><input id="demoLeadName" type="text" placeholder="ลองพิมพ์ชื่อของคุณ..." required="required" /></div>' +
+                '<div><label>เบอร์โทร / LINE</label><input id="demoLeadPhone" type="text" placeholder="เช่น 08x-xxx-xxxx" required="required" /></div>' +
+                '<div><label>' + d.formOptionLabel + '</label><select id="demoLeadDetail">' + opts + '</select></div>' +
+                '<button type="submit" class="btn btn-block" style="background:' + d.primary + ';color:#FFFFFF;">ส่งข้อมูลเข้าสู่ระบบหลังบ้าน</button>' +
+                '<div id="demoLeadAlert" class="ld-alert">✓ บันทึกข้อมูลเรียบร้อย! กดแท็บ "★ ตัวอย่างหลังบ้าน" ด้านบนเพื่อดูรายชื่อและกด Export CSV ได้เลย</div>' +
+              '</form>' +
+              '<div class="ld-card" style="background:' + d.softBg + ';">' +
+                '<h4 style="color:' + d.dark + ';margin-bottom:10px;">ข้อมูลการติดต่อ &amp; แผนที่ร้าน</h4>' +
+                '<p style="color:#1E293B;margin-bottom:14px;">' + d.address + '</p>' +
+                '<div style="background:#FFFFFF;border:1px dashed ' + d.primary + ';border-radius:12px;padding:24px;text-align:center;margin-bottom:14px;">' +
+                  '<strong style="color:' + d.dark + ';display:block;">แผนที่ Google Maps ปักหมุดหน้าร้านจริง</strong>' +
+                  '<span style="font-size:0.82rem;color:#64748B;">ลูกค้ากดเปิดนำทางผ่านแอป Google Maps บนมือถือได้ทันที</span>' +
+                '</div>' +
+                '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
+                  '<a href="https://line.me/ti/p/~onloq" target="_blank" rel="noopener noreferrer" class="btn btn-line btn-sm">ปุ่มทัก LINE OA</a>' +
+                  '<a href="tel:0971451628" class="btn btn-navy btn-sm">ปุ่มโทรด่วน 097-145-1628</a>' +
+                '</div>' +
+              '</div>' +
+            '</div>' +
+          '</div>';
       } else {
-        box.innerHTML =
-          '<h3 style="color:#0F223D;">หน้าที่ 3: ติดต่อเรา / ฟอร์มเก็บข้อมูลลูกค้า &amp; แผนที่</h3>' +
-          '<div style="background:#F8FAFC;border:1px solid #E2E8F0;border-radius:14px;padding:18px;margin-top:12px;">' +
-            '<p style="font-size:0.92rem;color:#1E293B;margin-bottom:10px;">' + tpl.contact + '</p>' +
-            '<p style="font-size:0.84rem;color:#0D7377;font-weight:600;">✓ เมื่อลูกค้ากรอกชื่อ-เบอร์โทรในหน้านี้ ข้อมูลจะถูกบันทึกเข้าหลังบ้านทันที และกด Export เป็นไฟล์ Excel/CSV ได้ตลอด 24 ชม.</p>' +
+        let rowsHtml = '';
+        d.leads.forEach(function (l, idx) {
+          rowsHtml += '<tr><td>' + (idx + 1) + '</td><td>' + l.date + '</td><td><strong>' + l.name + '</strong></td><td>' + l.phone + '</td><td>' + l.detail + '</td></tr>';
+        });
+
+        body.innerHTML =
+          '<div class="ld-sec" style="background:#F8FAFC;">' +
+            '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:18px;">' +
+              '<div>' +
+                '<span style="font-size:0.8rem;font-weight:700;color:#0D7377;">ADMIN BACKEND PREVIEW (รวมในแพ็กเกจเริ่มต้น 2,990.-)</span>' +
+                '<h3 style="color:#0F223D;">ระบบหลังบ้านจัดการข้อมูล &amp; รายชื่อลูกค้า</h3>' +
+              '</div>' +
+              '<button type="button" class="btn btn-primary btn-sm" onclick="exportDemoCSV()">⬇ กดทดสอบ Export ไฟล์ CSV/Excel</button>' +
+            '</div>' +
+            '<div class="ld-grid-3" style="margin-bottom:20px;">' +
+              '<div class="ld-card"><h4>สิทธิ์: เจ้าของร้าน (Owner)</h4><p>ดู/Export ข้อมูลลูกค้า แก้แบนเนอร์ ตั้งค่าลิงก์ และจัดการสิทธิ์พนักงานได้ทั้งหมด</p></div>' +
+              '<div class="ld-card"><h4>สิทธิ์: แอดมิน/พนักงาน (Staff)</h4><p>จำกัดสิทธิ์ให้ดูรายชื่อลูกค้าหรืออัปเดตแบนเนอร์ได้ แต่ลบระบบหรือแก้ตั้งค่าหลักไม่ได้</p></div>' +
+              '<div class="ld-card" style="background:#FDF8E7;border-color:#F3E2A9;"><h4>🔒 ฟีเจอร์เสริม (Add-on)</h4><p>แจ้งเตือนเข้า LINE ทันที (+800.-) • รองรับ 2 ภาษา (+1,500.-) ปลดล็อกเพิ่มทีหลังได้</p></div>' +
+            '</div>' +
+            '<div style="overflow-x:auto;">' +
+              '<table class="ld-table"><thead><tr><th>#</th><th>วัน-เวลา</th><th>ชื่อลูกค้า</th><th>เบอร์โทร / LINE</th><th>รายการที่สนใจ</th></tr></thead><tbody>' + rowsHtml + '</tbody></table>' +
+            '</div>' +
           '</div>';
       }
     }
 
-    // 2. Pricing Calculator & Quotation Logic
+    function submitDemoLead(event) {
+      event.preventDefault();
+      const name = document.getElementById('demoLeadName').value.trim();
+      const phone = document.getElementById('demoLeadPhone').value.trim();
+      const detail = document.getElementById('demoLeadDetail').value;
+      const now = new Date();
+      const pad = function (n) { return n < 10 ? '0' + n : '' + n; };
+      const stamp = pad(now.getDate()) + '/' + pad(now.getMonth() + 1) + '/' + now.getFullYear() + ' ' + pad(now.getHours()) + ':' + pad(now.getMinutes());
+
+      LIVE_DEMOS[currentDemoKey].leads.unshift({ date: stamp, name: name, phone: phone, detail: detail });
+      document.getElementById('demoLeadName').value = '';
+      document.getElementById('demoLeadPhone').value = '';
+      document.getElementById('demoLeadAlert').style.display = 'block';
+    }
+
+    function exportDemoCSV() {
+      const d = LIVE_DEMOS[currentDemoKey];
+      let csv = '\uFEFFลำดับ,วัน-เวลา,ชื่อลูกค้า,เบอร์โทร/LINE,รายการที่สนใจ\n';
+      d.leads.forEach(function (l, i) {
+        csv += (i + 1) + ',"' + l.date + '","' + l.name.replace(/"/g, '""') + '","' + l.phone.replace(/"/g, '""') + '","' + l.detail.replace(/"/g, '""') + '"\n';
+      });
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'leads-' + currentDemoKey + '-demo.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    /* ============================================================
+       2. PRICING CALCULATOR & QUOTATION ENGINE
+       ============================================================ */
     const PACKAGES = {
       start: {
         name: 'แพ็กเกจ START PRO',
         detail: 'เว็บ 3 หน้าเต็ม + ระบบหลังบ้านมาตรฐาน + เก็บ/Export ข้อมูลลูกค้า + แยกสิทธิ์พนักงาน + ฟรีโดเมน .com ปีแรก',
-        price: 2990,
-        includes: []
+        price: 2990, includes: []
       },
       growth: {
         name: 'แพ็กเกจ GROWTH BUSINESS',
         detail: 'เว็บ 5–6 หน้าเต็ม + หมวดหมู่สินค้า/บริการ + แจ้งเตือน LINE/Email + SEO/Pixel + แถมแบนเนอร์ 2 ภาพ + ดูแล 30 วัน',
-        price: 4990,
-        includes: ['notify', 'seo']
+        price: 4990, includes: ['notify', 'seo']
       },
       custom: {
         name: 'แพ็กเกจ CUSTOM SCALE',
         detail: 'เว็บ 8–10 หน้า + Custom UI + ระบบเฉพาะทาง 1–2 ระบบ + แจ้งเตือน LINE/Email + SEO/Pixel + แบนเนอร์ 4 ภาพ + ดูแล 60 วัน',
-        price: 9900,
-        includes: ['notify', 'seo']
+        price: 9900, includes: ['notify', 'seo']
       }
     };
 
@@ -2023,9 +1148,7 @@
     let selectedPkgKey = 'start';
     let extraPages = 0;
 
-    function formatMoney(num) {
-      return Number(num).toLocaleString('th-TH');
-    }
+    function formatMoney(num) { return Number(num).toLocaleString('th-TH'); }
 
     function selectPackage(key) {
       selectedPkgKey = key;
@@ -2055,14 +1178,11 @@
         if (addon.id === 'notify' || addon.id === 'seo') {
           const priceEl = document.getElementById('price-' + addon.id);
           if (isIncluded) {
-            cb.checked = false;
-            cb.disabled = true;
-            row.classList.remove('active');
-            row.classList.add('included');
+            cb.checked = false; cb.disabled = true;
+            row.classList.remove('active'); row.classList.add('included');
             priceEl.innerHTML = '<span class="included-badge">รวมฟรีในแพ็กเกจแล้ว</span>';
           } else {
-            cb.disabled = false;
-            row.classList.remove('included');
+            cb.disabled = false; row.classList.remove('included');
             priceEl.innerHTML = '<div class="addon-price">+' + formatMoney(addon.price) + '.-</div>';
           }
         }
@@ -2076,13 +1196,8 @@
       });
 
       if (extraPages > 0) {
-        items.push({
-          name: 'Add-on: เพิ่มหน้าเว็บไซต์พิเศษ (' + extraPages + ' หน้า)',
-          detail: 'หน้าละ 500 บาท เพิ่มเติมจากจำนวนหน้าในแพ็กเกจหลัก',
-          price: extraPages * 500
-        });
+        items.push({ name: 'Add-on: เพิ่มหน้าเว็บไซต์พิเศษ (' + extraPages + ' หน้า)', detail: 'หน้าละ 500 บาท เพิ่มเติมจากจำนวนหน้าในแพ็กเกจหลัก', price: extraPages * 500 });
       }
-
       return items;
     }
 
@@ -2090,7 +1205,6 @@
       const items = getSelectedItems();
       const summaryEl = document.getElementById('summaryLines');
       summaryEl.innerHTML = '';
-
       let total = 0;
       items.forEach(function (item) {
         total += item.price;
@@ -2098,7 +1212,6 @@
         li.innerHTML = '<span>' + item.name + '</span><span>' + formatMoney(item.price) + '.-</span>';
         summaryEl.appendChild(li);
       });
-
       const deposit = Math.round(total * 0.5);
       document.getElementById('totalPrice').textContent = formatMoney(total) + '.-';
       document.getElementById('depositPrice').textContent = formatMoney(deposit) + '.-';
@@ -2136,18 +1249,13 @@
       const items = getSelectedItems();
       const tbody = document.getElementById('qTableBody');
       tbody.innerHTML = '';
-
       let total = 0;
       items.forEach(function (item, idx) {
         total += item.price;
         const tr = document.createElement('tr');
-        tr.innerHTML =
-          '<td>' + (idx + 1) + '</td>' +
-          '<td><strong>' + item.name + '</strong><br /><span style="font-size:0.82rem;color:#64748B;">' + item.detail + '</span></td>' +
-          '<td>' + formatMoney(item.price) + '</td>';
+        tr.innerHTML = '<td>' + (idx + 1) + '</td><td><strong>' + item.name + '</strong><br /><span style="font-size:0.82rem;color:#64748B;">' + item.detail + '</span></td><td>' + formatMoney(item.price) + '</td>';
         tbody.appendChild(tr);
       });
-
       const deposit = Math.round(total * 0.5);
       const balance = total - deposit;
       const now = new Date();
@@ -2161,17 +1269,11 @@
       document.getElementById('qDeposit').textContent = formatMoney(deposit) + ' บาท';
       document.getElementById('qBalance').textContent = formatMoney(balance) + ' บาท';
       document.getElementById('qGrandTotal').textContent = formatMoney(total) + ' บาท';
-
       document.getElementById('quoteModal').classList.add('open');
     }
 
-    function closeQuotationModal() {
-      document.getElementById('quoteModal').classList.remove('open');
-    }
+    function closeQuotationModal() { document.getElementById('quoteModal').classList.remove('open'); }
 
-    document.getElementById('previewModal').addEventListener('click', function (e) {
-      if (e.target === this) closePreviewModal();
-    });
     document.getElementById('quoteModal').addEventListener('click', function (e) {
       if (e.target === this) closeQuotationModal();
     });
