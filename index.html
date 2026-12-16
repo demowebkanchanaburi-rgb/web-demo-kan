@@ -3,29 +3,31 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>KW WEB STUDIO — รับทำเว็บไซต์ธุรกิจพร้อมระบบหลังบ้าน | ตัวอย่างผลงาน &amp; คำนวณราคา</title>
-  <meta name="description" content="KW WEB STUDIO รับทำเว็บไซต์ธุรกิจพร้อมระบบหลังบ้านเต็มรูปแบบ เริ่มต้น 2,990.- ได้ 3 หน้าเต็ม แยกสิทธิ์พนักงาน เก็บและ Export ข้อมูลลูกค้าได้ ถือสิทธิ์โดเมน 100%" />
+  <title>WEBKAN STUDIO — รับออกแบบเว็บไซต์ธุรกิจพร้อมระบบหลังบ้าน | ตัวอย่างผลงาน &amp; คำนวณราคา</title>
+  <meta name="description" content="WEBKAN STUDIO รับออกแบบเว็บไซต์ธุรกิจพร้อมระบบหลังบ้านเต็มรูปแบบ เริ่มต้น 2,990.- ได้ 3 หน้าเต็ม แยกสิทธิ์พนักงาน เก็บและ Export ข้อมูลลูกค้าได้ ถือสิทธิ์โดเมน 100%" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700&family=Prompt:wght@500;600;700;800&display=swap" rel="stylesheet" crossorigin="anonymous" />
   <style>
     :root {
-      --navy: #0F223D;
-      --navy-dark: #081324;
-      --navy-light: #1B3760;
-      --teal: #0D7377;
-      --teal-hover: #0A5B5E;
-      --teal-soft: #E6F4F4;
-      --gold: #D4AF37;
-      --gold-soft: #FDF8E7;
-      --bg: #F4F7FA;
+      /* WEBKAN STUDIO Official Brand Palette */
+      --primary: #2141AE;        /* Royal Blue */
+      --primary-hover: #18328C;
+      --primary-soft: #EEF2FF;
+      --accent: #3ABBF4;         /* Sky Cyan */
+      --accent-hover: #22A8E3;
+      --accent-soft: #E0F4FE;
+      --navy: #10182A;           /* Deep Navy */
+      --navy-dark: #090E1A;
+      --navy-light: #1B2844;
+      --bg: #F8FAFC;
       --surface: #FFFFFF;
-      --text: #1E293B;
+      --text: #10182A;
       --muted: #64748B;
       --border: #E2E8F0;
       --line-green: #06C755;
-      --shadow: 0 10px 28px rgba(15, 34, 61, 0.08);
-      --shadow-lg: 0 20px 45px rgba(15, 34, 61, 0.14);
+      --shadow: 0 10px 28px rgba(16, 24, 42, 0.07);
+      --shadow-lg: 0 22px 48px rgba(16, 24, 42, 0.14);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -41,83 +43,106 @@
     a { color: inherit; text-decoration: none; }
     .container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 20px; }
 
-    /* Navbar */
+    /* Navbar — Crisp Pure White Brand Book Style */
     .navbar {
       position: sticky; top: 0; z-index: 90;
-      background: rgba(15, 34, 61, 0.96);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-      color: #FFFFFF;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      color: var(--navy);
     }
-    .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 70px; gap: 16px; }
-    .logo { display: flex; align-items: center; gap: 10px; font-family: 'Prompt', sans-serif; font-weight: 700; font-size: 1.12rem; }
-    .logo-badge {
-      width: 36px; height: 36px; border-radius: 10px;
-      background: linear-gradient(135deg, var(--teal), var(--gold));
-      display: grid; place-items: center; font-weight: 800; color: #FFFFFF; font-size: 0.92rem;
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 74px; gap: 16px; }
+    .logo { display: flex; align-items: center; gap: 11px; font-family: 'Prompt', sans-serif; font-weight: 800; font-size: 1.12rem; letter-spacing: 0.4px; color: var(--navy); }
+    .logo-mark {
+      width: 40px; height: 40px; border-radius: 10px;
+      background: var(--primary);
+      display: grid; place-items: center; overflow: hidden; flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(33, 65, 174, 0.25);
     }
-    .nav-links { display: flex; gap: 22px; font-size: 0.92rem; color: rgba(255, 255, 255, 0.85); }
-    .nav-links a:hover { color: var(--gold); }
+    .logo-mark img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .logo-mark svg { width: 100%; height: 100%; display: block; }
+    .nav-links { display: flex; gap: 24px; font-size: 0.92rem; font-weight: 500; color: #334155; }
+    .nav-links a:hover { color: var(--primary); }
 
     /* Buttons */
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      padding: 12px 20px; border-radius: 999px;
+      padding: 12px 22px; border-radius: 999px;
       font-family: 'Prompt', sans-serif; font-weight: 600; font-size: 0.92rem;
       border: none; cursor: pointer;
-      transition: transform 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
+      transition: transform 0.16s ease, background 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
     }
     .btn:hover { transform: translateY(-2px); }
-    .btn-primary { background: var(--teal); color: #FFFFFF; box-shadow: 0 8px 18px rgba(13, 115, 119, 0.28); }
-    .btn-primary:hover { background: var(--teal-hover); }
-    .btn-gold { background: var(--gold); color: var(--navy-dark); box-shadow: 0 8px 18px rgba(212, 175, 55, 0.3); }
-    .btn-gold:hover { background: #C49E2A; }
+    .btn-primary { background: var(--primary); color: #FFFFFF; box-shadow: 0 8px 20px rgba(33, 65, 174, 0.26); }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-cyan { background: var(--accent); color: var(--navy); font-weight: 700; box-shadow: 0 8px 20px rgba(58, 187, 244, 0.32); }
+    .btn-cyan:hover { background: var(--accent-hover); color: #FFFFFF; }
     .btn-navy { background: var(--navy); color: #FFFFFF; }
-    .btn-navy:hover { background: var(--navy-light); }
+    .btn-navy:hover { background: var(--primary); }
     .btn-line { background: var(--line-green); color: #FFFFFF; }
     .btn-line:hover { background: #05B14B; }
     .btn-outline { background: #FFFFFF; color: var(--navy); border: 1.5px solid var(--border); }
-    .btn-outline:hover { border-color: var(--teal); color: var(--teal); }
-    .btn-outline-light { background: rgba(255, 255, 255, 0.08); color: #FFFFFF; border: 1px solid rgba(255, 255, 255, 0.28); }
-    .btn-outline-light:hover { background: rgba(255, 255, 255, 0.16); }
-    .btn-sm { padding: 8px 14px; font-size: 0.84rem; }
+    .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
+    .btn-outline-light { background: rgba(255, 255, 255, 0.08); color: #FFFFFF; border: 1px solid rgba(255, 255, 255, 0.3); }
+    .btn-outline-light:hover { background: rgba(255, 255, 255, 0.16); border-color: var(--accent); }
+    .btn-sm { padding: 8px 15px; font-size: 0.84rem; }
     .btn-block { width: 100%; }
 
-    /* Hero */
+    /* Hero — Deep Navy to Royal Blue with Subtle Brand Grid */
     .hero {
-      background: radial-gradient(circle at top right, #193D63 0%, var(--navy) 55%, var(--navy-dark) 100%);
-      color: #FFFFFF; padding: 66px 0 76px;
+      position: relative;
+      background-color: var(--navy);
+      background-image:
+        linear-gradient(rgba(58, 187, 244, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(58, 187, 244, 0.06) 1px, transparent 1px),
+        radial-gradient(circle at top right, rgba(33, 65, 174, 0.85) 0%, var(--navy) 58%, var(--navy-dark) 100%);
+      background-size: 42px 42px, 42px 42px, 100% 100%;
+      color: #FFFFFF;
+      padding: 72px 0 82px;
+      overflow: hidden;
     }
     .hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 40px; align-items: center; }
     .pill-tag {
-      display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; border-radius: 999px;
-      background: rgba(212, 175, 55, 0.16); border: 1px solid rgba(212, 175, 55, 0.45);
-      color: #F6DC7F; font-size: 0.83rem; font-weight: 600; margin-bottom: 16px;
+      display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px;
+      background: rgba(58, 187, 244, 0.14); border: 1px solid rgba(58, 187, 244, 0.45);
+      color: var(--accent); font-size: 0.83rem; font-weight: 600; margin-bottom: 16px;
     }
+    .pill-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); display: inline-block; }
     .hero h1 { font-size: clamp(1.95rem, 3.8vw, 2.95rem); font-weight: 800; margin-bottom: 14px; }
-    .hero h1 span { color: var(--gold); }
+    .hero h1 span { color: var(--accent); }
     .hero p.lead { font-size: 1.03rem; color: rgba(255, 255, 255, 0.86); margin-bottom: 24px; }
     .hero-badges { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 26px; }
-    .hero-badge { background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.16); padding: 7px 13px; border-radius: 10px; font-size: 0.85rem; }
+    .hero-badge {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 7px 13px; border-radius: 10px; font-size: 0.85rem;
+    }
     .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; }
-    .hero-visual { background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 255, 255, 0.18); border-radius: 22px; padding: 18px; box-shadow: var(--shadow-lg); }
+    .hero-visual {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(58, 187, 244, 0.28);
+      border-radius: 22px; padding: 18px; box-shadow: var(--shadow-lg);
+    }
     .mini-browser { background: #FFFFFF; border-radius: 14px; overflow: hidden; color: var(--text); }
-    .mini-bar { background: #E2E8F0; padding: 8px 12px; display: flex; align-items: center; gap: 8px; }
+    .mini-bar { background: #F1F5F9; padding: 9px 12px; display: flex; align-items: center; gap: 8px; border-bottom: 1px solid var(--border); }
     .mini-dots { display: flex; gap: 5px; }
-    .mini-dots span { width: 9px; height: 9px; border-radius: 50%; background: #94A3B8; }
-    .mini-url { flex: 1; background: #FFFFFF; border-radius: 999px; padding: 2px 10px; font-size: 0.74rem; color: var(--muted); }
-    .mini-img-wrap { aspect-ratio: 16 / 10; background: linear-gradient(135deg, var(--navy), var(--teal)); overflow: hidden; }
+    .mini-dots span { width: 9px; height: 9px; border-radius: 50%; background: #CBD5E1; }
+    .mini-dots span:first-child { background: var(--primary); }
+    .mini-dots span:nth-child(2) { background: var(--accent); }
+    .mini-url { flex: 1; background: #FFFFFF; border: 1px solid var(--border); border-radius: 999px; padding: 2px 10px; font-size: 0.74rem; color: var(--muted); }
+    .mini-img-wrap { aspect-ratio: 16 / 10; background: linear-gradient(135deg, var(--navy), var(--primary)); overflow: hidden; }
     .mini-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .mini-caption { padding: 14px 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 0.84rem; }
 
     /* Sections */
-    section { padding: 68px 0; }
+    section { padding: 72px 0; }
     .section-head { text-align: center; max-width: 740px; margin: 0 auto 40px; }
     .kicker {
-      display: inline-block; font-family: 'Prompt', sans-serif; font-size: 0.8rem; font-weight: 700;
-      color: var(--teal); background: var(--teal-soft); padding: 4px 12px; border-radius: 999px; margin-bottom: 8px;
+      display: inline-block; font-family: 'Prompt', sans-serif; font-size: 0.78rem; font-weight: 700;
+      letter-spacing: 0.8px; color: var(--primary); background: var(--primary-soft);
+      padding: 5px 14px; border-radius: 999px; margin-bottom: 10px;
     }
-    .section-head h2 { font-size: clamp(1.55rem, 2.8vw, 2.15rem); color: var(--navy); margin-bottom: 8px; }
+    .section-head h2 { font-size: clamp(1.55rem, 2.8vw, 2.2rem); color: var(--navy); margin-bottom: 8px; }
     .section-head p { color: var(--muted); font-size: 0.96rem; }
 
     /* Showcase Portfolio Grid */
@@ -125,34 +150,49 @@
     .demo-card {
       background: var(--surface); border: 1px solid var(--border); border-radius: 20px;
       overflow: hidden; box-shadow: var(--shadow); display: flex; flex-direction: column;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
     }
-    .demo-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-lg); }
-    .demo-thumb { position: relative; aspect-ratio: 16 / 10; background: linear-gradient(135deg, #102A4C, #0D7377); overflow: hidden; }
+    .demo-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-lg); border-color: var(--accent); }
+    .demo-thumb { position: relative; aspect-ratio: 16 / 10; background: linear-gradient(135deg, var(--navy), var(--primary)); overflow: hidden; }
     .demo-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .demo-thumb-fallback {
       position: absolute; inset: 0; display: none; flex-direction: column; align-items: center; justify-content: center;
-      color: #FFFFFF; padding: 20px; text-align: center; background: linear-gradient(135deg, var(--navy), var(--teal));
+      color: #FFFFFF; padding: 20px; text-align: center; background: linear-gradient(135deg, var(--navy), var(--primary));
     }
     .demo-cat-badge {
-      position: absolute; top: 12px; left: 12px; background: rgba(15, 34, 61, 0.88); color: var(--gold);
+      position: absolute; top: 12px; left: 12px; background: rgba(16, 24, 42, 0.9); color: var(--accent);
       font-family: 'Prompt', sans-serif; font-size: 0.76rem; font-weight: 600; padding: 4px 11px; border-radius: 999px;
+      border: 1px solid rgba(58, 187, 244, 0.35);
     }
-    .demo-body { padding: 20px; display: flex; flex-direction: column; flex: 1; }
+    .demo-body { padding: 22px; display: flex; flex-direction: column; flex: 1; }
     .demo-body h3 { font-size: 1.12rem; color: var(--navy); margin-bottom: 6px; }
     .demo-body p { font-size: 0.88rem; color: var(--muted); margin-bottom: 14px; flex: 1; }
     .demo-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
-    .demo-tags span { font-size: 0.76rem; background: #F1F5F9; color: var(--navy); padding: 3px 9px; border-radius: 8px; font-weight: 500; }
+    .demo-tags span { font-size: 0.76rem; background: var(--primary-soft); color: var(--primary); padding: 3px 10px; border-radius: 8px; font-weight: 600; }
 
     /* Story & Process */
-    .story-section { background: #FFFFFF; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .story-section {
+      background-color: #FFFFFF;
+      background-image:
+        linear-gradient(rgba(33, 65, 174, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(33, 65, 174, 0.03) 1px, transparent 1px);
+      background-size: 40px 40px;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
     .story-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-bottom: 48px; }
-    .story-card { background: var(--bg); border: 1px solid var(--border); border-radius: 18px; padding: 24px; }
+    .story-card {
+      background: #FFFFFF; border: 1px solid var(--border); border-top: 4px solid var(--primary);
+      border-radius: 18px; padding: 24px; box-shadow: var(--shadow);
+    }
     .story-card h3 { font-size: 1.08rem; color: var(--navy); margin-bottom: 8px; }
     .story-card p { font-size: 0.9rem; color: var(--muted); }
     .process-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
     .process-step { background: #FFFFFF; border: 1.5px solid var(--border); border-radius: 16px; padding: 20px; }
-    .process-num { display: inline-block; font-family: 'Prompt', sans-serif; font-weight: 800; font-size: 0.84rem; color: var(--gold); background: var(--navy); padding: 4px 10px; border-radius: 8px; margin-bottom: 10px; }
+    .process-num {
+      display: inline-block; font-family: 'Prompt', sans-serif; font-weight: 800; font-size: 0.8rem;
+      color: var(--accent); background: var(--navy); padding: 4px 10px; border-radius: 8px; margin-bottom: 10px;
+    }
     .process-step h4 { font-size: 1rem; color: var(--navy); margin-bottom: 6px; }
     .process-step p { font-size: 0.86rem; color: var(--muted); }
 
@@ -160,58 +200,70 @@
     .builder-grid { display: grid; grid-template-columns: 1.38fr 0.82fr; gap: 28px; align-items: start; }
     .step-block { background: var(--surface); border: 1px solid var(--border); border-radius: 22px; padding: 26px; box-shadow: var(--shadow); margin-bottom: 24px; }
     .step-title { display: flex; align-items: center; gap: 10px; margin-bottom: 18px; }
-    .step-num { width: 30px; height: 30px; border-radius: 50%; background: var(--navy); color: var(--gold); font-family: 'Prompt', sans-serif; font-weight: 700; font-size: 0.9rem; display: grid; place-items: center; flex-shrink: 0; }
+    .step-num {
+      width: 32px; height: 32px; border-radius: 10px; background: var(--primary); color: #FFFFFF;
+      font-family: 'Prompt', sans-serif; font-weight: 700; font-size: 0.92rem; display: grid; place-items: center; flex-shrink: 0;
+    }
     .step-title h3 { font-size: 1.18rem; color: var(--navy); }
     .pkg-list { display: grid; grid-template-columns: 1fr; gap: 14px; }
     .pkg-card { border: 2px solid var(--border); border-radius: 16px; padding: 20px; cursor: pointer; transition: all 0.2s ease; background: #FFFFFF; }
     .pkg-card:hover { border-color: #94A3B8; }
-    .pkg-card.selected { border-color: var(--teal); background: #F4FBFB; box-shadow: 0 8px 24px rgba(13, 115, 119, 0.14); }
+    .pkg-card.selected { border-color: var(--primary); background: #F5F8FF; box-shadow: 0 8px 24px rgba(33, 65, 174, 0.14); }
     .pkg-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
     .pkg-radio-wrap { display: flex; align-items: center; gap: 10px; }
     .pkg-radio { width: 22px; height: 22px; border-radius: 50%; border: 2px solid #94A3B8; display: grid; place-items: center; flex-shrink: 0; }
-    .pkg-card.selected .pkg-radio { border-color: var(--teal); background: var(--teal); }
+    .pkg-card.selected .pkg-radio { border-color: var(--primary); background: var(--primary); }
     .pkg-card.selected .pkg-radio::after { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #FFFFFF; }
     .pkg-name { font-family: 'Prompt', sans-serif; font-size: 1.14rem; font-weight: 700; color: var(--navy); }
-    .pkg-tag { display: inline-block; font-size: 0.74rem; font-weight: 700; padding: 2px 9px; border-radius: 999px; margin-left: 6px; vertical-align: middle; }
-    .tag-popular { background: var(--gold); color: var(--navy-dark); }
-    .tag-start { background: var(--teal-soft); color: var(--teal); }
+    .pkg-tag { display: inline-block; font-size: 0.74rem; font-weight: 700; padding: 2px 10px; border-radius: 999px; margin-left: 6px; vertical-align: middle; }
+    .tag-popular { background: var(--accent); color: var(--navy); }
+    .tag-start { background: var(--primary-soft); color: var(--primary); }
     .pkg-price-box { text-align: right; flex-shrink: 0; }
-    .pkg-price { font-family: 'Prompt', sans-serif; font-size: 1.45rem; font-weight: 800; color: var(--teal); line-height: 1.1; }
+    .pkg-price { font-family: 'Prompt', sans-serif; font-size: 1.48rem; font-weight: 800; color: var(--primary); line-height: 1.1; }
     .pkg-deposit { font-size: 0.78rem; color: var(--muted); }
     .pkg-sub { font-size: 0.87rem; color: var(--muted); margin-bottom: 12px; }
     .pkg-features { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 14px; font-size: 0.85rem; }
     .pkg-features li { display: flex; align-items: flex-start; gap: 6px; }
-    .pkg-features span.chk { color: var(--teal); font-weight: 700; }
+    .pkg-features span.chk { color: var(--primary); font-weight: 800; }
 
     /* Add-ons */
     .addon-list { display: flex; flex-direction: column; gap: 12px; }
-    .addon-item { display: flex; align-items: center; justify-content: space-between; gap: 14px; border: 1.5px solid var(--border); border-radius: 14px; padding: 14px 16px; background: #FFFFFF; }
-    .addon-item.active { border-color: var(--teal); background: #F4FBFB; }
+    .addon-item { display: flex; align-items: center; justify-content: space-between; gap: 14px; border: 1.5px solid var(--border); border-radius: 14px; padding: 14px 16px; background: #FFFFFF; transition: border-color 0.15s ease, background 0.15s ease; }
+    .addon-item.active { border-color: var(--primary); background: #F5F8FF; }
     .addon-item.included { background: #F8FAFC; border-style: dashed; border-color: #CBD5E1; }
     .addon-left { display: flex; align-items: flex-start; gap: 12px; flex: 1; cursor: pointer; }
-    .addon-left input[type="checkbox"] { width: 20px; height: 20px; margin-top: 2px; accent-color: var(--teal); cursor: pointer; flex-shrink: 0; }
+    .addon-left input[type="checkbox"] { width: 20px; height: 20px; margin-top: 2px; accent-color: var(--primary); cursor: pointer; flex-shrink: 0; }
     .addon-title { font-family: 'Prompt', sans-serif; font-weight: 600; font-size: 0.95rem; color: var(--navy); }
     .addon-desc { font-size: 0.82rem; color: var(--muted); }
     .addon-price { font-family: 'Prompt', sans-serif; font-weight: 700; font-size: 0.96rem; color: var(--navy); white-space: nowrap; }
     .included-badge { display: inline-block; background: #DCFCE7; color: #166534; font-size: 0.75rem; font-weight: 700; padding: 3px 9px; border-radius: 999px; white-space: nowrap; }
+    .hot-badge { display: inline-block; background: var(--accent-soft); color: var(--primary); font-size: 0.7rem; font-weight: 700; padding: 2px 7px; border-radius: 999px; margin-left: 6px; vertical-align: middle; }
     .qty-control { display: inline-flex; align-items: center; gap: 8px; background: #F1F5F9; padding: 4px 8px; border-radius: 999px; }
     .qty-btn { width: 26px; height: 26px; border-radius: 50%; border: none; background: var(--navy); color: #FFFFFF; font-weight: 700; cursor: pointer; }
+    .qty-btn:hover { background: var(--primary); }
     .qty-val { min-width: 20px; text-align: center; font-family: 'Prompt', sans-serif; font-weight: 700; }
 
-    /* Summary */
-    .summary-card { position: sticky; top: 90px; background: var(--navy); color: #FFFFFF; border-radius: 22px; padding: 26px; box-shadow: var(--shadow-lg); }
+    /* Summary Card */
+    .summary-card {
+      position: sticky; top: 92px;
+      background: linear-gradient(165deg, var(--navy) 0%, #152548 100%);
+      color: #FFFFFF; border-radius: 22px; padding: 26px;
+      border: 1px solid rgba(58, 187, 244, 0.25);
+      box-shadow: var(--shadow-lg);
+    }
     .summary-head { display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid rgba(255, 255, 255, 0.14); padding-bottom: 14px; margin-bottom: 16px; }
-    .summary-head h3 { font-size: 1.1rem; color: var(--gold); }
+    .summary-head h3 { font-size: 1.1rem; color: var(--accent); }
     .summary-lines { list-style: none; display: flex; flex-direction: column; gap: 10px; margin-bottom: 18px; font-size: 0.89rem; }
-    .summary-lines li { display: flex; justify-content: space-between; gap: 10px; color: rgba(255, 255, 255, 0.9); }
+    .summary-lines li { display: flex; justify-content: space-between; gap: 10px; color: rgba(255, 255, 255, 0.92); }
     .summary-lines li span:last-child { font-family: 'Prompt', sans-serif; font-weight: 600; white-space: nowrap; }
-    .summary-totals { background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 14px; padding: 16px; margin-bottom: 18px; }
+    .summary-totals { background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(58, 187, 244, 0.25); border-radius: 14px; padding: 16px; margin-bottom: 18px; }
     .total-row { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; }
-    .total-big { font-family: 'Prompt', sans-serif; font-size: 1.75rem; font-weight: 800; color: var(--gold); }
-    .deposit-row { display: flex; justify-content: space-between; font-size: 0.85rem; color: #A7F3D0; padding-top: 8px; border-top: 1px dashed rgba(255, 255, 255, 0.2); }
+    .total-big { font-family: 'Prompt', sans-serif; font-size: 1.8rem; font-weight: 800; color: var(--accent); }
+    .deposit-row { display: flex; justify-content: space-between; font-size: 0.85rem; color: #BAE6FD; padding-top: 8px; border-top: 1px dashed rgba(255, 255, 255, 0.2); }
     .client-inputs { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
-    .client-inputs label { display: block; font-size: 0.79rem; color: rgba(255, 255, 255, 0.78); margin-bottom: 4px; }
-    .client-inputs input { width: 100%; padding: 9px 12px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.2); background: rgba(255, 255, 255, 0.1); color: #FFFFFF; font-family: 'Noto Sans Thai', sans-serif; font-size: 0.89rem; }
+    .client-inputs label { display: block; font-size: 0.79rem; color: rgba(255, 255, 255, 0.8); margin-bottom: 4px; }
+    .client-inputs input { width: 100%; padding: 9px 12px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.2); background: rgba(255, 255, 255, 0.09); color: #FFFFFF; font-family: 'Noto Sans Thai', sans-serif; font-size: 0.89rem; }
+    .client-inputs input:focus { outline: none; border-color: var(--accent); }
     .client-inputs input::placeholder { color: rgba(255, 255, 255, 0.45); }
     .summary-actions { display: flex; flex-direction: column; gap: 10px; }
     .toast-msg { display: none; margin-top: 10px; background: rgba(6, 199, 85, 0.2); border: 1px solid rgba(6, 199, 85, 0.5); color: #BBF7D0; padding: 9px 12px; border-radius: 10px; font-size: 0.82rem; text-align: center; }
@@ -222,20 +274,20 @@
     .faq-q { width: 100%; text-align: left; background: transparent; border: none; padding: 16px 20px; font-family: 'Prompt', sans-serif; font-size: 0.98rem; font-weight: 600; color: var(--navy); display: flex; justify-content: space-between; cursor: pointer; }
     .faq-a { display: none; padding: 0 20px 16px; font-size: 0.9rem; color: var(--muted); }
     .faq-item.open .faq-a { display: block; }
-    footer { background: var(--navy-dark); color: rgba(255, 255, 255, 0.78); padding: 34px 0; text-align: center; font-size: 0.88rem; }
+    footer { background: var(--navy); color: rgba(255, 255, 255, 0.82); padding: 38px 0; text-align: center; font-size: 0.88rem; border-top: 3px solid var(--accent); }
 
     /* ============================================================
        FULL-SCREEN LIVE DEMO WEBSITE VIEWER (3 REALISTIC SITES)
        ============================================================ */
     .demo-overlay {
       display: none; position: fixed; inset: 0; z-index: 300;
-      background: #0B1320; flex-direction: column;
+      background: var(--navy-dark); flex-direction: column;
     }
     .demo-overlay.open { display: flex; }
 
     .demo-topbar {
-      background: var(--navy-dark); color: #FFFFFF;
-      padding: 10px 18px; border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      background: var(--navy); color: #FFFFFF;
+      padding: 10px 18px; border-bottom: 1px solid rgba(58, 187, 244, 0.22);
       display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
       flex-shrink: 0;
     }
@@ -243,11 +295,11 @@
       display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
     }
     .sw-btn {
-      background: rgba(255, 255, 255, 0.1); color: rgba(255, 255, 255, 0.85);
+      background: rgba(255, 255, 255, 0.09); color: rgba(255, 255, 255, 0.88);
       border: 1px solid rgba(255, 255, 255, 0.18); border-radius: 999px;
       padding: 6px 13px; font-family: 'Prompt', sans-serif; font-size: 0.8rem; cursor: pointer;
     }
-    .sw-btn.active { background: var(--teal); color: #FFFFFF; border-color: var(--gold); font-weight: 600; }
+    .sw-btn.active { background: var(--primary); color: #FFFFFF; border-color: var(--accent); font-weight: 600; }
 
     .demo-stage {
       flex: 1; overflow-y: auto; padding: 20px;
@@ -263,14 +315,14 @@
     }
     .demo-frame.mobile-view {
       max-width: 410px;
-      border: 8px solid #0F172A;
+      border: 8px solid var(--navy);
       border-radius: 32px;
     }
 
     /* Inside Live Demo Site */
     .ld-nav {
       display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
-      padding: 16px 26px; border-bottom: 1px solid rgba(0,0,0,0.08);
+      padding: 16px 26px; border-bottom: 1px solid rgba(0, 0, 0, 0.08);
       position: sticky; top: 0; z-index: 10; background: #FFFFFF;
     }
     .ld-brand { font-family: 'Prompt', sans-serif; font-weight: 800; font-size: 1.12rem; display: flex; align-items: center; gap: 10px; }
@@ -282,8 +334,8 @@
       font-size: 0.83rem; font-weight: 600; cursor: pointer;
     }
     .ld-menu-btn.active { color: #FFFFFF; border-color: transparent; }
-    .ld-menu-btn.admin-tab { background: #FEF3C7; color: #92400E; border-color: #FDE68A; }
-    .ld-menu-btn.admin-tab.active { background: #0F223D; color: #F6DC7F; }
+    .ld-menu-btn.admin-tab { background: var(--primary-soft); color: var(--primary); border-color: #C7D2FE; }
+    .ld-menu-btn.admin-tab.active { background: var(--navy); color: var(--accent); }
 
     .ld-body { padding: 0; flex: 1; }
     .ld-hero {
@@ -292,7 +344,7 @@
     }
     .ld-hero-overlay { position: absolute; inset: 0; }
     .ld-hero-inner { position: relative; z-index: 2; max-width: 680px; }
-    .ld-hero-tag { display: inline-block; padding: 4px 12px; border-radius: 999px; font-size: 0.8rem; font-weight: 600; background: rgba(255,255,255,0.2); margin-bottom: 12px; }
+    .ld-hero-tag { display: inline-block; padding: 4px 12px; border-radius: 999px; font-size: 0.8rem; font-weight: 600; background: rgba(255, 255, 255, 0.2); margin-bottom: 12px; }
     .ld-hero h2 { font-size: clamp(1.6rem, 3vw, 2.3rem); margin-bottom: 10px; }
     .ld-hero p { font-size: 0.96rem; opacity: 0.92; margin-bottom: 20px; }
 
@@ -307,7 +359,7 @@
 
     .ld-card {
       background: #FFFFFF; border: 1px solid var(--border); border-radius: 14px; padding: 20px;
-      box-shadow: 0 4px 14px rgba(15, 34, 61, 0.05);
+      box-shadow: 0 4px 14px rgba(16, 24, 42, 0.05);
     }
     .ld-card h4 { font-size: 1.02rem; margin-bottom: 6px; }
     .ld-card p { font-size: 0.86rem; color: var(--muted); }
@@ -325,23 +377,24 @@
     }
     .ld-alert { display: none; background: #DCFCE7; color: #166534; padding: 12px 14px; border-radius: 10px; font-size: 0.88rem; font-weight: 600; }
 
-    .ld-footer { padding: 22px 30px; text-align: center; font-size: 0.84rem; color: rgba(255,255,255,0.85); }
+    .ld-footer { padding: 22px 30px; text-align: center; font-size: 0.84rem; color: rgba(255, 255, 255, 0.88); }
 
     /* Quotation Modal */
     .modal-backdrop {
       display: none; position: fixed; inset: 0; z-index: 350;
-      background: rgba(8, 19, 36, 0.75); backdrop-filter: blur(4px);
+      background: rgba(9, 14, 26, 0.78); backdrop-filter: blur(4px);
       overflow-y: auto; padding: 24px 16px;
     }
     .modal-backdrop.open { display: flex; justify-content: center; align-items: flex-start; }
     .modal-box { width: 100%; max-width: 840px; background: #FFFFFF; border-radius: 16px; overflow: hidden; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35); }
     .modal-toolbar { background: var(--navy); color: #FFFFFF; padding: 14px 20px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
     .quote-sheet { padding: 36px 40px; color: #1E293B; background: #FFFFFF; }
-    .q-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; border-bottom: 3px solid var(--navy); padding-bottom: 18px; margin-bottom: 22px; }
-    .q-brand h2 { font-size: 1.5rem; color: var(--navy); }
+    .q-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; border-bottom: 3px solid var(--primary); padding-bottom: 18px; margin-bottom: 22px; }
+    .q-brand-row { display: flex; align-items: center; gap: 12px; margin-bottom: 6px; }
+    .q-brand h2 { font-size: 1.45rem; color: var(--navy); letter-spacing: 0.4px; }
     .q-brand p, .q-doc-title p { font-size: 0.85rem; color: var(--muted); }
     .q-doc-title { text-align: right; }
-    .q-doc-title h3 { font-size: 1.35rem; color: var(--teal); }
+    .q-doc-title h3 { font-size: 1.35rem; color: var(--primary); }
     .q-meta { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 22px; background: #F8FAFC; border: 1px solid var(--border); border-radius: 12px; padding: 16px; font-size: 0.88rem; }
     .q-table { width: 100%; border-collapse: collapse; margin-bottom: 20px; font-size: 0.9rem; }
     .q-table th { background: var(--navy); color: #FFFFFF; padding: 10px 12px; text-align: left; font-family: 'Prompt', sans-serif; }
@@ -349,8 +402,8 @@
     .q-table td { padding: 11px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
     .q-summary-box { margin-left: auto; width: 100%; max-width: 340px; border: 1.5px solid var(--border); border-radius: 12px; padding: 14px 16px; font-size: 0.92rem; margin-bottom: 22px; }
     .q-sum-row { display: flex; justify-content: space-between; margin-bottom: 6px; }
-    .q-sum-total { display: flex; justify-content: space-between; font-family: 'Prompt', sans-serif; font-weight: 800; font-size: 1.15rem; color: var(--navy); border-top: 2px solid var(--navy); padding-top: 8px; margin-top: 6px; }
-    .q-terms { background: var(--gold-soft); border: 1px solid #F3E2A9; border-radius: 12px; padding: 14px 16px; font-size: 0.83rem; color: #475569; }
+    .q-sum-total { display: flex; justify-content: space-between; font-family: 'Prompt', sans-serif; font-weight: 800; font-size: 1.15rem; color: var(--primary); border-top: 2px solid var(--primary); padding-top: 8px; margin-top: 6px; }
+    .q-terms { background: var(--primary-soft); border: 1px solid #C7D2FE; border-radius: 12px; padding: 14px 16px; font-size: 0.83rem; color: #334155; }
     .q-terms ul { padding-left: 18px; margin-top: 4px; }
 
     /* Responsive */
@@ -381,8 +434,16 @@
   <header class="navbar">
     <div class="container nav-inner">
       <a href="#top" class="logo">
-        <span class="logo-badge">KW</span>
-        <span>KW WEB STUDIO</span>
+        <span class="logo-mark">
+          <img src="WEBKAN_STUDIO_Icon.png" alt="WEBKAN STUDIO" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+          <svg style="display:none;" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect width="100" height="100" rx="22" fill="#2141AE"/>
+            <path d="M18 32 L27 32 L35 61 L43 39 L51 39 L59 61 L65 32 L73 32 L63 69 L54 69 L47 49 L40 69 L31 69 Z" fill="#FFFFFF"/>
+            <path d="M58 67 L66 32 L74 32 L65 69 Z" fill="#3ABBF4"/>
+            <path d="M68 51 L83 32 L74 32 L63 47 L63 55 L74 69 L84 69 Z" fill="#FFFFFF"/>
+          </svg>
+        </span>
+        <span>WEBKAN STUDIO</span>
       </a>
       <nav class="nav-links" aria-label="เมนูหลัก">
         <a href="#showcase">ตัวอย่างผลงาน</a>
@@ -390,7 +451,7 @@
         <a href="#calculator">คำนวณราคา &amp; ใบเสนอราคา</a>
         <a href="#faq">คำถามที่พบบ่อย</a>
       </nav>
-      <a href="https://line.me/ti/p/~onloq" target="_blank" rel="noopener noreferrer" class="btn btn-line btn-sm">LINE ID: onloq</a>
+      <a href="https://line.me/ti/p/~onloq" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">LINE ID: onloq</a>
     </div>
   </header>
 
@@ -398,20 +459,20 @@
   <section id="top" class="hero">
     <div class="container hero-grid">
       <div>
-        <div class="pill-tag">★ ไม่ใช่ Sale Page หน้าเดียว • มีระบบหลังบ้านใช้งานจริง</div>
+        <div class="pill-tag"><span class="pill-dot"></span> ไม่ใช่ Sale Page หน้าเดียว • มีระบบหลังบ้านใช้งานจริง 24 ชม.</div>
         <h1>ออกแบบเว็บไซต์ธุรกิจพร้อม<span>ระบบหลังบ้าน</span> เริ่มต้นเพียง <span>2,990.-</span></h1>
         <p class="lead">
-          เปลี่ยนธุรกิจของคุณให้ดูน่าเชื่อถือ ค้นหาเจอบน Google ง่ายขึ้น และจัดการข้อมูลเองได้ 24 ชม.
+          เปลี่ยนธุรกิจของคุณให้ดูน่าเชื่อถือ ค้นหาเจอบน Google ง่ายขึ้น และจัดการหน้าเว็บเองได้ 24 ชม.
           ได้ครบ 3 หน้าเต็มพร้อมเมนูนำทาง แยกสิทธิ์พนักงาน เก็บและ Export ข้อมูลลูกค้า และถือสิทธิ์ชื่อโดเมน 100%
         </p>
         <div class="hero-badges">
           <div class="hero-badge">✓ เว็บ 3 หน้าเต็ม เลือกเมนูเองได้</div>
-          <div class="hero-badge">✓ หลังบ้าน + แยกสิทธิ์พนักงาน</div>
+          <div class="hero-badge">✓ หลังบ้าน + กราฟ Dashboard + บทความ</div>
           <div class="hero-badge">✓ Export ข้อมูลลูกค้า CSV/Excel</div>
-          <div class="hero-badge">✓ ฟรีโดเมน .com ปีแรก</div>
+          <div class="hero-badge">✓ ฟรีโดเมน .com ปีแรก (ถือสิทธิ์ 100%)</div>
         </div>
         <div class="hero-cta">
-          <a href="#showcase" class="btn btn-gold">ลองเปิดเล่นเว็บตัวอย่างทั้ง 3 แบบ</a>
+          <a href="#showcase" class="btn btn-cyan">ลองเปิดเล่นเว็บตัวอย่างทั้ง 3 แบบ</a>
           <a href="#calculator" class="btn btn-outline-light">คำนวณราคา &amp; ออกใบเสนอราคา</a>
         </div>
       </div>
@@ -423,7 +484,7 @@
             <div class="mini-url">https://demo.onloq.shop</div>
           </div>
           <div class="mini-img-wrap">
-            <img src="demo-clinic.jpg" alt="ตัวอย่างเว็บไซต์ธุรกิจจาก KW WEB STUDIO" onerror="this.style.display='none';" />
+            <img src="demo-clinic.jpg" alt="ตัวอย่างเว็บไซต์ธุรกิจจาก WEBKAN STUDIO" onerror="this.style.display='none';" />
           </div>
           <div class="mini-caption">
             <div>
@@ -496,23 +557,23 @@
   <section id="process" class="story-section">
     <div class="container">
       <div class="section-head">
-        <span class="kicker">WHAT WE BUILD</span>
-        <h2>ทำไมเจ้าของธุรกิจที่เพิ่งเริ่มต้นถึงควรทำเว็บกับเรา?</h2>
-        <p>เราตั้งใจทำเว็บไซต์คุณภาพจริงในราคาที่ทุกคนเข้าถึงได้ เพื่อให้ธุรกิจของคุณมีหน้าร้านออนไลน์ที่ใช้งานได้ยาวๆ</p>
+        <span class="kicker">WHY WEBKAN STUDIO</span>
+        <h2>ทำไมเจ้าของธุรกิจถึงเลือกทำเว็บไซต์กับ WEBKAN STUDIO?</h2>
+        <p>เราตั้งใจสร้างเว็บไซต์คุณภาพจริงพร้อมระบบหลังบ้านแบบ Modular ที่เริ่มต้นเบาๆ และขยายฟังก์ชันเพิ่มได้ตลอดเวลา</p>
       </div>
 
       <div class="story-grid">
         <div class="story-card">
           <h3>1. ไม่ใช่แค่ Sale Page แผ่นเดียว</h3>
-          <p>แพ็กเกจเริ่มต้น 2,990.- ได้เว็บไซต์ครบ 3 หน้าเต็มพร้อมเมนูนำทาง (เลือกหัวข้อเองได้ เช่น หน้าแรก / บริการ-สินค้า / ติดต่อเรา) ทำให้ธุรกิจดูเป็นระบบและน่าเชื่อถือกว่ามาก</p>
+          <p>แพ็กเกจเริ่มต้น 2,990.- ได้เว็บไซต์ครบ 3 หน้าเต็มพร้อมเมนูนำทาง (เลือกหัวข้อเองได้ เช่น หน้าแรก / บริการ-สินค้า / บทความ / ติดต่อเรา) ทำให้ธุรกิจดูเป็นระบบและน่าเชื่อถือกว่ามาก</p>
         </div>
         <div class="story-card">
           <h3>2. หลังบ้านใช้งานจริง แยกสิทธิ์ทีมงานได้</h3>
-          <p>เปลี่ยนภาพแบนเนอร์ ใส่ลิงก์ LINE / โทร / โซเชียล เก็บรายชื่อลูกค้าจากฟอร์มหน้าเว็บ และกด Export ไฟล์ CSV/Excel เก็บไว้เองได้ตลอด 24 ชม. พร้อมแยกสิทธิ์เจ้าของร้านกับพนักงาน</p>
+          <p>เปลี่ยนโลโก้ สีธีม แบนเนอร์ 3 ตำแหน่ง เขียนบทความ ใส่ลิงก์ LINE / โซเชียล ดูกราฟสรุปบน Dashboard และกด Export รายชื่อลูกค้าเป็น CSV/Excel เก็บไว้เองได้ 24 ชม.</p>
         </div>
         <div class="story-card">
-          <h3>3. เริ่มต้นเบาๆ ขยายฟีเจอร์ทีหลังได้</h3>
-          <p>ไม่ต้องจ่ายเงินก้อนใหญ่ตั้งแต่วันแรก เมื่อธุรกิจเติบโตขึ้นสามารถแจ้งปลดล็อกฟีเจอร์เสริม (Add-on) เช่น แจ้งเตือนเข้า LINE, เพิ่มหน้า หรือ 2 ภาษา ได้ทันทีโดยไม่ต้องรื้อเว็บใหม่</p>
+          <h3>3. เริ่มต้นเบาๆ เสียบฟีเจอร์เพิ่มทีหลังได้</h3>
+          <p>ไม่ต้องจ่ายเงินก้อนใหญ่ตั้งแต่วันแรก เมื่อธุรกิจโตขึ้นสามารถสั่งติดตั้งโมดูลเสริม (Add-on) เช่น ระบบรับโอนแนบสลิป, แจ้งเตือนเข้า LINE, เพิ่มหน้า หรือ 2 ภาษา ได้ทันทีโดยไม่ต้องรื้อเว็บใหม่</p>
         </div>
       </div>
 
@@ -551,8 +612,8 @@
                 <p class="pkg-sub">เว็บ 3 หน้าเต็มพร้อมหลังบ้านมาตรฐานครบเครื่อง เหมาะกับทุกธุรกิจเริ่มต้นที่ไม่อยากได้แค่ Sale Page หน้าเดียว</p>
                 <ul class="pkg-features">
                   <li><span class="chk">✓</span><span>เว็บไซต์ 3 หน้าเต็ม เลือกเมนูได้เอง</span></li>
-                  <li><span class="chk">✓</span><span>หลังบ้านเปลี่ยนแบนเนอร์/ข้อความเอง 24 ชม.</span></li>
-                  <li><span class="chk">✓</span><span>เมนูใส่ลิงก์ LINE / โทร / โซเชียล / แผนที่</span></li>
+                  <li><span class="chk">✓</span><span>หลังบ้านเปลี่ยนโลโก้/แบนเนอร์/บทความ 24 ชม.</span></li>
+                  <li><span class="chk">✓</span><span>Dashboard กราฟสถิติ + ลิงก์ LINE/โซเชียล/แผนที่</span></li>
                   <li><span class="chk">✓</span><span>ระบบเก็บข้อมูลลูกค้า + ปุ่ม Export CSV/Excel</span></li>
                   <li><span class="chk">✓</span><span>ระบบล็อกอิน + จำกัดสิทธิ์พนักงานแต่ละคน</span></li>
                   <li><span class="chk">✓</span><span>ฟรีโดเมน .com ปีแรก (ถือสิทธิ์ 100%)</span></li>
@@ -596,12 +657,22 @@
           <div class="step-block">
             <div class="step-title"><span class="step-num">2</span><h3>เลือกฟีเจอร์เสริม (Add-on) เพิ่มเติมตามต้องการ</h3></div>
             <div class="addon-list">
+              <div class="addon-item" id="row-payment">
+                <label class="addon-left" for="addon-payment">
+                  <input type="checkbox" id="addon-payment" onchange="recalculate()" />
+                  <div>
+                    <div class="addon-title">ระบบรับโอนเงินแนบสลิป + Dashboard สรุปยอดขาย <span class="hot-badge">ยอดนิยม</span></div>
+                    <div class="addon-desc">หน้าแจ้งโอนและอัปโหลดสลิปสำหรับลูกค้า พร้อมหน้าตรวจสลิปขยายเต็มจอ สรุปยอดขายรายเดือน และ Export CSV</div>
+                  </div>
+                </label>
+                <div class="addon-right"><div class="addon-price">+1,500.-</div></div>
+              </div>
               <div class="addon-item" id="row-security">
                 <label class="addon-left" for="addon-security"><input type="checkbox" id="addon-security" onchange="recalculate()" /><div><div class="addon-title">Security Shield &amp; Audit Log</div><div class="addon-desc">ติดตั้ง Cloudflare ป้องกันบอท/สแปม + บันทึกประวัติการเข้าใช้งานและแก้ไขข้อมูลของพนักงาน</div></div></label>
                 <div class="addon-right"><div class="addon-price">+1,000.-</div></div>
               </div>
               <div class="addon-item" id="row-notify">
-                <label class="addon-left" for="addon-notify"><input type="checkbox" id="addon-notify" onchange="recalculate()" /><div><div class="addon-title">ระบบแจ้งเตือนลูกค้าใหม่เข้า LINE / Email ทันที</div><div class="addon-desc">มีลูกค้ากรอกฟอร์มหน้าเว็บ เด้งเตือนเข้ามือถือเจ้าของร้านทันที ไม่พลาดทุกโอกาสปิดการขาย</div></div></label>
+                <label class="addon-left" for="addon-notify"><input type="checkbox" id="addon-notify" onchange="recalculate()" /><div><div class="addon-title">ระบบแจ้งเตือนลูกค้าใหม่เข้า LINE / Email ทันที</div><div class="addon-desc">มีลูกค้ากรอกฟอร์มหน้าเว็บหรือส่งสลิป เด้งเตือนเข้ามือถือเจ้าของร้านทันที ไม่พลาดทุกโอกาสปิดการขาย</div></div></label>
                 <div class="addon-right" id="price-notify"><div class="addon-price">+800.-</div></div>
               </div>
               <div class="addon-item" id="row-pages">
@@ -636,7 +707,7 @@
         </div>
 
         <aside class="summary-card">
-          <div class="summary-head"><h3>สรุปรายการ &amp; ใบเสนอราคา</h3><span style="font-size:0.78rem;color:#A7F3D0;">● Real-time</span></div>
+          <div class="summary-head"><h3>สรุปรายการ &amp; ใบเสนอราคา</h3><span style="font-size:0.78rem;color:#7DD3FC;">● Real-time</span></div>
           <ul class="summary-lines" id="summaryLines"></ul>
           <div class="summary-totals">
             <div class="total-row"><span>ยอดรวมสุทธิ</span><span class="total-big" id="totalPrice">2,990.-</span></div>
@@ -648,12 +719,12 @@
             <div><label for="clientContact">เบอร์โทร หรือ LINE ID</label><input id="clientContact" type="text" placeholder="เช่น 08x-xxx-xxxx" /></div>
           </div>
           <div class="summary-actions">
-            <button type="button" class="btn btn-gold btn-block" onclick="openQuotationModal()">สร้างใบเสนอราคา (พิมพ์ / Save PDF)</button>
+            <button type="button" class="btn btn-cyan btn-block" onclick="openQuotationModal()">สร้างใบเสนอราคา (พิมพ์ / Save PDF)</button>
             <button type="button" class="btn btn-line btn-block" onclick="sendToLine()">คัดลอกสรุป &amp; ส่งเข้า LINE: onloq</button>
           </div>
           <div id="toastMsg" class="toast-msg">คัดลอกรายละเอียดเรียบร้อย! กดวางส่งในแชท LINE ID: onloq ได้เลยครับ</div>
-          <div style="margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,0.12);font-size:0.8rem;color:rgba(255,255,255,0.75);text-align:center;">
-            สอบถามด่วน โทร: <a href="tel:0971451628" style="color:#FFFFFF;font-weight:600;">097-145-1628</a> | LINE ID: <strong style="color:var(--gold);">onloq</strong>
+          <div style="margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,0.12);font-size:0.8rem;color:rgba(255,255,255,0.78);text-align:center;">
+            สอบถามด่วน โทร: <a href="tel:0971451628" style="color:#FFFFFF;font-weight:600;">097-145-1628</a> | LINE ID: <strong style="color:var(--accent);">onloq</strong>
           </div>
         </aside>
       </div>
@@ -674,8 +745,8 @@
           <div class="faq-a">ในระบบหลังบ้านมีปุ่มกด Export รายชื่อและข้อมูลลูกค้าออกเป็นไฟล์ CSV/Excel ให้ลูกค้ากดดาวน์โหลดเก็บไว้ในเครื่องตัวเองได้ตลอด 24 ชม. โดยไม่มีค่าใช้จ่ายเพิ่มเติมครับ</div>
         </div>
         <div class="faq-item">
-          <button type="button" class="faq-q" onclick="this.parentElement.classList.toggle('open')"><span>ถ้าเริ่มต้นที่ 2,990.- แต่อนาคตอยากเพิ่มฟีเจอร์ Add-on ทีหลังได้ไหม?</span><span>+</span></button>
-          <div class="faq-a">ได้แน่นอนครับ โครงสร้างระบบของเรารองรับการอัปเกรดฟีเจอร์เสริม เช่น ระบบแจ้งเตือนเข้า LINE, เพิ่มหน้า, หรือ 2 ภาษา ได้ทันทีโดยไม่ต้องรื้อเว็บไซต์ทำใหม่ครับ</div>
+          <button type="button" class="faq-q" onclick="this.parentElement.classList.toggle('open')"><span>ถ้าเริ่มต้นที่ 2,990.- แต่อนาคตอยากเพิ่มระบบตรวจสลิปหรือ Add-on อื่นๆ ทีหลังได้ไหม?</span><span>+</span></button>
+          <div class="faq-a">ได้แน่นอนครับ โครงสร้างระบบหลังบ้านของ WEBKAN STUDIO ออกแบบแบบ Modular รองรับการเสียบปลั๊กอัปเกรดฟีเจอร์เสริม เช่น ระบบรับโอนเงินแนบสลิป, แจ้งเตือนเข้า LINE, เพิ่มหน้า หรือ 2 ภาษา ได้ทันทีโดยไม่ต้องรื้อเว็บไซต์ทำใหม่ครับ</div>
         </div>
       </div>
     </div>
@@ -684,8 +755,8 @@
   <!-- Footer -->
   <footer>
     <div class="container">
-      <p><strong>KW WEB STUDIO</strong> — รับทำเว็บไซต์ธุรกิจพร้อมระบบหลังบ้าน ใช้งานง่าย คุ้มค่า โปร่งใส</p>
-      <p style="margin-top:6px;">โทร: 097-145-1628 | LINE ID: onloq | ตัวอย่างระบบ: demo.onloq.shop</p>
+      <p><strong style="color:#FFFFFF;letter-spacing:0.5px;">WEBKAN STUDIO</strong> — รับออกแบบเว็บไซต์ธุรกิจพร้อมระบบหลังบ้าน ใช้งานง่าย คุ้มค่า โปร่งใส</p>
+      <p style="margin-top:6px;">โทร: 097-145-1628 | LINE ID: <strong style="color:var(--accent);">onloq</strong> | ตัวอย่างระบบ: demo.onloq.shop</p>
     </div>
   </footer>
 
@@ -695,7 +766,7 @@
   <div id="liveDemoOverlay" class="demo-overlay" role="dialog" aria-modal="true" aria-label="ตัวอย่างเว็บไซต์แบบเต็มจอ">
     <div class="demo-topbar">
       <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-        <button type="button" class="btn btn-outline-light btn-sm" onclick="closeLiveDemo()">&larr; กลับหน้า KW WEB STUDIO</button>
+        <button type="button" class="btn btn-outline-light btn-sm" onclick="closeLiveDemo()">&larr; กลับหน้า WEBKAN STUDIO</button>
         <div class="demo-switcher">
           <button type="button" class="sw-btn" id="sw-clinic" onclick="openLiveDemo('clinic')">1. เว็บคลินิก</button>
           <button type="button" class="sw-btn" id="sw-cafe" onclick="openLiveDemo('cafe')">2. เว็บร้านอาหาร/คาเฟ่</button>
@@ -707,7 +778,7 @@
           <button type="button" class="sw-btn active" id="dev-desktop" onclick="setDemoDevice('desktop')">จอคอม</button>
           <button type="button" class="sw-btn" id="dev-mobile" onclick="setDemoDevice('mobile')">จอมือถือ</button>
         </div>
-        <button type="button" class="btn btn-gold btn-sm" onclick="jumpToCalculatorFromDemo()">ทำเว็บแบบนี้ (เริ่ม 2,990.-)</button>
+        <button type="button" class="btn btn-cyan btn-sm" onclick="jumpToCalculatorFromDemo()">ทำเว็บแบบนี้ (เริ่ม 2,990.-)</button>
       </div>
     </div>
 
@@ -737,7 +808,7 @@
       <div class="modal-toolbar">
         <strong id="quoteModalTitle">ตัวอย่างใบเสนอราคา (พร้อมสั่งพิมพ์ / Save as PDF)</strong>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <button type="button" class="btn btn-gold btn-sm" onclick="window.print()">พิมพ์ / บันทึกเป็น PDF</button>
+          <button type="button" class="btn btn-cyan btn-sm" onclick="window.print()">พิมพ์ / บันทึกเป็น PDF</button>
           <button type="button" class="btn btn-line btn-sm" onclick="sendToLine()">ส่งเข้า LINE: onloq</button>
           <button type="button" class="btn btn-outline btn-sm" onclick="closeQuotationModal()">ปิดหน้าต่าง</button>
         </div>
@@ -745,7 +816,18 @@
       <div id="quoteSheet" class="quote-sheet">
         <div class="q-header">
           <div class="q-brand">
-            <h2>KW WEB STUDIO</h2>
+            <div class="q-brand-row">
+              <span class="logo-mark" style="width:38px;height:38px;">
+                <img src="WEBKAN_STUDIO_Icon.png" alt="WEBKAN STUDIO" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+                <svg style="display:none;" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <rect width="100" height="100" rx="22" fill="#2141AE"/>
+                  <path d="M18 32 L27 32 L35 61 L43 39 L51 39 L59 61 L65 32 L73 32 L63 69 L54 69 L47 49 L40 69 L31 69 Z" fill="#FFFFFF"/>
+                  <path d="M58 67 L66 32 L74 32 L65 69 Z" fill="#3ABBF4"/>
+                  <path d="M68 51 L83 32 L74 32 L63 47 L63 55 L74 69 L84 69 Z" fill="#FFFFFF"/>
+                </svg>
+              </span>
+              <h2>WEBKAN STUDIO</h2>
+            </div>
             <p>บริการออกแบบและจัดทำเว็บไซต์ธุรกิจพร้อมระบบหลังบ้าน</p>
             <p>โทร: 097-145-1628 | LINE ID: onloq | เว็บตัวอย่าง: demo.onloq.shop</p>
           </div>
@@ -766,7 +848,7 @@
         </table>
         <div class="q-summary-box">
           <div class="q-sum-row"><span>รวมมูลค่างานทั้งหมด</span><strong id="qSubTotal">2,990 บาท</strong></div>
-          <div class="q-sum-row" style="color:var(--teal);"><span>ยอดมัดจำเริ่มงาน (50%)</span><strong id="qDeposit">1,495 บาท</strong></div>
+          <div class="q-sum-row" style="color:var(--primary);"><span>ยอดมัดจำเริ่มงาน (50%)</span><strong id="qDeposit">1,495 บาท</strong></div>
           <div class="q-sum-row" style="color:var(--muted);"><span>ยอดคงเหลือวันส่งมอบ (50%)</span><span id="qBalance">1,495 บาท</span></div>
           <div class="q-sum-total"><span>ยอดสุทธิทั้งสิ้น</span><span id="qGrandTotal">2,990 บาท</span></div>
         </div>
@@ -775,7 +857,7 @@
           <ul>
             <li>ฟรีชื่อโดเมน .com ปีแรก จดทะเบียนในนามลูกค้า ลูกค้าถือสิทธิ์ความเป็นเจ้าของ 100% (ปีถัดไปต่ออายุตามอัตราจริงของผู้ให้บริการ)</li>
             <li>ระบบหลังบ้านรองรับปุ่ม Export ข้อมูลลูกค้าเป็นไฟล์ CSV/Excel เพื่อให้ลูกค้าดาวน์โหลดเก็บสำรองได้เองตลอด 24 ชม.</li>
-            <li>ใบเสนอราคานี้สร้างจากระบบคำนวณราคาอัตโนมัติของ KW WEB STUDIO สามารถส่งไฟล์นี้ทาง LINE ID: onloq เพื่อยืนยันคิวงานได้ทันที</li>
+            <li>ใบเสนอราคานี้สร้างจากระบบคำนวณราคาอัตโนมัติของ WEBKAN STUDIO สามารถส่งไฟล์นี้ทาง LINE ID: onloq เพื่อยืนยันคิวงานได้ทันที</li>
           </ul>
         </div>
       </div>
@@ -790,9 +872,9 @@
       clinic: {
         mark: 'C+',
         brand: 'คลินิกแพทย์เฉพาะทาง เมดิแคร์',
-        primary: '#0D7377',
-        dark: '#0F223D',
-        softBg: '#F0FDFA',
+        primary: '#2141AE',
+        dark: '#10182A',
+        softBg: '#EEF2FF',
         heroImg: 'demo-clinic.jpg',
         heroTag: '● เปิดให้บริการวันนี้ 09:00 – 19:00 น.',
         heroTitle: 'ดูแลสุขภาพคุณและครอบครัว โดยทีมแพทย์เฉพาะทาง',
@@ -820,8 +902,8 @@
         formOptionLabel: 'เลือกโปรแกรมที่สนใจ',
         address: 'ติดถนนใหญ่ใจกลางเมือง มีที่จอดรถฟรีด้านหน้าคลินิก 15 คัน • โทร: 097-145-1628',
         leads: [
-          { date: '15/12/2026 09:15', name: 'คุณสมชาย (ตัวอย่าง)', phone: '081-234-5678', detail: 'โปรแกรมตรวจสุขภาพประจำปี' },
-          { date: '15/12/2026 10:40', name: 'คุณนภา (ตัวอย่าง)', phone: '089-876-5432', detail: 'วัคซีนป้องกันไข้หวัดใหญ่ 4 สายพันธุ์' }
+          { date: '16/12/2026 09:15', name: 'คุณสมชาย (ตัวอย่าง)', phone: '081-234-5678', detail: 'โปรแกรมตรวจสุขภาพประจำปี' },
+          { date: '16/12/2026 10:40', name: 'คุณนภา (ตัวอย่าง)', phone: '089-876-5432', detail: 'วัคซีนป้องกันไข้หวัดใหญ่ 4 สายพันธุ์' }
         ]
       },
       cafe: {
@@ -857,16 +939,16 @@
         formOptionLabel: 'เลือกโซนที่นั่ง / จำนวนท่าน',
         address: 'ใกล้จุดชมวิวริมน้ำ มีลานจอดรถกว้างรองรับ 30 คัน • โทร: 097-145-1628',
         leads: [
-          { date: '15/12/2026 11:20', name: 'คุณกานต์ (ตัวอย่าง)', phone: '082-555-1234', detail: 'จองโต๊ะโซนห้องแอร์ 4 ท่าน (18:30 น.)' },
-          { date: '15/12/2026 12:05', name: 'คุณแพรว (ตัวอย่าง)', phone: '094-111-8899', detail: 'จองโต๊ะโซนสวน 6 ท่าน (19:00 น.)' }
+          { date: '16/12/2026 11:20', name: 'คุณกานต์ (ตัวอย่าง)', phone: '082-555-1234', detail: 'จองโต๊ะโซนห้องแอร์ 4 ท่าน (18:30 น.)' },
+          { date: '16/12/2026 12:05', name: 'คุณแพรว (ตัวอย่าง)', phone: '094-111-8899', detail: 'จองโต๊ะโซนสวน 6 ท่าน (19:00 น.)' }
         ]
       },
       resort: {
         mark: 'RV',
         brand: 'RIVERVIEW BOUTIQUE RESORT',
-        primary: '#0F766E',
-        dark: '#134E4A',
-        softBg: '#F0FDF4',
+        primary: '#0284C7',
+        dark: '#0C4A6E',
+        softBg: '#F0F9FF',
         heroImg: 'demo-resort.jpg',
         heroTag: '★ พูลวิลล่าส่วนตัวริมน้ำ • จองตรงกับที่พักได้ราคาดีที่สุด',
         heroTitle: 'สัมผัสความสุขริมแม่น้ำ พักผ่อนท่ามกลางธรรมชาติ',
@@ -894,8 +976,8 @@
         formOptionLabel: 'เลือกประเภทห้องพักที่สนใจ',
         address: 'ติดริมแม่น้ำ บรรยากาศสงบ เดินทางสะดวกจากตัวเมืองเพียง 15 นาที • โทร: 097-145-1628',
         leads: [
-          { date: '15/12/2026 08:50', name: 'คุณวิชญ์ (ตัวอย่าง)', phone: '086-333-4455', detail: 'Riverfront Pool Villa (2 คืน เสาร์-อาทิตย์)' },
-          { date: '15/12/2026 13:10', name: 'คุณมิ้นท์ (ตัวอย่าง)', phone: '091-777-2233', detail: 'Family Pool Villa (4 ท่าน)' }
+          { date: '16/12/2026 08:50', name: 'คุณวิชญ์ (ตัวอย่าง)', phone: '086-333-4455', detail: 'Riverfront Pool Villa (2 คืน เสาร์-อาทิตย์)' },
+          { date: '16/12/2026 13:10', name: 'คุณมิ้นท์ (ตัวอย่าง)', phone: '091-777-2233', detail: 'Family Pool Villa (4 ท่าน)' }
         ]
       }
     };
@@ -921,7 +1003,7 @@
 
       document.getElementById('ldFooter').style.background = d.dark;
       document.getElementById('ldFooter').innerHTML =
-        '<strong>' + d.brand + '</strong> • นี่คือหน้าเว็บตัวอย่างจากแพ็กเกจ START PRO (2,990.-) โดย KW WEB STUDIO';
+        '<strong>' + d.brand + '</strong> • ตัวอย่างแพ็กเกจ START PRO (2,990.-) ออกแบบโดย WEBKAN STUDIO';
 
       renderLivePage('home');
       document.getElementById('liveDemoOverlay').classList.add('open');
@@ -955,7 +1037,7 @@
         btn.classList.toggle('active', isActive);
         if (p !== 'admin') {
           btn.style.background = isActive ? d.primary : '#F8FAFC';
-          btn.style.color = isActive ? '#FFFFFF' : '#1E293B';
+          btn.style.color = isActive ? '#FFFFFF' : '#10182A';
         }
       });
 
@@ -985,7 +1067,7 @@
               '<h2>' + d.heroTitle + '</h2>' +
               '<p>' + d.heroSub + '</p>' +
               '<div style="display:flex;gap:10px;flex-wrap:wrap;">' +
-                '<button type="button" class="btn btn-gold btn-sm" onclick="renderLivePage(\'services\')">ดูรายการ &amp; ราคา</button>' +
+                '<button type="button" class="btn btn-cyan btn-sm" onclick="renderLivePage(\'services\')">ดูรายการ &amp; ราคา</button>' +
                 '<button type="button" class="btn btn-line btn-sm" onclick="renderLivePage(\'contact\')">จองคิว / ติดต่อเรา</button>' +
               '</div>' +
             '</div>' +
@@ -1044,7 +1126,7 @@
               '</form>' +
               '<div class="ld-card" style="background:' + d.softBg + ';">' +
                 '<h4 style="color:' + d.dark + ';margin-bottom:10px;">ข้อมูลการติดต่อ &amp; แผนที่ร้าน</h4>' +
-                '<p style="color:#1E293B;margin-bottom:14px;">' + d.address + '</p>' +
+                '<p style="color:#10182A;margin-bottom:14px;">' + d.address + '</p>' +
                 '<div style="background:#FFFFFF;border:1px dashed ' + d.primary + ';border-radius:12px;padding:24px;text-align:center;margin-bottom:14px;">' +
                   '<strong style="color:' + d.dark + ';display:block;">แผนที่ Google Maps ปักหมุดหน้าร้านจริง</strong>' +
                   '<span style="font-size:0.82rem;color:#64748B;">ลูกค้ากดเปิดนำทางผ่านแอป Google Maps บนมือถือได้ทันที</span>' +
@@ -1066,15 +1148,15 @@
           '<div class="ld-sec" style="background:#F8FAFC;">' +
             '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:18px;">' +
               '<div>' +
-                '<span style="font-size:0.8rem;font-weight:700;color:#0D7377;">ADMIN BACKEND PREVIEW (รวมในแพ็กเกจเริ่มต้น 2,990.-)</span>' +
-                '<h3 style="color:#0F223D;">ระบบหลังบ้านจัดการข้อมูล &amp; รายชื่อลูกค้า</h3>' +
+                '<span style="font-size:0.8rem;font-weight:700;color:#2141AE;">WEBKAN CMS BACKEND PREVIEW (รวมในแพ็กเกจเริ่มต้น 2,990.-)</span>' +
+                '<h3 style="color:#10182A;">ระบบหลังบ้านจัดการเนื้อหา Dashboard &amp; รายชื่อลูกค้า</h3>' +
               '</div>' +
               '<button type="button" class="btn btn-primary btn-sm" onclick="exportDemoCSV()">⬇ กดทดสอบ Export ไฟล์ CSV/Excel</button>' +
             '</div>' +
             '<div class="ld-grid-3" style="margin-bottom:20px;">' +
-              '<div class="ld-card"><h4>สิทธิ์: เจ้าของร้าน (Owner)</h4><p>ดู/Export ข้อมูลลูกค้า แก้แบนเนอร์ ตั้งค่าลิงก์ และจัดการสิทธิ์พนักงานได้ทั้งหมด</p></div>' +
-              '<div class="ld-card"><h4>สิทธิ์: แอดมิน/พนักงาน (Staff)</h4><p>จำกัดสิทธิ์ให้ดูรายชื่อลูกค้าหรืออัปเดตแบนเนอร์ได้ แต่ลบระบบหรือแก้ตั้งค่าหลักไม่ได้</p></div>' +
-              '<div class="ld-card" style="background:#FDF8E7;border-color:#F3E2A9;"><h4>🔒 ฟีเจอร์เสริม (Add-on)</h4><p>แจ้งเตือนเข้า LINE ทันที (+800.-) • รองรับ 2 ภาษา (+1,500.-) ปลดล็อกเพิ่มทีหลังได้</p></div>' +
+              '<div class="ld-card"><h4>สิทธิ์: เจ้าของร้าน (Owner)</h4><p>ดูกราฟ Dashboard, อัปโหลดโลโก้/สีธีม, จัดการแบนเนอร์ 3 ตำแหน่ง, เขียนบทความ และ Export ข้อมูลลูกค้าได้ทั้งหมด</p></div>' +
+              '<div class="ld-card"><h4>สิทธิ์: แอดมิน/พนักงาน (Staff)</h4><p>จำกัดสิทธิ์แยกตามรายคน เช่น ให้แก้แบนเนอร์หรือดูรายชื่อลูกค้าได้ แต่ไม่ให้ลบระบบหรือแอบกด Export ข้อมูล</p></div>' +
+              '<div class="ld-card" style="background:#EEF2FF;border-color:#C7D2FE;"><h4>🔒 โมดูลเสริม (Add-on)</h4><p>ระบบรับโอนแนบสลิป + สรุปยอดขาย (+1,500.-) • แจ้งเตือนเข้า LINE (+800.-) • 2 ภาษา (+1,500.-)</p></div>' +
             '</div>' +
             '<div style="overflow-x:auto;">' +
               '<table class="ld-table"><thead><tr><th>#</th><th>วัน-เวลา</th><th>ชื่อลูกค้า</th><th>เบอร์โทร / LINE</th><th>รายการที่สนใจ</th></tr></thead><tbody>' + rowsHtml + '</tbody></table>' +
@@ -1108,7 +1190,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = 'leads-' + currentDemoKey + '-demo.csv';
+      a.download = 'webkan-leads-' + currentDemoKey + '-demo.csv';
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
@@ -1121,7 +1203,7 @@
     const PACKAGES = {
       start: {
         name: 'แพ็กเกจ START PRO',
-        detail: 'เว็บ 3 หน้าเต็ม + ระบบหลังบ้านมาตรฐาน + เก็บ/Export ข้อมูลลูกค้า + แยกสิทธิ์พนักงาน + ฟรีโดเมน .com ปีแรก',
+        detail: 'เว็บ 3 หน้าเต็ม + ระบบหลังบ้านมาตรฐาน (Dashboard/โลโก้/แบนเนอร์/บทความ) + Export ข้อมูลลูกค้า + แยกสิทธิ์พนักงาน + ฟรีโดเมน .com ปีแรก',
         price: 2990, includes: []
       },
       growth: {
@@ -1137,8 +1219,9 @@
     };
 
     const ADDONS = [
+      { id: 'payment', name: 'ระบบรับโอนเงินแนบสลิป + Dashboard สรุปยอดขาย', detail: 'หน้าแจ้งโอนอัปโหลดสลิป + หน้าตรวจสลิปขยายเต็มจอ + สรุปยอดขายรายเดือน & Export CSV', price: 1500 },
       { id: 'security', name: 'Security Shield & Audit Log', detail: 'Cloudflare ป้องกันบอท/สแปม + บันทึกประวัติการใช้งานพนักงาน', price: 1000 },
-      { id: 'notify', name: 'ระบบแจ้งเตือนลูกค้าใหม่เข้า LINE / Email ทันที', detail: 'แจ้งเตือนทันทีเมื่อมีลูกค้ากรอกข้อมูลหน้าเว็บ', price: 800 },
+      { id: 'notify', name: 'ระบบแจ้งเตือนลูกค้าใหม่เข้า LINE / Email ทันที', detail: 'แจ้งเตือนทันทีเมื่อมีลูกค้ากรอกข้อมูลหรือส่งสลิปหน้าเว็บ', price: 800 },
       { id: 'lang', name: 'ระบบรองรับ 2 ภาษา (ไทย / อังกฤษ)', detail: 'ปุ่มสลับภาษาหน้าเว็บ + ช่องกรอกเนื้อหา 2 ภาษาในหลังบ้าน', price: 1500 },
       { id: 'seo', name: 'ชุดพร้อมยิงแอด (Tracking & SEO Pack)', detail: 'ติดตั้ง Facebook/TikTok Pixel, Analytics, Search Console & Maps', price: 800 },
       { id: 'content', name: 'แพ็กเกจทำคอนเทนต์ + แบนเนอร์พร้อมลง (3 ภาพ)', detail: 'เรียบเรียงคำขายหน้าเว็บ + ออกแบบแบนเนอร์ 3 ภาพ', price: 1200 },
@@ -1220,7 +1303,7 @@
     function buildSummaryText() {
       const items = getSelectedItems();
       let total = 0;
-      const lines = ['สวัสดีครับ สนใจทำเว็บไซต์กับ KW WEB STUDIO', '---------------------------'];
+      const lines = ['สวัสดีครับ สนใจทำเว็บไซต์กับ WEBKAN STUDIO', '---------------------------'];
       items.forEach(function (item, idx) {
         total += item.price;
         lines.push((idx + 1) + '. ' + item.name + ' — ' + formatMoney(item.price) + ' บาท');
@@ -1260,7 +1343,7 @@
       const balance = total - deposit;
       const now = new Date();
       const pad = function (n) { return n < 10 ? '0' + n : '' + n; };
-      document.getElementById('qDocNo').textContent = 'QT-' + now.getFullYear() + pad(now.getMonth() + 1) + pad(now.getDate()) + '-' + pad(now.getHours()) + pad(now.getMinutes());
+      document.getElementById('qDocNo').textContent = 'WK-' + now.getFullYear() + pad(now.getMonth() + 1) + pad(now.getDate()) + '-' + pad(now.getHours()) + pad(now.getMinutes());
       document.getElementById('qDate').textContent = now.toLocaleDateString('th-TH', { year: 'numeric', month: 'long', day: 'numeric' });
       document.getElementById('qClientBiz').textContent = document.getElementById('clientBiz').value.trim() || 'ลูกค้าทั่วไป';
       document.getElementById('qClientName').textContent = document.getElementById('clientName').value.trim() || '-';
